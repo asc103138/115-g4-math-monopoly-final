@@ -1281,7 +1281,7 @@
        4. 遊戲狀態與連線計算
        ============================================================ */
     const state = {
-      currentTeam: 0,
+      currentTeam: Math.floor(Math.random() * 5),
       secondsLeft: 600, // 10 分鐘
       qTimer: null,
       qSecondsLeft: 40,
@@ -1695,6 +1695,8 @@
     renderBoard();
     renderTeams();
     updateTurnBanner();
+    document.getElementById("pauseDesc").innerHTML =
+      `南一四上 U6–U10 期末複習｜5 組輪流上台觸控搶地<br>每局 10 分鐘，最後 2 分鐘得分全面雙倍！<br><span style="display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:${TEAMS[state.currentTeam].color};color:#fff;font-weight:900;">🎲 本局隨機先攻：${TEAMS[state.currentTeam].icon} ${TEAMS[state.currentTeam].name}</span>`;
     startGlobalTimer();
   </script>
 </body>
