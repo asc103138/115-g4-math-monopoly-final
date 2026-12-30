@@ -3,7 +3,7 @@ title: 四年級數學・五強爭霸領地戰（U6–U10 期末大屏版）
 slug: g4-math-5team-arena
 date: 2026-12-30
 status: confirmed
-revisions: 0
+revisions: 1
 mode: Lite
 ---
 

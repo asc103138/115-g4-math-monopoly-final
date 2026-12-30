@@ -496,14 +496,8 @@
 
       <div class="verdict-box" id="verdictBox"></div>
 
-      <div class="teacher-grade-bar" id="teacherGradeBar">
-        <div style="font-size:16px; font-weight:900; color:#334155;">
-          👩‍🏫 老師一鍵批改（座位組員小白板也算對？勾選組別同步加分）：
-        </div>
-        <div class="teacher-pills" id="teacherPills"></div>
-        <div style="display:flex; justify-content:flex-end;">
-          <button class="primary-btn" id="confirmNextBtn">✅ 確認給分・換下一組</button>
-        </div>
+      <div id="nextTurnActionBar" style="display:none; justify-content:flex-end;">
+        <button class="primary-btn" id="confirmNextBtn">✅ 確認・換下一組</button>
       </div>
     </div>
   </div>
@@ -520,7 +514,7 @@
         <p>2. <b>搶地、奪地與護盾</b>：答對無人格直接插旗（+100 分）；答對敵隊格可<b>直接搶奪領地</b>（+120 分）；答對自己已佔領格則升起 <b>🛡️ 護盾</b>（別人搶不走）！</p>
         <p>3. <b>戰術特殊格</b>：⚡ <b>雙倍搶分格</b>（得分 ×2）、🛡️ <b>鐵壁護盾格</b>（直接加護盾）、💣 <b>戰術突襲格</b>（額外扣除最高分組 60 分）。</p>
         <p>4. <b>三格連線加成</b>：橫、直、斜連成 3 格或以上，結算時每條連線額外加 <b>+150 分</b>！</p>
-        <p>5. <b>👩‍🏫 老師一鍵批改 & 🔥 最後 2 分鐘雙倍</b>：上台代表作答後，老師可勾選座位也算對的組別同步加分（+50 分）；最後 2 分鐘所有得分全面 <b>×2 雙倍衝刺</b>！</p>
+        <p>5. <b>🔥 最後 2 分鐘雙倍衝刺</b>：最後 2 分鐘倒數啟動警示，所有得分全面 <b>×2 雙倍衝刺</b>，落後組也能逆轉勝！</p>
       </div>
       <button class="primary-btn" id="startPlayBtn">🚀 了解！繼續對戰</button>
     </div>
@@ -1265,7 +1259,6 @@
       activeTile: null,
       activeQ: null,
       answered: false,
-      teacherChecked: new Set(),
       isGameOver: false
     };
 
@@ -1412,7 +1405,6 @@
       state.activeTile = tile;
       state.activeQ = drawQuestion(tile.unit);
       state.answered = false;
-      state.teacherChecked = new Set();
 
       const team = TEAMS[state.currentTeam];
       const chip = document.getElementById("qTeamChip");
@@ -1439,7 +1431,7 @@
 
       document.getElementById("verdictBox").className = "verdict-box";
       document.getElementById("verdictBox").innerHTML = "";
-      document.getElementById("teacherGradeBar").className = "teacher-grade-bar";
+      document.getElementById("nextTurnActionBar").style.display = "none";
 
       document.getElementById("questionModal").classList.remove("hidden");
       startQuestionTimer();
@@ -1469,7 +1461,7 @@
       const vBox = document.getElementById("verdictBox");
       vBox.className = "verdict-box show bad";
       vBox.innerHTML = "⌛ 時間到！未能在 40 秒內作答，領地保持原狀。";
-      showTeacherGradeBar();
+      showNextTurnActionBar();
     }
 
     function handleAnswer(opt, clickedBtn, allOpts) {
@@ -1531,39 +1523,14 @@
 
       renderBoard();
       renderTeams();
-      showTeacherGradeBar();
+      showNextTurnActionBar();
     }
 
-    function showTeacherGradeBar() {
-      const bar = document.getElementById("teacherGradeBar");
-      const pills = document.getElementById("teacherPills");
-      pills.innerHTML = "";
-
-      TEAMS.forEach(t => {
-        if (t.id === state.currentTeam) return;
-        const btn = document.createElement("button");
-        btn.className = "t-pill";
-        btn.textContent = `${t.icon} ${t.id + 1}組 ${t.name} (+${isRushMode() ? 100 : 50})`;
-        btn.addEventListener("click", () => {
-          if (state.teacherChecked.has(t.id)) {
-            state.teacherChecked.delete(t.id);
-            btn.classList.remove("checked");
-          } else {
-            state.teacherChecked.add(t.id);
-            btn.classList.add("checked");
-          }
-        });
-        pills.appendChild(btn);
-      });
-
-      bar.classList.add("show");
+    function showNextTurnActionBar() {
+      document.getElementById("nextTurnActionBar").style.display = "flex";
     }
 
     function finishTurnAndAdvance() {
-      const bonus = isRushMode() ? 100 : 50;
-      state.teacherChecked.forEach(tid => {
-        TEAMS[tid].score += bonus;
-      });
       document.getElementById("questionModal").classList.add("hidden");
       state.currentTeam = (state.currentTeam + 1) % 5;
       renderTeams();
