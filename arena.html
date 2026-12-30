@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>四年級南一數・五強爭霸領地戰（U6–U10 期末大屏版）</title>
+  <title>四年級南一數・組內互打領地戰（U6–U10 期末版）</title>
   <style>
     :root {
       --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #fefce8 100%);
@@ -16,6 +16,7 @@
       --t3: #16a34a; --t3-bg: #f0fdf4; --t3-dark: #15803d;
       --t4: #d97706; --t4-bg: #fffbeb; --t4-dark: #b45309;
       --t5: #9333ea; --t5-bg: #faf5ff; --t5-dark: #7e22ce;
+      --t6: #0891b2; --t6-bg: #ecfeff; --t6-dark: #0e7490;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -128,6 +129,7 @@
     .team-card[data-team="2"] { border-color: var(--t3); background: linear-gradient(135deg, #fff 50%, var(--t3-bg) 100%); }
     .team-card[data-team="3"] { border-color: var(--t4); background: linear-gradient(135deg, #fff 50%, var(--t4-bg) 100%); }
     .team-card[data-team="4"] { border-color: var(--t5); background: linear-gradient(135deg, #fff 50%, var(--t5-bg) 100%); }
+    .team-card[data-team="5"] { border-color: var(--t6); background: linear-gradient(135deg, #fff 50%, var(--t6-bg) 100%); }
 
     .team-header { display: flex; align-items: center; justify-content: space-between; }
     .team-name { display: flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 900; white-space: nowrap; }
@@ -252,6 +254,7 @@
     .arena-tile.owned-2 { background: var(--t3-bg); border-color: var(--t3); }
     .arena-tile.owned-3 { background: var(--t4-bg); border-color: var(--t4); }
     .arena-tile.owned-4 { background: var(--t5-bg); border-color: var(--t5); }
+    .arena-tile.owned-5 { background: var(--t6-bg); border-color: var(--t6); }
     .arena-tile.shielded::after {
       content: "🛡️";
       position: absolute;
@@ -440,9 +443,9 @@
     <div class="brand">
       <span style="font-size: 28px;">⚔️</span>
       <div>
-        <div class="brand-title">四年級數學・五強爭霸領地戰</div>
+        <div class="brand-title">四年級數學・組內互打領地戰</div>
       </div>
-      <span class="brand-sub">南一四上 U6–U10 期末版・10 分鐘快節奏</span>
+      <span class="brand-sub">南一四上 U6–U10 期末版・5人／6人組內對戰</span>
     </div>
 
     <div class="timer-pill" id="globalTimerPill">
@@ -470,7 +473,7 @@
         <div style="display:flex; align-items:center; gap:8px;">
           <span id="pickTimerBadge" style="background:#0f172a;color:#fde047;padding:4px 12px;border-radius:999px;font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;">⏱️ 選地 10 秒</span>
           <span class="rush-badge" id="rushBadge">🔥 最後 2 分鐘・得分雙倍！</span>
-          <button class="btn-top" id="skipTurnBtn" style="padding:4px 10px; font-size:13px;">⏭️ 換下一組</button>
+          <button class="btn-top" id="skipTurnBtn" style="padding:4px 10px; font-size:13px;">⏭️ 換下一位</button>
         </div>
       </div>
 
@@ -499,7 +502,7 @@
       <div class="verdict-box" id="verdictBox"></div>
 
       <div id="nextTurnActionBar" style="display:none; justify-content:flex-end;">
-        <button class="primary-btn" id="confirmNextBtn">✅ 確認・換下一組</button>
+        <button class="primary-btn" id="confirmNextBtn">✅ 確認・換下一位</button>
       </div>
     </div>
   </div>
@@ -508,11 +511,11 @@
   <div class="modal-overlay hidden" id="rulesModal" style="z-index: 120;">
     <div class="modal-card">
       <div class="q-header">
-        <div style="font-size:24px; font-weight:900;">📖 五強爭霸領地戰・規則說明</div>
+        <div style="font-size:24px; font-weight:900;">📖 組內互打領地戰・規則說明</div>
         <button class="btn-top" id="closeRulesBtn">✕ 關閉</button>
       </div>
       <div style="font-size:19px; line-height:1.65; color:#334155; display:flex; flex-direction:column; gap:10px;">
-        <p>1. <b>10 分鐘五組輪流攻防</b>：5 組依序派代表上台，<b>限時 10 秒內</b>點擊想搶佔或攻打的 5×5 領地格（超時自動換組），再於 40 秒內觸控作答。</p>
+        <p>1. <b>10 分鐘組內輪流攻防</b>：依組員人數選「5 人組」或「6 人組」，1～6 號依序點擊 5×5 領地格（<b>限時 10 秒</b>選地，超時換下一位），再於 40 秒內觸控作答。</p>
         <p>2. <b>搶地、奪地與護盾</b>：答對無人格直接插旗（+100 分）；答對敵隊格可<b>直接搶奪領地</b>（+120 分）；答對自己已佔領格則升起 <b>🛡️ 護盾</b>（別人搶不走）！</p>
         <p>3. <b>戰術特殊格</b>：⚡ <b>雙倍搶分格</b>（得分 ×2）、🛡️ <b>鐵壁護盾格</b>（直接加護盾）、💣 <b>戰術突襲格</b>（額外扣除最高分組 60 分）。</p>
         <p>4. <b>三格連線加成</b>：橫、直、斜連成 3 格或以上，結算時每條連線額外加 <b>+150 分</b>！</p>
@@ -527,7 +530,7 @@
     <div class="modal-card">
       <div style="text-align:center;">
         <div style="font-size:48px;">🏆</div>
-        <h2 style="font-size:32px; font-weight:900; color:#0f172a;">10 分鐘時間到・五強總結算！</h2>
+        <h2 style="font-size:32px; font-weight:900; color:#0f172a;">10 分鐘時間到・組內總結算！</h2>
         <p style="font-size:16px; font-weight:700; color:#64748b; margin-top:4px;">
           總分 ＝ 戰鬥積分 ＋（領地數 × 50）＋（三格連線數 × 150）
         </p>
@@ -543,10 +546,14 @@
   <div class="modal-overlay" id="pauseOverlay">
     <div class="modal-card" style="width:min(560px, 92vw); text-align:center; align-items:center;">
       <div style="font-size:52px;">⚔️</div>
-      <h2 id="pauseTitle" style="font-size:32px; font-weight:900; color:#0f172a;">五強爭霸領地戰・準備開戰！</h2>
+      <h2 id="pauseTitle" style="font-size:32px; font-weight:900; color:#0f172a;">組內互打領地戰・準備開戰！</h2>
       <p id="pauseDesc" style="font-size:19px; font-weight:700; color:#475569; line-height:1.5;">
-        南一四上 U6–U10 期末複習｜5 組輪流上台觸控搶地<br>每局 10 分鐘，最後 2 分鐘得分全面雙倍！
+        南一四上 U6–U10 期末複習｜組內 5～6 人輪流搶地對戰<br>每局 10 分鐘，最後 2 分鐘得分全面雙倍！
       </p>
+      <div id="playerCountSelector" style="display:flex; gap:10px; margin-top:4px;">
+        <button class="primary-btn" id="mode5Btn" style="background:#0284c7; font-size:18px; padding:10px 20px;">👥 5 人組（1～5 號）</button>
+        <button class="btn-top" id="mode6Btn" style="font-size:18px; padding:10px 20px;">👥 6 人組（1～6 號）</button>
+      </div>
       <div style="display:flex; gap:12px; margin-top:6px;">
         <button class="primary-btn" id="overlayActionBtn" style="font-size:24px; padding:14px 32px;">🚀 開始遊戲（10:00）</button>
         <button class="btn-top" id="overlayRulesBtn" style="font-size:18px; padding:14px 20px;">📖 玩法說明</button>
@@ -559,7 +566,7 @@
     <div class="modal-card" style="width:min(460px, 92vw); text-align:center; align-items:center;">
       <div style="font-size:42px;">🏁</div>
       <h2 style="font-size:26px; font-weight:900; color:#0f172a;">確定要提早結束並結算嗎？</h2>
-      <p style="font-size:17px; font-weight:700; color:#475569;">系統將立即統計各組積分、領地數與三格連線獎勵，公布五強總排名。</p>
+      <p style="font-size:17px; font-weight:700; color:#475569;">系統將立即統計每位同學積分、領地數與三格連線獎勵，公布組內總排名。</p>
       <div style="display:flex; gap:12px; margin-top:6px;">
         <button class="btn-top" id="cancelSettleBtn" style="font-size:18px; padding:12px 24px;">取消</button>
         <button class="primary-btn" id="confirmSettleBtn" style="background:#dc2626; font-size:18px; padding:12px 24px;">🏁 確定結算</button>
@@ -1224,11 +1231,12 @@
        3. 五組設定與 5x5 戰術棋盤配置
        ============================================================ */
     const TEAMS = [
-      { id: 0, name: "第 1 組", icon: "🦁", color: "#ef4444", score: 0 },
-      { id: 1, name: "第 2 組", icon: "🐳", color: "#2563eb", score: 0 },
-      { id: 2, name: "第 3 組", icon: "🐲", color: "#16a34a", score: 0 },
-      { id: 3, name: "第 4 組", icon: "🦅", color: "#d97706", score: 0 },
-      { id: 4, name: "第 5 組", icon: "🐆", color: "#9333ea", score: 0 }
+      { id: 0, name: "1 號", icon: "🔴", color: "#ef4444", score: 0 },
+      { id: 1, name: "2 號", icon: "🔵", color: "#2563eb", score: 0 },
+      { id: 2, name: "3 號", icon: "🟢", color: "#16a34a", score: 0 },
+      { id: 3, name: "4 號", icon: "🟠", color: "#d97706", score: 0 },
+      { id: 4, name: "5 號", icon: "🟣", color: "#9333ea", score: 0 },
+      { id: 5, name: "6 號", icon: "🩵", color: "#0891b2", score: 0 }
     ];
 
     const BOARD_LAYOUT = [
@@ -1304,6 +1312,7 @@
        4. 遊戲狀態與連線計算
        ============================================================ */
     const state = {
+      playerCount: 5,
       currentTeam: Math.floor(Math.random() * 5),
       secondsLeft: 600, // 10 分鐘
       qTimer: null,
@@ -1349,6 +1358,10 @@
       return { lines, inLineTiles };
     }
 
+    function getActivePlayers() {
+      return TEAMS.slice(0, state.playerCount);
+    }
+
     function isRushMode() {
       return state.secondsLeft <= 120;
     }
@@ -1363,7 +1376,7 @@
       rightCol.innerHTML = "";
 
       const allLineTiles = new Set();
-      TEAMS.forEach((t, idx) => {
+      getActivePlayers().forEach((t, idx) => {
         const ownedCount = tiles.filter(x => x.owner === t.id).length;
         const { lines, inLineTiles } = computeTeamLines(t.id);
         inLineTiles.forEach(id => allLineTiles.add(id));
@@ -1377,7 +1390,7 @@
               <span>${t.icon}</span>
               <span>${t.name}</span>
             </div>
-            <span class="team-turn-badge" style="background:${t.color};">輪到這組！</span>
+            <span class="team-turn-badge" style="background:${t.color};">輪到你！</span>
           </div>
           <div class="team-score-row">
             <div class="team-score" style="color:${t.color};">${t.score} <span style="font-size:15px;">分</span></div>
@@ -1388,22 +1401,24 @@
         else rightCol.appendChild(card);
       });
 
-      // 右側補上一張 10 分鐘計分規則速查卡
-      const infoCard = document.createElement("div");
-      infoCard.className = "team-card";
-      infoCard.style.background = "#f8fafc";
-      infoCard.style.borderColor = "#94a3b8";
-      infoCard.innerHTML = `
-        <div style="font-size:16px; font-weight:900; color:#0f172a;">📊 10 分鐘計分速查</div>
-        <div style="font-size:14px; font-weight:800; color:#475569; line-height:1.55;">
-          • 佔無人格：<b>+100</b> 分<br>
-          • 搶敵隊格：<b>+120</b> 分<br>
-          • 守自家格：升起 <b>🛡️ 護盾</b><br>
-          • 三格連線：每條 <b>+150</b> 分<br>
-          • 最後 2 分鐘：<b style="color:#dc2626;">得分全面 ×2</b>
-        </div>
-      `;
-      rightCol.appendChild(infoCard);
+      if (state.playerCount === 5) {
+        // 5 人組時右側補上一張 10 分鐘計分規則速查卡
+        const infoCard = document.createElement("div");
+        infoCard.className = "team-card";
+        infoCard.style.background = "#f8fafc";
+        infoCard.style.borderColor = "#94a3b8";
+        infoCard.innerHTML = `
+          <div style="font-size:16px; font-weight:900; color:#0f172a;">📊 10 分鐘計分速查</div>
+          <div style="font-size:14px; font-weight:800; color:#475569; line-height:1.55;">
+            • 佔無人格：<b>+100</b> 分<br>
+            • 搶他人格：<b>+120</b> 分<br>
+            • 守自家格：升起 <b>🛡️ 護盾</b><br>
+            • 三格連線：每條 <b>+150</b> 分<br>
+            • 最後 2 分鐘：<b style="color:#dc2626;">得分全面 ×2</b>
+          </div>
+        `;
+        rightCol.appendChild(infoCard);
+      }
 
       // 更新棋盤高亮連線
       document.querySelectorAll(".arena-tile").forEach((el, idx) => {
@@ -1441,7 +1456,7 @@
       const banner = document.getElementById("turnBanner");
       banner.style.background = t.color;
       document.getElementById("turnBannerText").textContent =
-        `🎯 請【${t.icon} ${t.name}】派代表上台點擊任一領地！`;
+        `🎯 請【${t.icon} ${t.name}】點擊任一領地！`;
       document.getElementById("rushBadge").classList.toggle("show", isRushMode());
       updatePickTimerBadge();
     }
@@ -1568,7 +1583,7 @@
         }
 
         if (tile.special === "bomb") {
-          const enemies = TEAMS.filter(t => t.id !== team.id).sort((a, b) => b.score - a.score);
+          const enemies = getActivePlayers().filter(t => t.id !== team.id).sort((a, b) => b.score - a.score);
           if (enemies[0] && enemies[0].score > 0) {
             const cut = Math.min(enemies[0].score, 60);
             enemies[0].score -= cut;
@@ -1598,7 +1613,7 @@
     function finishTurnAndAdvance() {
       document.getElementById("questionModal").classList.add("hidden");
       state.activeTile = null;
-      state.currentTeam = (state.currentTeam + 1) % 5;
+      state.currentTeam = (state.currentTeam + 1) % state.playerCount;
       state.pickSecondsLeft = 10;
       renderTeams();
       updateTurnBanner();
@@ -1629,7 +1644,7 @@
           state.pickSecondsLeft--;
           if (state.pickSecondsLeft <= 0) {
             playWrongSound();
-            state.currentTeam = (state.currentTeam + 1) % 5;
+            state.currentTeam = (state.currentTeam + 1) % state.playerCount;
             state.pickSecondsLeft = 10;
             renderTeams();
             updateTurnBanner();
@@ -1649,7 +1664,7 @@
       document.getElementById("confirmSettleModal").classList.add("hidden");
       playFanfare();
 
-      const results = TEAMS.map(t => {
+      const results = getActivePlayers().map(t => {
         const lands = tiles.filter(x => x.owner === t.id).length;
         const { lines } = computeTeamLines(t.id);
         const total = t.score + lands * 50 + lines * 150;
@@ -1693,6 +1708,7 @@
         state.isPaused = true;
         document.getElementById("pauseTitle").textContent = "⏸️ 遊戲暫停中";
         document.getElementById("pauseDesc").textContent = "計時器已暫停，點擊下方按鈕即可繼續對戰！";
+        document.getElementById("playerCountSelector").style.display = "none";
         document.getElementById("overlayActionBtn").textContent = "▶️ 繼續遊戲";
         overlay.classList.remove("hidden");
         btn.textContent = "▶️ 繼續遊戲";
@@ -1718,7 +1734,7 @@
     document.getElementById("confirmNextBtn").addEventListener("click", finishTurnAndAdvance);
     document.getElementById("skipTurnBtn").addEventListener("click", () => {
       state.activeTile = null;
-      state.currentTeam = (state.currentTeam + 1) % 5;
+      state.currentTeam = (state.currentTeam + 1) % state.playerCount;
       state.pickSecondsLeft = 10;
       renderTeams();
       updateTurnBanner();
@@ -1744,11 +1760,39 @@
     });
     document.getElementById("confirmSettleBtn").addEventListener("click", endAndSettle);
 
+    function setPlayerCount(count) {
+      state.playerCount = count;
+      state.currentTeam = Math.floor(Math.random() * count);
+      const b5 = document.getElementById("mode5Btn");
+      const b6 = document.getElementById("mode6Btn");
+      if (count === 5) {
+        b5.className = "primary-btn";
+        b5.style.cssText = "background:#0284c7; font-size:18px; padding:10px 20px;";
+        b6.className = "btn-top";
+        b6.style.cssText = "font-size:18px; padding:10px 20px;";
+      } else {
+        b6.className = "primary-btn";
+        b6.style.cssText = "background:#0284c7; font-size:18px; padding:10px 20px;";
+        b5.className = "btn-top";
+        b5.style.cssText = "font-size:18px; padding:10px 20px;";
+      }
+      renderTeams();
+      updateTurnBanner();
+      updatePauseDesc();
+    }
+
+    function updatePauseDesc() {
+      document.getElementById("pauseDesc").innerHTML =
+        `南一四上 U6–U10 期末複習｜組內 ${state.playerCount} 人輪流搶地對戰<br>每局 10 分鐘，最後 2 分鐘得分全面雙倍！<br><span style="display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:${TEAMS[state.currentTeam].color};color:#fff;font-weight:900;">🎲 本局隨機先攻：${TEAMS[state.currentTeam].icon} ${TEAMS[state.currentTeam].name}</span>`;
+    }
+
+    document.getElementById("mode5Btn").addEventListener("click", () => setPlayerCount(5));
+    document.getElementById("mode6Btn").addEventListener("click", () => setPlayerCount(6));
+
     renderBoard();
     renderTeams();
     updateTurnBanner();
-    document.getElementById("pauseDesc").innerHTML =
-      `南一四上 U6–U10 期末複習｜5 組輪流上台觸控搶地<br>每局 10 分鐘，最後 2 分鐘得分全面雙倍！<br><span style="display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:${TEAMS[state.currentTeam].color};color:#fff;font-weight:900;">🎲 本局隨機先攻：${TEAMS[state.currentTeam].icon} ${TEAMS[state.currentTeam].name}</span>`;
+    updatePauseDesc();
     startGlobalTimer();
   </script>
 </body>
