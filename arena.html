@@ -1263,19 +1263,41 @@
       { unit: "review", tag: "加油二", cls: "u-rev", name: "阿里山神木" }
     ];
 
-    const tiles = BOARD_LAYOUT.map((cfg, idx) => ({
+    // 每局隨機洗牌 24 個外圍格（保留中央 index 12 👑 中心王座）
+    const centerTile = BOARD_LAYOUT[12];
+    const outerTiles = [...BOARD_LAYOUT.slice(0, 12), ...BOARD_LAYOUT.slice(13)].sort(() => Math.random() - 0.5);
+    const shuffledBoard = [...outerTiles.slice(0, 12), centerTile, ...outerTiles.slice(12)];
+
+    const tiles = shuffledBoard.map((cfg, idx) => ({
       ...cfg,
       id: idx,
       owner: null,
       shielded: false
     }));
 
-    const drawPools = {};
+    // 跨局題庫輪替（記錄尚未出過的題號，確保每局優先出新題不重複）
+    const POOL_STORAGE_KEY = "arena_u6_u10_remaining_qids_v1";
+    function loadSavedPools() {
+      try {
+        const raw = localStorage.getItem(POOL_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    }
+    function savePools(pools) {
+      try {
+        localStorage.setItem(POOL_STORAGE_KEY, JSON.stringify(pools));
+      } catch (e) {}
+    }
+
+    const drawPools = loadSavedPools();
     function drawQuestion(unitCat) {
-      if (!drawPools[unitCat] || drawPools[unitCat].length === 0) {
-        drawPools[unitCat] = [...UNIT_QUESTION_POOLS[unitCat]].sort(() => Math.random() - 0.5);
+      const allQs = UNIT_QUESTION_POOLS[unitCat] || [];
+      if (!Array.isArray(drawPools[unitCat]) || drawPools[unitCat].length === 0) {
+        drawPools[unitCat] = allQs.map(q => q.id).sort(() => Math.random() - 0.5);
       }
-      return drawPools[unitCat].pop();
+      const nextId = drawPools[unitCat].pop();
+      savePools(drawPools);
+      return allQs.find(q => q.id === nextId) || allQs[0];
     }
 
     /* ============================================================
