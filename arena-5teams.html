@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>四年級南一數・五組共遊領地戰（U6–U10 期末大屏版）</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #fefce8 100%);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --border-soft: #cbd5e1;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --t1: #ef4444; --t1-bg: #fef2f2; --t1-dark: #b91c1c;
+      --t2: #2563eb; --t2-bg: #eff6ff; --t2-dark: #1d4ed8;
+      --t3: #16a34a; --t3-bg: #f0fdf4; --t3-dark: #15803d;
+      --t4: #d97706; --t4-bg: #fffbeb; --t4-dark: #b45309;
+      --t5: #9333ea; --t5-bg: #faf5ff; --t5-dark: #7e22ce;
+      --t6: #0891b2; --t6-bg: #ecfeff; --t6-dark: #0e7490;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 頂部控制列 */
+    .topbar {
+      height: 58px;
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-title { font-size: 23px; font-weight: 900; color: #0f172a; letter-spacing: 0.5px; }
+    .brand-sub { font-size: 13px; font-weight: 800; color: #0284c7; background: #e0f2fe; padding: 3px 10px; border-radius: 999px; }
+
+    .timer-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0f172a;
+      color: #fff;
+      padding: 6px 20px;
+      border-radius: 999px;
+      font-size: 26px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+      transition: all 0.3s;
+    }
+    .timer-pill.urgent {
+      background: #dc2626;
+      animation: pulseUrgent 1s infinite;
+    }
+    @keyframes pulseUrgent {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+    }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-top {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #1e293b;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-top:hover { background: #e2e8f0; }
+    .btn-top.danger { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
+
+    /* 主戰場佈局 */
+    .arena-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 270px 1fr 270px;
+      gap: 12px;
+      padding: 10px 14px;
+      min-height: 0;
+    }
+
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    /* 隊伍卡片 */
+    .team-card {
+      background: var(--card-bg);
+      border: 3px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      transition: all 0.25s ease;
+      position: relative;
+      flex: 1;
+      justify-content: center;
+    }
+    .team-card.active-turn {
+      transform: scale(1.03);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      z-index: 5;
+    }
+    .team-card[data-team="0"] { border-color: var(--t1); background: linear-gradient(135deg, #fff 50%, var(--t1-bg) 100%); }
+    .team-card[data-team="1"] { border-color: var(--t2); background: linear-gradient(135deg, #fff 50%, var(--t2-bg) 100%); }
+    .team-card[data-team="2"] { border-color: var(--t3); background: linear-gradient(135deg, #fff 50%, var(--t3-bg) 100%); }
+    .team-card[data-team="3"] { border-color: var(--t4); background: linear-gradient(135deg, #fff 50%, var(--t4-bg) 100%); }
+    .team-card[data-team="4"] { border-color: var(--t5); background: linear-gradient(135deg, #fff 50%, var(--t5-bg) 100%); }
+    .team-card[data-team="5"] { border-color: var(--t6); background: linear-gradient(135deg, #fff 50%, var(--t6-bg) 100%); }
+
+    .team-header { display: flex; align-items: center; justify-content: space-between; }
+    .team-name { display: flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 900; white-space: nowrap; }
+    .team-turn-badge {
+      font-size: 12px; font-weight: 900; color: #fff; padding: 3px 9px; border-radius: 999px;
+      display: none; animation: bounceBadge 0.8s infinite alternate;
+    }
+    .team-card.active-turn .team-turn-badge { display: inline-block; }
+    @keyframes bounceBadge { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+
+    .team-score-row { display: flex; align-items: baseline; justify-content: space-between; }
+    .team-score { font-size: 34px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .team-meta { font-size: 14px; font-weight: 800; color: #475569; }
+
+    /* 中央戰術棋盤區 */
+    .board-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .turn-banner {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 14px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      flex-shrink: 0;
+    }
+    .rush-badge {
+      background: #facc15;
+      color: #78350f;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 900;
+      display: none;
+    }
+    .rush-badge.show { display: inline-block; animation: pulseUrgent 1s infinite; }
+
+    .grid-5x5 {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .arena-tile {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.2s;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+    .arena-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+      border-color: #0284c7;
+    }
+    .arena-tile:active { transform: scale(0.97); }
+
+    .tile-top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .unit-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .u-6 { background: #2563eb; }
+    .u-7 { background: #7c3aed; }
+    .u-8 { background: #ea580c; }
+    .u-9 { background: #0d9488; }
+    .u-10 { background: #db2777; }
+    .u-rev { background: #ca8a04; }
+    .u-spec { background: #0f172a; }
+
+    .tile-center-name {
+      font-size: clamp(15px, 1.35vw, 20px);
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.2;
+      color: #0f172a;
+    }
+    .tile-bottom-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #64748b;
+    }
+
+    /* 佔領樣式 */
+    .arena-tile.owned-0 { background: var(--t1-bg); border-color: var(--t1); }
+    .arena-tile.owned-1 { background: var(--t2-bg); border-color: var(--t2); }
+    .arena-tile.owned-2 { background: var(--t3-bg); border-color: var(--t3); }
+    .arena-tile.owned-3 { background: var(--t4-bg); border-color: var(--t4); }
+    .arena-tile.owned-4 { background: var(--t5-bg); border-color: var(--t5); }
+    .arena-tile.owned-5 { background: var(--t6-bg); border-color: var(--t6); }
+    .arena-tile.shielded::after {
+      content: "🛡️";
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: 18px;
+    }
+    .arena-tile.in-line {
+      box-shadow: 0 0 0 3px #facc15, 0 4px 14px rgba(250, 204, 21, 0.5);
+    }
+
+    /* 彈窗系統 */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 18px;
+    }
+    .modal-overlay.hidden { display: none; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 24px;
+      width: min(920px, 95vw);
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 16px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+    .q-team-chip {
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+    .q-book-ref {
+      font-size: 24px;
+      font-weight: 900;
+      color: #b45309;
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      padding: 4px 14px;
+      border-radius: 12px;
+    }
+    .q-timer {
+      font-size: 26px;
+      font-weight: 900;
+      color: #dc2626;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-prompt-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #0f172a;
+    }
+
+    .q-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .opt-btn {
+      background: #fff;
+      border: 3px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #0f172a;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: #0284c7; background: #f0f9ff; transform: translateY(-2px); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    .verdict-box {
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.4;
+      display: none;
+    }
+    .verdict-box.show { display: block; }
+    .verdict-box.ok { background: #dcfce7; border: 2px solid #16a34a; color: #14532d; }
+    .verdict-box.bad { background: #fee2e2; border: 2px solid #dc2626; color: #7f1d1d; }
+
+    /* 老師一鍵批改面板 */
+    .teacher-grade-bar {
+      background: #f1f5f9;
+      border: 2px dashed #94a3b8;
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .teacher-grade-bar.show { display: flex; }
+    .teacher-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .t-pill {
+      border: 2px solid #94a3b8;
+      background: #fff;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .t-pill.checked {
+      background: #16a34a;
+      border-color: #15803d;
+      color: #fff;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 24px;
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+    .primary-btn:hover { filter: brightness(1.06); }
+
+    /* 結算排行榜 */
+    .rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      font-size: 20px;
+      font-weight: 900;
+      background: #f8fafc;
+    }
+    .rank-row.rank-1 {
+      background: linear-gradient(90deg, #fef08a, #fde047);
+      border-color: #eab308;
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 頂部列 -->
+  <header class="topbar">
+    <div class="brand">
+      <span style="font-size: 28px;">⚔️</span>
+      <div>
+        <div class="brand-title">四年級數學・五組共遊領地戰</div>
+      </div>
+      <span class="brand-sub">南一四上 U6–U10 期末版・五組大屏共遊</span>
+    </div>
+
+    <div class="timer-pill" id="globalTimerPill">
+      <span>⏱️</span>
+      <span id="globalTimerText">06:00</span>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn-top" id="pauseBtn" style="background:#dcfce7; border-color:#16a34a; color:#15803d;">▶️ 開始遊戲</button>
+      <button class="btn-top" id="soundBtn">🔊 音效開</button>
+      <button class="btn-top" id="rulesBtn">📖 玩法說明</button>
+      <button class="btn-top danger" id="endEarlyBtn">🏁 提早結算</button>
+    </div>
+  </header>
+
+  <!-- 主戰場 -->
+  <main class="arena-layout">
+    <!-- 左側：第 1、2、3 組 -->
+    <section class="side-col" id="leftTeamsCol"></section>
+
+    <!-- 中央：5x5 領地棋盤 -->
+    <section class="board-stage">
+      <div class="turn-banner" id="turnBanner">
+        <span id="turnBannerText">🎯 請【第 1 組】派代表上台點擊任一領地！</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="pickTimerBadge" style="background:#0f172a;color:#fde047;padding:4px 12px;border-radius:999px;font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;">⏱️ 選地 10 秒</span>
+          <span class="rush-badge" id="rushBadge">🔥 最後 2 分鐘・得分雙倍！</span>
+          <button class="btn-top" id="skipTurnBtn" style="padding:4px 10px; font-size:13px;">⏭️ 換下一組</button>
+        </div>
+      </div>
+
+      <div class="grid-5x5" id="grid5x5"></div>
+    </section>
+
+    <!-- 右側：第 4、5 組 + 戰況說明卡 -->
+    <section class="side-col" id="rightTeamsCol"></section>
+  </main>
+
+  <!-- 彈窗 1：題目作答與老師一鍵批改 -->
+  <div class="modal-overlay hidden" id="questionModal">
+    <div class="modal-card">
+      <div class="q-header">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span class="q-team-chip" id="qTeamChip">第 1 組</span>
+          <span class="q-book-ref" id="qBookRef">📖 課本第 92 頁</span>
+        </div>
+        <div class="q-timer" id="qTimerText">⏳ 40 秒</div>
+      </div>
+
+      <div class="q-prompt-box" id="qPromptBox">題目載入中...</div>
+
+      <div class="q-options-grid" id="qOptionsGrid"></div>
+
+      <div class="verdict-box" id="verdictBox"></div>
+
+      <div id="nextTurnActionBar" style="display:none; justify-content:flex-end;">
+        <button class="primary-btn" id="confirmNextBtn">✅ 確認・換下一組</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗 2：玩法說明 -->
+  <div class="modal-overlay hidden" id="rulesModal" style="z-index: 120;">
+    <div class="modal-card">
+      <div class="q-header">
+        <div style="font-size:24px; font-weight:900;">📖 五組共遊領地戰・規則說明</div>
+        <button class="btn-top" id="closeRulesBtn">✕ 關閉</button>
+      </div>
+      <div style="font-size:19px; line-height:1.65; color:#334155; display:flex; flex-direction:column; gap:10px;">
+        <p>1. <b>6 分鐘五組輪流攻防</b>：第 1 組～第 5 組依序派代表上台點擊 5×5 領地格（<b>限時 10 秒</b>選地，超時自動換組），再於 40 秒內觸控作答。</p>
+        <p>2. <b>搶地、奪地與護盾</b>：答對無人格直接插旗（+100 分）；答對敵隊格可<b>直接搶奪領地</b>（+120 分）；答對自己已佔領格則升起 <b>🛡️ 護盾</b>（別人搶不走）！</p>
+        <p>3. <b>戰術特殊格</b>：⚡ <b>雙倍搶分格</b>（得分 ×2）、🛡️ <b>鐵壁護盾格</b>（直接加護盾）、💣 <b>戰術突襲格</b>（額外扣除最高分組 60 分）。</p>
+        <p>4. <b>三格連線加成</b>：橫、直、斜連成 3 格或以上，結算時每條連線額外加 <b>+150 分</b>！</p>
+        <p>5. <b>🔥 最後 2 分鐘雙倍衝刺</b>：最後 2 分鐘倒數啟動警示，所有得分全面 <b>×2 雙倍衝刺</b>，落後組也能逆轉勝！</p>
+      </div>
+      <button class="primary-btn" id="startPlayBtn">🚀 了解！繼續對戰</button>
+    </div>
+  </div>
+
+  <!-- 彈窗 3：6 分鐘總結算 -->
+  <div class="modal-overlay hidden" id="settleModal" style="z-index: 130;">
+    <div class="modal-card">
+      <div style="text-align:center;">
+        <div style="font-size:48px;">🏆</div>
+        <h2 style="font-size:32px; font-weight:900; color:#0f172a;">6 分鐘時間到・五組總結算！</h2>
+        <p style="font-size:16px; font-weight:700; color:#64748b; margin-top:4px;">
+          總分 ＝ 戰鬥積分 ＋（領地數 × 50）＋（三格連線數 × 150）
+        </p>
+      </div>
+      <div id="rankList" style="display:flex; flex-direction:column; gap:10px;"></div>
+      <div style="display:flex; justify-content:center; gap:12px; margin-top:8px;">
+        <button class="primary-btn" onclick="location.reload()">🔄 再戰一局（6 分鐘）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗 4：開局準備 / 暫停遮罩 -->
+  <div class="modal-overlay" id="pauseOverlay">
+    <div class="modal-card" style="width:min(560px, 92vw); text-align:center; align-items:center;">
+      <div style="font-size:52px;">⚔️</div>
+      <h2 id="pauseTitle" style="font-size:32px; font-weight:900; color:#0f172a;">五組共遊領地戰・準備開戰！</h2>
+      <p id="pauseDesc" style="font-size:19px; font-weight:700; color:#475569; line-height:1.5;">
+        南一四上 U6–U10 期末複習｜組內 5～6 人輪流搶地對戰<br>每局 6 分鐘，最後 2 分鐘得分全面雙倍！
+      </p>
+
+      <div style="display:flex; gap:12px; margin-top:6px;">
+        <button class="primary-btn" id="overlayActionBtn" style="font-size:24px; padding:14px 32px;">🚀 開始遊戲（06:00）</button>
+        <button class="btn-top" id="overlayRulesBtn" style="font-size:18px; padding:14px 20px;">📖 玩法說明</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗 5：提早結算確認 -->
+  <div class="modal-overlay hidden" id="confirmSettleModal" style="z-index: 125;">
+    <div class="modal-card" style="width:min(460px, 92vw); text-align:center; align-items:center;">
+      <div style="font-size:42px;">🏁</div>
+      <h2 style="font-size:26px; font-weight:900; color:#0f172a;">確定要提早結束並結算嗎？</h2>
+      <p style="font-size:17px; font-weight:700; color:#475569;">系統將立即統計每位同學積分、領地數與三格連線獎勵，公布五組總排名。</p>
+      <div style="display:flex; gap:12px; margin-top:6px;">
+        <button class="btn-top" id="cancelSettleBtn" style="font-size:18px; padding:12px 24px;">取消</button>
+        <button class="primary-btn" id="confirmSettleBtn" style="background:#dc2626; font-size:18px; padding:12px 24px;">🏁 確定結算</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. 音效引擎 (Web Audio API)
+       ============================================================ */
+    let soundEnabled = true;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let actx = null;
+    function beep(freq, dur = 0.12, type = "sine", vol = 0.16) {
+      if (!soundEnabled) return;
+      try {
+        if (!actx) actx = new AudioCtx();
+        const o = actx.createOscillator();
+        const g = actx.createGain();
+        o.type = type;
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(vol, actx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+        o.connect(g);
+        g.connect(actx.destination);
+        o.start();
+        o.stop(actx.currentTime + dur);
+      } catch (e) {}
+    }
+    function playCorrectSound() { beep(523, 0.1); setTimeout(() => beep(659, 0.1), 90); setTimeout(() => beep(784, 0.2), 180); }
+    function playWrongSound() { beep(220, 0.18, "sawtooth", 0.12); setTimeout(() => beep(180, 0.24, "sawtooth", 0.12), 160); }
+    function playFanfare() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, 0.2, "triangle", 0.18), i * 110)); }
+
+    /* ============================================================
+       2. 南一四上 U6–U10 題庫池 (沿用已驗證題庫)
+       ============================================================ */
+    const UNIT_QUESTION_POOLS = {
+      // ===== 單元 6：分數 =====
+      unit6: [
+        {
+          id: "U6_01",
+          unit: "單元 6",
+          title: "蛋糕帶分數判讀",
+          page: 92,
+          section: "第 2 大題第 (1) 小題",
+          prompt: "【📖 課本第 92 頁第 2-(1) 題】1 個蛋糕平分成 8 塊，圖中有 3 個完整蛋糕和 5 塊蛋糕，用「帶分數」表示共有幾個蛋糕？",
+          diagramSvg: `<svg width="280" height="82" viewBox="0 0 280 82" style="max-width: 100%; height: auto; display: block; margin: 6px auto;">
+  <g transform="translate(38,41)">
+    <circle r="28" fill="#fca5a5" stroke="#b91c1c" stroke-width="2.5"/>
+    <line x1="-28" y1="0" x2="28" y2="0" stroke="#fff" stroke-width="1.5"/>
+    <line x1="0" y1="-28" x2="0" y2="28" stroke="#fff" stroke-width="1.5"/>
+    <line x1="-20" y1="-20" x2="20" y2="20" stroke="#fff" stroke-width="1.5"/>
+    <line x1="-20" y1="20" x2="20" y2="-20" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(104,41)">
+    <circle r="28" fill="#fca5a5" stroke="#b91c1c" stroke-width="2.5"/>
+    <line x1="-28" y1="0" x2="28" y2="0" stroke="#fff" stroke-width="1.5"/>
+    <line x1="0" y1="-28" x2="0" y2="28" stroke="#fff" stroke-width="1.5"/>
+    <line x1="-20" y1="-20" x2="20" y2="20" stroke="#fff" stroke-width="1.5"/>
+    <line x1="-20" y1="20" x2="20" y2="-20" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(170,41)">
+    <circle r="28" fill="#fca5a5" stroke="#b91c1c" stroke-width="2.5"/>
+    <line x1="-28" y1="0" x2="28" y2="0" stroke="#fff" stroke-width="1.5"/>
+    <line x1="0" y1="-28" x2="0" y2="28" stroke="#fff" stroke-width="1.5"/>
+    <line x1="-20" y1="-20" x2="20" y2="20" stroke="#fff" stroke-width="1.5"/>
+    <line x1="-20" y1="20" x2="20" y2="-20" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(236,41)">
+    <circle r="28" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
+    <path d="M0,0 L0,-28 A28,28 0 1,1 -20,20 Z" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/>
+    <line x1="-28" y1="0" x2="28" y2="0" stroke="#fff" stroke-width="1.5"/>
+    <line x1="0" y1="-28" x2="0" y2="28" stroke="#fff" stroke-width="1.5"/>
+    <line x1="-20" y1="-20" x2="20" y2="20" stroke="#fff" stroke-width="1.5"/>
+    <line x1="-20" y1="20" x2="20" y2="-20" stroke="#fff" stroke-width="1.5"/>
+  </g>
+</svg>`,
+          options: [
+            { text: "3 又 5/8 個", isCorrect: true, reason: "正解！3 個完整蛋糕加上 5/8 個，帶分數記作 3 又 5/8 個。" },
+            { text: "29/8 個", isCorrect: false, reason: "迷思：29/8 是「假分數」，題目要求用「帶分數」表示。" },
+            { text: "3 又 3/8 個", isCorrect: false, reason: "數錯塊數了，塗色有 5 塊、沒塗的有 3 塊。" },
+            { text: "3 又 5/24 個", isCorrect: false, reason: "迷思：分母應以「1 個蛋糕」平分成的 8 塊為基準，不是全部塊數。" }
+          ]
+        },
+        {
+          id: "U6_02",
+          unit: "單元 6",
+          title: "線段假分數表示",
+          page: 92,
+          section: "第 2 大題第 (2) 小題",
+          prompt: "【📖 課本第 92 頁第 2-(2) 題】每 1 公尺平分成 4 份，塗色的部分共有 7 份，用「假分數」表示是幾公尺？",
+          diagramSvg: `<svg width="280" height="72" viewBox="0 0 280 72" style="max-width: 100%; height: auto; display: block; margin: 6px auto;">
+  <text x="75" y="16" font-size="12" font-weight="900" text-anchor="middle" fill="#334155">1 公尺</text>
+  <text x="195" y="16" font-size="12" font-weight="900" text-anchor="middle" fill="#334155">1 公尺</text>
+  <line x1="15" y1="22" x2="135" y2="22" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="135" y1="22" x2="255" y2="22" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="15" y="30" width="210" height="24" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+  <rect x="225" y="30" width="30" height="24" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
+  <line x1="45" y1="30" x2="45" y2="54" stroke="#15803d" stroke-width="1.5"/>
+  <line x1="75" y1="30" x2="75" y2="54" stroke="#15803d" stroke-width="1.5"/>
+  <line x1="105" y1="30" x2="105" y2="54" stroke="#15803d" stroke-width="1.5"/>
+  <line x1="135" y1="26" x2="135" y2="58" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="165" y1="30" x2="165" y2="54" stroke="#15803d" stroke-width="1.5"/>
+  <line x1="195" y1="30" x2="195" y2="54" stroke="#15803d" stroke-width="1.5"/>
+  <line x1="225" y1="30" x2="225" y2="54" stroke="#15803d" stroke-width="1.5"/>
+</svg>`,
+          options: [
+            { text: "7/4 公尺", isCorrect: true, reason: "正解！每 1 公尺平分 4 份（1 份是 1/4 公尺），7 份就是 7/4 公尺。" },
+            { text: "7/8 公尺", isCorrect: false, reason: "迷思：分母應是「1 公尺」平分的 4 份，不是 2 公尺的 8 份！" },
+            { text: "1 又 3/4 公尺", isCorrect: false, reason: "迷思：1 又 3/4 是帶分數，題目指定要用「假分數」表示。" },
+            { text: "4/7 公尺", isCorrect: false, reason: "分子與分母寫反了！" }
+          ]
+        },
+        {
+          id: "U6_03",
+          unit: "單元 6",
+          title: "雞蛋盒假分數",
+          page: 92,
+          section: "第 2 大題第 (3) 小題",
+          prompt: "【📖 課本第 92 頁第 2-(3) 題】1 盒雞蛋有 10 顆，圖中有 2 整盒和 4 顆雞蛋，用「假分數」表示有幾盒雞蛋？",
+          diagramSvg: `<svg width="280" height="70" viewBox="0 0 280 70" style="max-width: 100%; height: auto; display: block; margin: 6px auto;">
+  <g transform="translate(8,10)">
+    <rect width="82" height="50" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <circle cx="13" cy="15" r="6" fill="#f59e0b"/><circle cx="27" cy="15" r="6" fill="#f59e0b"/><circle cx="41" cy="15" r="6" fill="#f59e0b"/><circle cx="55" cy="15" r="6" fill="#f59e0b"/><circle cx="69" cy="15" r="6" fill="#f59e0b"/>
+    <circle cx="13" cy="35" r="6" fill="#f59e0b"/><circle cx="27" cy="35" r="6" fill="#f59e0b"/><circle cx="41" cy="35" r="6" fill="#f59e0b"/><circle cx="55" cy="35" r="6" fill="#f59e0b"/><circle cx="69" cy="35" r="6" fill="#f59e0b"/>
+  </g>
+  <g transform="translate(99,10)">
+    <rect width="82" height="50" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <circle cx="13" cy="15" r="6" fill="#f59e0b"/><circle cx="27" cy="15" r="6" fill="#f59e0b"/><circle cx="41" cy="15" r="6" fill="#f59e0b"/><circle cx="55" cy="15" r="6" fill="#f59e0b"/><circle cx="69" cy="15" r="6" fill="#f59e0b"/>
+    <circle cx="13" cy="35" r="6" fill="#f59e0b"/><circle cx="27" cy="35" r="6" fill="#f59e0b"/><circle cx="41" cy="35" r="6" fill="#f59e0b"/><circle cx="55" cy="35" r="6" fill="#f59e0b"/><circle cx="69" cy="35" r="6" fill="#f59e0b"/>
+  </g>
+  <g transform="translate(190,10)">
+    <rect width="82" height="50" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
+    <circle cx="13" cy="15" r="6" fill="#f59e0b"/><circle cx="27" cy="15" r="6" fill="#f59e0b"/>
+    <circle cx="13" cy="35" r="6" fill="#f59e0b"/><circle cx="27" cy="35" r="6" fill="#f59e0b"/>
+    <circle cx="41" cy="15" r="6" fill="#e2e8f0"/><circle cx="55" cy="15" r="6" fill="#e2e8f0"/><circle cx="69" cy="15" r="6" fill="#e2e8f0"/>
+    <circle cx="41" cy="35" r="6" fill="#e2e8f0"/><circle cx="55" cy="35" r="6" fill="#e2e8f0"/><circle cx="69" cy="35" r="6" fill="#e2e8f0"/>
+  </g>
+</svg>`,
+          options: [
+            { text: "24/10 盒", isCorrect: true, reason: "正解！2 整盒是 20 顆，加上 4 顆共 24 顆，每盒 10 顆，所以是 24/10 盒。" },
+            { text: "2 又 4/10 盒", isCorrect: false, reason: "迷思：題目指定要用「假分數」表示，不是帶分數。" },
+            { text: "24/30 盒", isCorrect: false, reason: "迷思：分母是「1 盒」的 10 顆，不是 3 個盒子的 30 格。" },
+            { text: "14/10 盒", isCorrect: false, reason: "漏算了一整盒 10 顆雞蛋。" }
+          ]
+        },
+        {
+          id: "U6_04",
+          unit: "單元 6",
+          title: "真假帶分數分類",
+          page: 93,
+          section: "第 3 大題分類",
+          prompt: "【📖 課本第 93 頁第 3 題】在「1/12、9/9、15/6、3 又 3/7」四個分數中，哪一個是「真分數」？",
+          options: [
+            { text: "1/12", isCorrect: true, reason: "正解！分子 1 小於分母 12，所以 1/12 是真分數。" },
+            { text: "9/9", isCorrect: false, reason: "迷思：分子等於分母（9＝9）的分數也是「假分數」喔！" },
+            { text: "15/6", isCorrect: false, reason: "分子 15 大於分母 6，這是假分數。" },
+            { text: "3 又 3/7", isCorrect: false, reason: "由整數 3 與真分數 3/7 合起來的是帶分數。" }
+          ]
+        },
+        {
+          id: "U6_05",
+          unit: "單元 6",
+          title: "假分數與帶分數互換",
+          page: 93,
+          section: "第 4 大題互換",
+          prompt: "【📖 課本第 93 頁第 4-(3) 題】把假分數 28/5 換成帶分數，結果是多少？",
+          options: [
+            { text: "5 又 3/5", isCorrect: true, reason: "正解！28 ÷ 5 ＝ 5 ... 3，商 5 是整數，餘數 3 是分子，即 5 又 3/5。" },
+            { text: "5 又 5/3", isCorrect: false, reason: "餘數與除數放反了，分母維持 5 不變。" },
+            { text: "4 又 8/5", isCorrect: false, reason: "8/5 還是假分數，沒有換成最簡帶分數形式。" },
+            { text: "3 又 5/5", isCorrect: false, reason: "商與餘數位置對調錯誤。" }
+          ]
+        },
+        {
+          id: "U6_06",
+          unit: "單元 6",
+          title: "分數數線判讀",
+          page: 93,
+          section: "第 5 大題分數數線",
+          prompt: "【📖 課本第 93 頁第 5 題分數數線】以 1/2 為刻度的數線上，假分數 5/2 換成帶分數是多少？整數 3 換成假分數又是多少？",
+          diagramSvg: `<svg width="280" height="75" viewBox="0 0 280 75" style="max-width: 100%; height: auto; display: block; margin: 6px auto;">
+  <line x1="15" y1="36" x2="265" y2="36" stroke="#1e293b" stroke-width="2.5"/>
+  <polygon points="265,31 275,36 265,41" fill="#1e293b"/>
+  <line x1="25" y1="28" x2="25" y2="44" stroke="#1e293b" stroke-width="2"/><text x="25" y="58" font-size="12" font-weight="900" text-anchor="middle">0</text>
+  <line x1="65" y1="31" x2="65" y2="41" stroke="#64748b" stroke-width="2"/><text x="65" y="20" font-size="11" font-weight="800" text-anchor="middle">1/2</text>
+  <line x1="105" y1="28" x2="105" y2="44" stroke="#1e293b" stroke-width="2"/><text x="105" y="58" font-size="12" font-weight="900" text-anchor="middle">1</text>
+  <line x1="145" y1="31" x2="145" y2="41" stroke="#64748b" stroke-width="2"/><text x="145" y="58" font-size="11" font-weight="800" text-anchor="middle">1又1/2</text>
+  <line x1="185" y1="28" x2="185" y2="44" stroke="#1e293b" stroke-width="2"/><text x="185" y="58" font-size="12" font-weight="900" text-anchor="middle">2</text>
+  <line x1="225" y1="31" x2="225" y2="41" stroke="#dc2626" stroke-width="2.5"/><text x="225" y="20" font-size="12" font-weight="900" text-anchor="middle" fill="#dc2626">5/2</text>
+  <text x="225" y="60" font-size="12" font-weight="900" text-anchor="middle" fill="#dc2626">( ? )</text>
+  <line x1="255" y1="28" x2="255" y2="44" stroke="#2563eb" stroke-width="2.5"/><text x="255" y="58" font-size="12" font-weight="900" text-anchor="middle" fill="#2563eb">3</text>
+  <text x="255" y="20" font-size="12" font-weight="900" text-anchor="middle" fill="#2563eb">[ ? ]</text>
+</svg>`,
+          options: [
+            { text: "2 又 1/2 ； 6/2", isCorrect: true, reason: "正解！5/2 ＝ 2 又 1/2；整數 3 ＝ 3 × 2 ÷ 2 ＝ 6/2。" },
+            { text: "2 又 1/2 ； 3/2", isCorrect: false, reason: "3/2 是 1 又 1/2，整數 3 有 6 個 1/2，應是 6/2。" },
+            { text: "5 又 1/2 ； 6/2", isCorrect: false, reason: "5/2 是 2 又 1/2，不是 5 又 1/2。" },
+            { text: "2 又 2/2 ； 5/2", isCorrect: false, reason: "帶分數的分數部分必須是真分數。" }
+          ]
+        }
+      ],
+
+      // ===== 單元 7：數量關係 =====
+      unit7: [
+        {
+          id: "U7_01",
+          unit: "單元 7",
+          title: "奇數乘奇數規律",
+          page: 105,
+          section: "試試看第 2 題",
+          prompt: "【📖 課本第 105 頁試試看】不直接算出答案，觀察十十乘法表規律：「351 × 49」的積是奇數還是偶數？",
+          options: [
+            { text: "奇數", isCorrect: true, reason: "正解！351 是奇數、49 也是奇數，奇數 × 奇數 一定是奇數！" },
+            { text: "偶數", isCorrect: false, reason: "迷思：只有乘數中含有偶數時，積才會是偶數。" },
+            { text: "有時候奇數、有時候偶數", isCorrect: false, reason: "奇數乘奇數的結果固定一定是奇數。" },
+            { text: "無法判斷", isCorrect: false, reason: "只看個位數 1 × 9 ＝ 9 即可判斷是奇數。" }
+          ]
+        },
+        {
+          id: "U7_02",
+          unit: "單元 7",
+          title: "偶數乘法規律",
+          page: 105,
+          section: "乘法表奇偶規律",
+          prompt: "【📖 課本第 105 頁】觀察十十乘法表：偶數乘以奇數（例如 12 × 35），所得的積一定是什麼數？",
+          options: [
+            { text: "偶數", isCorrect: true, reason: "正解！偶數 × 奇數 一定是偶數。" },
+            { text: "奇數", isCorrect: false, reason: "只要有偶數相乘，積就會是 2 的倍數（偶數）。" },
+            { text: "奇數或偶數都有可能", isCorrect: false, reason: "規律固定為偶數。" },
+            { text: "0", isCorrect: false, reason: "非 0 的數相乘不會變成 0。" }
+          ]
+        },
+        {
+          id: "U7_03",
+          unit: "單元 7",
+          title: "菱形數陣規律",
+          page: 106,
+          section: "第 1 大題數的規律",
+          prompt: "【📖 課本第 106 頁第 1 題】觀察菱形數陣的規律（第 1 列 1,2,3,4,5；第 2 列 6,7,8,9,10...），請問第 4 列第 4 格（18 的右下方）應填入哪一個數？",
+          diagramSvg: `<svg width="240" height="90" viewBox="0 0 240 90" style="max-width: 100%; height: auto; display: block; margin: 6px auto;">
+  <text x="120" y="18" font-size="12" font-weight="900" text-anchor="middle" fill="#334155">斜排規律：1→2→3→4→5，下一排 6→7→8→9→10</text>
+  <rect x="20" y="30" width="38" height="26" fill="#e2e8f0" stroke="#64748b"/><text x="39" y="48" font-size="13" font-weight="900" text-anchor="middle">16</text>
+  <rect x="60" y="30" width="38" height="26" fill="#e2e8f0" stroke="#64748b"/><text x="79" y="48" font-size="13" font-weight="900" text-anchor="middle">17</text>
+  <rect x="100" y="30" width="38" height="26" fill="#e2e8f0" stroke="#64748b"/><text x="119" y="48" font-size="13" font-weight="900" text-anchor="middle">18</text>
+  <rect x="140" y="30" width="38" height="26" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/><text x="159" y="48" font-size="13" font-weight="900" text-anchor="middle" fill="#b45309">?</text>
+  <rect x="180" y="30" width="38" height="26" fill="#e2e8f0" stroke="#64748b"/><text x="199" y="48" font-size="13" font-weight="900" text-anchor="middle">20</text>
+  <text x="120" y="76" font-size="12" font-weight="800" text-anchor="middle" fill="#2563eb">上方相鄰格是 14，相鄰兩斜排相差 5</text>
+</svg>`,
+          options: [
+            { text: "19", isCorrect: true, reason: "正解！同斜排每次加 1（18＋1＝19），或從上方 14＋5＝19。" },
+            { text: "13", isCorrect: false, reason: "13 是上一斜排的數字。" },
+            { text: "23", isCorrect: false, reason: "23 是下一斜排（21~25）的數字。" },
+            { text: "15", isCorrect: false, reason: "15 是第 3 斜排最後一個數。" }
+          ]
+        },
+        {
+          id: "U7_04",
+          unit: "單元 7",
+          title: "遊覽車靠窗座位",
+          page: 106,
+          section: "第 2 大題第 (1) 小題",
+          prompt: "【📖 課本第 106 頁第 2-(1) 題】遊覽車左邊每排 2 座位（1、2／4、5…），右邊每排 1 座位（3／6／9…）。空位剩 5、9、13、18 號，小晶想坐「靠窗」位置，可以選哪些？",
+          diagramSvg: `<svg width="260" height="118" viewBox="0 0 260 118" style="max-width: 100%; height: auto; display: block; margin: 6px auto;">
+  <rect x="65" y="4" width="130" height="110" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+  <rect x="75" y="10" width="38" height="16" rx="4" fill="#fff" stroke="#16a34a"/><text x="94" y="22" font-size="10" font-weight="900" text-anchor="middle">司機</text>
+  <text x="174" y="22" font-size="10" font-weight="900" text-anchor="middle" fill="#15803d">門</text>
+  <g font-size="10" font-weight="900" text-anchor="middle">
+    <rect x="75" y="32" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="86" y="43">1</text>
+    <rect x="100" y="32" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="111" y="43">2</text>
+    <rect x="163" y="32" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="174" y="43">3</text>
+    <rect x="75" y="48" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="86" y="59">4</text>
+    <rect x="100" y="48" width="22" height="14" rx="3" fill="#fef08a" stroke="#ca8a04"/><text x="111" y="59">5</text>
+    <rect x="163" y="48" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="174" y="59">6</text>
+    <rect x="75" y="64" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="86" y="75">7</text>
+    <rect x="100" y="64" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="111" y="75">8</text>
+    <rect x="163" y="64" width="22" height="14" rx="3" fill="#fef08a" stroke="#ca8a04"/><text x="174" y="75">9</text>
+    <rect x="75" y="80" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="86" y="91">10</text>
+    <rect x="100" y="80" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="111" y="91">11</text>
+    <rect x="163" y="80" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="174" y="91">12</text>
+    <rect x="75" y="96" width="22" height="14" rx="3" fill="#fef08a" stroke="#ca8a04"/><text x="86" y="107">13</text>
+    <rect x="100" y="96" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="111" y="107">14</text>
+    <rect x="163" y="96" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="174" y="107">15</text>
+  </g>
+  <text x="142" y="72" font-size="10" font-weight="800" text-anchor="middle" fill="#15803d">走道</text>
+</svg>`,
+          options: [
+            { text: "9 號、13 號、18 號", isCorrect: true, reason: "正解！13 號是左邊靠窗，9 號與 18 號是右邊單人座（既靠窗又靠走道）；5 號只靠走道。" },
+            { text: "5 號、9 號、13 號", isCorrect: false, reason: "迷思：5 號在左排第 2 列靠走道，不靠窗；18 號是 3 的倍數在右排靠窗。" },
+            { text: "只有 13 號", isCorrect: false, reason: "右排 3 的倍數（9、18 號）也全部靠窗喔！" },
+            { text: "5 號、18 號", isCorrect: false, reason: "5 號靠走道不靠窗，漏掉了 9 號與 13 號。" }
+          ]
+        },
+        {
+          id: "U7_05",
+          unit: "單元 7",
+          title: "靠窗又靠走道座位",
+          page: 106,
+          section: "第 2 大題第 (3) 小題",
+          prompt: "【📖 課本第 106 頁第 2-(3) 題】空位剩 5、9、13、18 號，小美想坐「靠窗又要靠走道」的位置，她可以選哪些號碼？",
+          diagramSvg: `<svg width="260" height="118" viewBox="0 0 260 118" style="max-width: 100%; height: auto; display: block; margin: 6px auto;">
+  <rect x="65" y="4" width="130" height="110" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+  <rect x="75" y="10" width="38" height="16" rx="4" fill="#fff" stroke="#16a34a"/><text x="94" y="22" font-size="10" font-weight="900" text-anchor="middle">司機</text>
+  <text x="174" y="22" font-size="10" font-weight="900" text-anchor="middle" fill="#15803d">門</text>
+  <g font-size="10" font-weight="900" text-anchor="middle">
+    <rect x="75" y="32" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="86" y="43">1</text>
+    <rect x="100" y="32" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="111" y="43">2</text>
+    <rect x="163" y="32" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="174" y="43">3</text>
+    <rect x="75" y="48" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="86" y="59">4</text>
+    <rect x="100" y="48" width="22" height="14" rx="3" fill="#fef08a" stroke="#ca8a04"/><text x="111" y="59">5</text>
+    <rect x="163" y="48" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="174" y="59">6</text>
+    <rect x="75" y="64" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="86" y="75">7</text>
+    <rect x="100" y="64" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="111" y="75">8</text>
+    <rect x="163" y="64" width="22" height="14" rx="3" fill="#fef08a" stroke="#ca8a04"/><text x="174" y="75">9</text>
+    <rect x="75" y="80" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="86" y="91">10</text>
+    <rect x="100" y="80" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="111" y="91">11</text>
+    <rect x="163" y="80" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="174" y="91">12</text>
+    <rect x="75" y="96" width="22" height="14" rx="3" fill="#fef08a" stroke="#ca8a04"/><text x="86" y="107">13</text>
+    <rect x="100" y="96" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="111" y="107">14</text>
+    <rect x="163" y="96" width="22" height="14" rx="3" fill="#fff" stroke="#16a34a"/><text x="174" y="107">15</text>
+  </g>
+  <text x="142" y="72" font-size="10" font-weight="800" text-anchor="middle" fill="#15803d">走道</text>
+</svg>`,
+          options: [
+            { text: "9 號、18 號", isCorrect: true, reason: "正解！右邊每排只有 1 個座位（3 的倍數），所以 9 號與 18 號同時靠窗又靠走道！" },
+            { text: "5 號、13 號", isCorrect: false, reason: "左邊每排有 2 座位，5 號只靠走道、13 號只靠窗。" },
+            { text: "9 號、13 號、18 號", isCorrect: false, reason: "13 號只靠窗，沒有靠走道。" },
+            { text: "全部都可以", isCorrect: false, reason: "只有右排單人座能同時靠窗又靠走道。" }
+          ]
+        },
+        {
+          id: "U7_06",
+          unit: "單元 7",
+          title: "奇偶數加法路線",
+          page: 107,
+          section: "第 4 大題奇偶路線",
+          prompt: "【📖 課本第 107 頁第 4 題】從數字 5 出發走「加法路線」，要加上哪些數（例如 ＋2 變成 7），結果才會一直是「奇數」？",
+          options: [
+            { text: "偶數（例如 2、4、6、8）", isCorrect: true, reason: "正解！奇數 ＋ 偶數 ＝ 奇數；若加上奇數，奇＋奇會變成偶數！" },
+            { text: "奇數（例如 1、3、5、7）", isCorrect: false, reason: "迷思：奇數 ＋ 奇數 ＝ 偶數（如 5＋3＝8），不是奇數。" },
+            { text: "任何數都可以", isCorrect: false, reason: "加上奇數會變成偶數。" },
+            { text: "只有 0 才可以", isCorrect: false, reason: "所有偶數加上奇數結果都是奇數。" }
+          ]
+        }
+      ],
+
+      // ===== 單元 8：整數四則 =====
+      unit8: [
+        {
+          id: "U8_01",
+          unit: "單元 8",
+          title: "先除後加併式應用",
+          page: 119,
+          section: "第 3 大題",
+          prompt: "【📖 課本第 119 頁第 3 題】番茄 3 盒賣 240 元，奇異果 1 盒賣 60 元，媽媽各買 1 盒，共要付幾元？",
+          options: [
+            { text: "140 元", isCorrect: true, reason: "正解！240 ÷ 3 ＋ 60 ＝ 80 ＋ 60 ＝ 140 元。" },
+            { text: "100 元", isCorrect: false, reason: "迷思：誤算成 (240＋60) ÷ 3 ＝ 100，要先算番茄 1 盒的價錢再加奇異果！" },
+            { text: "300 元", isCorrect: false, reason: "這是 3 盒番茄加 1 盒奇異果的價錢，題目問各買 1 盒。" },
+            { text: "180 元", isCorrect: false, reason: "除法計算錯誤。" }
+          ]
+        },
+        {
+          id: "U8_02",
+          unit: "單元 8",
+          title: "先除後減併式應用",
+          page: 119,
+          section: "第 4 大題",
+          prompt: "【📖 課本第 119 頁第 4 題】1 條法國麵包賣 75 元，4 個餐包賣 60 元，1 條法國麵包比 1 個餐包貴幾元？",
+          options: [
+            { text: "60 元", isCorrect: true, reason: "正解！75 － 60 ÷ 4 ＝ 75 － 15 ＝ 60 元。" },
+            { text: "15 元", isCorrect: false, reason: "15 元是 1 個餐包的價錢（75 － 60 則是沒先除 4）。" },
+            { text: "45 元", isCorrect: false, reason: "除法或減法計算錯誤。" },
+            { text: "50 元", isCorrect: false, reason: "計算錯誤：60 ÷ 4 ＝ 15，75 － 15 ＝ 60。" }
+          ]
+        },
+        {
+          id: "U8_03",
+          unit: "單元 8",
+          title: "有括號先算練習",
+          page: 120,
+          section: "第 1 大題第 (5) 小題",
+          prompt: "【📖 課本第 120 頁第 1-(5) 題】請在小白板列出步驟計算：264 －（100 － 36）＝？",
+          options: [
+            { text: "200", isCorrect: true, reason: "正解！括號先算 100 － 36 ＝ 64，再算 264 － 64 ＝ 200。" },
+            { text: "128", isCorrect: false, reason: "迷思：忘記有括號要先算，直接由左往右算 264 － 100 － 36 ＝ 128！" },
+            { text: "190", isCorrect: false, reason: "減法進退位計算錯誤。" },
+            { text: "228", isCorrect: false, reason: "計算錯誤：100 － 36 ＝ 64，不是 36。" }
+          ]
+        },
+        {
+          id: "U8_04",
+          unit: "單元 8",
+          title: "先乘除後加減",
+          page: 120,
+          section: "第 1 大題第 (6) 小題",
+          prompt: "【📖 課本第 120 頁第 1-(6) 題】請在小白板列出步驟計算：300 － 55 × 4 ＝？",
+          options: [
+            { text: "80", isCorrect: true, reason: "正解！先乘後減：55 × 4 ＝ 220，300 － 220 ＝ 80。" },
+            { text: "980", isCorrect: false, reason: "迷思：誤由左往右先算 300 － 55 ＝ 245，再乘以 4 得到 980！" },
+            { text: "70", isCorrect: false, reason: "乘法 55 × 4 ＝ 220 計算有誤。" },
+            { text: "120", isCorrect: false, reason: "計算錯誤。" }
+          ]
+        },
+        {
+          id: "U8_05",
+          unit: "單元 8",
+          title: "存錢買積木差額",
+          page: 121,
+          section: "第 3 大題第 (2) 小題",
+          prompt: "【📖 課本第 121 頁第 3-(2) 題】廷軒想買一組 500 元的積木，他每天存 35 元，已經存了一星期（7 天），還差幾元？",
+          options: [
+            { text: "255 元", isCorrect: true, reason: "正解！500 － 35 × 7 ＝ 500 － 245 ＝ 255 元。" },
+            { text: "245 元", isCorrect: false, reason: "245 元是已經存到的錢，題目問「還差幾元」。" },
+            { text: "465 元", isCorrect: false, reason: "忘了乘以一星期 7 天。" },
+            { text: "265 元", isCorrect: false, reason: "減法退位計算錯誤。" }
+          ]
+        },
+        {
+          id: "U8_06",
+          unit: "單元 8",
+          title: "調配鮮奶茶平分",
+          page: 121,
+          section: "第 3 大題第 (4) 小題",
+          prompt: "【📖 課本第 121 頁第 3-(4) 題】阿姨把 150 毫升的紅茶和 450 毫升的鮮奶調和成鮮奶茶，再平分成 5 杯，每杯有幾毫升？",
+          options: [
+            { text: "120 毫升", isCorrect: true, reason: "正解！（150 ＋ 450）÷ 5 ＝ 600 ÷ 5 ＝ 120 毫升。" },
+            { text: "240 毫升", isCorrect: false, reason: "迷思：列式沒加括號變成 150 ＋ 450 ÷ 5 ＝ 150 ＋ 90 ＝ 240！" },
+            { text: "480 毫升", isCorrect: false, reason: "這是沒加括號先算 150 ÷ 5 ＋ 450 的錯誤算式。" },
+            { text: "600 毫升", isCorrect: false, reason: "忘了平分成 5 杯。" }
+          ]
+        }
+      ],
+
+      // ===== 單元 9：小數 =====
+      unit9: [
+        {
+          id: "U9_01",
+          unit: "單元 9",
+          title: "二位小數位值認識",
+          page: 136,
+          section: "第 1 大題第 (2) 小題",
+          prompt: "【📖 課本第 136 頁第 1-(2) 題】107.27 的「十位數字」、「十分位數字」、「百分位數字」分別是多少？",
+          options: [
+            { text: "0 、 2 、 7", isCorrect: true, reason: "正解！十位是 0、十分位（小數點後第1位）是 2、百分位（小數點後第2位）是 7。" },
+            { text: "1 、 2 、 7", isCorrect: false, reason: "1 是百位數字，十位數字是 0。" },
+            { text: "0 、 7 、 2", isCorrect: false, reason: "十分位與百分位順序寫反了。" },
+            { text: "7 、 2 、 7", isCorrect: false, reason: "7 是個位數字，十位數字是 0。" }
+          ]
+        },
+        {
+          id: "U9_02",
+          unit: "單元 9",
+          title: "0.01 計數單位換算",
+          page: 136,
+          section: "第 1 大題第 (4) 小題",
+          prompt: "【📖 課本第 136 頁第 1-(4) 題】0.87 是幾個 0.01 合起來的？那 100 個 0.01 合起來是多少？",
+          options: [
+            { text: "87 個 ； 1", isCorrect: true, reason: "正解！0.87 ＝ 87 個 0.01；100 個 0.01 滿百進位等於 1。" },
+            { text: "87 個 ； 0.1", isCorrect: false, reason: "10 個 0.01 才是 0.1，100 個 0.01 是 1。" },
+            { text: "8.7 個 ； 10", isCorrect: false, reason: "計數個數應為整數 87 個。" },
+            { text: "7 個 ； 1", isCorrect: false, reason: "0.87 的十分位 8 也代表 80 個 0.01，合起來是 87 個。" }
+          ]
+        },
+        {
+          id: "U9_03",
+          unit: "單元 9",
+          title: "小數大小比較",
+          page: 136,
+          section: "第 2 大題比大小",
+          prompt: "【📖 課本第 136 頁第 2 題】比較兩小數的大小：4.04 □ 4.4，框框中應該填入哪一個符號？",
+          options: [
+            { text: "＜ （4.04 小於 4.4）", isCorrect: true, reason: "正解！十分位 0 ＜ 4，或看成 4.04 ＜ 4.40，所以 4.04 小於 4.4！" },
+            { text: "＞ （4.04 大於 4.4）", isCorrect: false, reason: "迷思：不能比小數點後位數多寡，4.4 ＝ 4.40 ＞ 4.04。" },
+            { text: "＝ （4.04 等於 4.4）", isCorrect: false, reason: "4.04 的 0 在十分位，與 4.4 的 4 在十分位不同。" },
+            { text: "無法比較", isCorrect: false, reason: "補零對齊後即可輕鬆比較大小。" }
+          ]
+        },
+        {
+          id: "U9_04",
+          unit: "單元 9",
+          title: "小數數線移動",
+          page: 136,
+          section: "第 3 大題小數數線",
+          prompt: "【📖 課本第 136 頁第 3 題】在每小格代表 0.1 的數線上，從 8.6 往左移 6 小格，會停在哪一個數？",
+          diagramSvg: `<svg width="280" height="68" viewBox="0 0 280 68" style="max-width: 100%; height: auto; display: block; margin: 6px auto;">
+  <line x1="15" y1="36" x2="265" y2="36" stroke="#1e293b" stroke-width="2.5"/>
+  <line x1="40" y1="26" x2="40" y2="46" stroke="#1e293b" stroke-width="2.5"/><text x="40" y="60" font-size="12" font-weight="900" text-anchor="middle">8</text>
+  <line x1="65" y1="31" x2="65" y2="41" stroke="#64748b"/><line x1="90" y1="31" x2="90" y2="41" stroke="#64748b"/>
+  <line x1="115" y1="31" x2="115" y2="41" stroke="#64748b"/><line x1="140" y1="31" x2="140" y2="41" stroke="#64748b"/>
+  <line x1="165" y1="29" x2="165" y2="43" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="190" y1="28" x2="190" y2="44" stroke="#dc2626" stroke-width="2.5"/><text x="190" y="60" font-size="12" font-weight="900" text-anchor="middle" fill="#dc2626">8.6</text>
+  <line x1="215" y1="31" x2="215" y2="41" stroke="#64748b"/><line x1="240" y1="31" x2="240" y2="41" stroke="#64748b"/>
+  <path d="M190,24 Q115,4 40,24" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="115" y="13" font-size="11" font-weight="900" text-anchor="middle" fill="#2563eb">← 往左移 6 小格 (－0.6)</text>
+</svg>`,
+          options: [
+            { text: "8 （或 8.0）", isCorrect: true, reason: "正解！8.6 － 0.6 ＝ 8.0，也就是整數 8。" },
+            { text: "8.2", isCorrect: false, reason: "往左只移動了 4 小格。" },
+            { text: "9.2", isCorrect: false, reason: "迷思：方向看反了，往右移 6 小格才是 8.6 ＋ 0.6 ＝ 9.2。" },
+            { text: "2.6", isCorrect: false, reason: "迷思：誤減成 6 而不是 0.6！" }
+          ]
+        },
+        {
+          id: "U9_05",
+          unit: "單元 9",
+          title: "公分換公尺小數減法",
+          page: 137,
+          section: "第 4 大題第 (1) 小題",
+          prompt: "【📖 課本第 137 頁第 4-(1) 題】1 條彩帶長 12.9 公尺，小黎做勞作用掉 58 公分後，剩下幾公尺的彩帶？（提示：1 公分＝0.01 公尺）",
+          options: [
+            { text: "12.32 公尺", isCorrect: true, reason: "正解！58 公分 ＝ 0.58 公尺，12.90 － 0.58 ＝ 12.32 公尺。" },
+            { text: "12.48 公尺", isCorrect: false, reason: "迷思：百分位補 0 退位減法錯誤，0 減 8 借位後應得 2。" },
+            { text: "7.1 公尺", isCorrect: false, reason: "迷思：誤把 58 公分當成 5.8 公尺了！" },
+            { text: "12.42 公尺", isCorrect: false, reason: "十分位退位後 8 － 5 ＝ 3，不是 4。" }
+          ]
+        },
+        {
+          id: "U9_06",
+          unit: "單元 9",
+          title: "整數減二位小數",
+          page: 137,
+          section: "第 4 大題第 (2) 小題",
+          prompt: "【📖 課本第 137 頁第 4-(2) 題】一瓶 2 公升的牛奶，銘銘喝掉 0.65 公升，還剩下幾公升的牛奶？",
+          options: [
+            { text: "1.35 公升", isCorrect: true, reason: "正解！將 2 看成 2.00，2.00 － 0.65 ＝ 1.35 公升。" },
+            { text: "1.45 公升", isCorrect: false, reason: "迷思：十分位忘記被借走 1，算成 10－6＝4。" },
+            { text: "1.65 公升", isCorrect: false, reason: "迷思：直接把 2 減 0，小數部分照抄 0.65。" },
+            { text: "2.65 公升", isCorrect: false, reason: "誤用加法計算。" }
+          ]
+        }
+      ],
+
+      // ===== 單元 10：長度 =====
+      unit10: [
+        {
+          id: "U10_01",
+          unit: "單元 10",
+          title: "生活長度單位選擇",
+          page: 148,
+          section: "第 1 大題填單位",
+          prompt: "【📖 課本第 148 頁第 1 題】在（　）裡填入合適的長度單位：雙龍七彩吊橋全長是 342（　）；中央山脈全長是 340（　）。",
+          options: [
+            { text: "公尺 ； 公里", isCorrect: true, reason: "正解！吊橋長約 342 公尺；橫跨臺灣的中央山脈長約 340 公里。" },
+            { text: "公里 ； 公里", isCorrect: false, reason: "吊橋全長 342 公里比整個臺灣高鐵路線還長，應為公尺。" },
+            { text: "公分 ； 公尺", isCorrect: false, reason: "342 公分只有 3 公尺多，太短了。" },
+            { text: "公尺 ； 公尺", isCorrect: false, reason: "中央山脈 340 公尺比吊橋還短，不合理，應為公里。" }
+          ]
+        },
+        {
+          id: "U10_02",
+          unit: "單元 10",
+          title: "公尺換算公里公尺",
+          page: 148,
+          section: "第 2 大題第 (1) 小題",
+          prompt: "【📖 課本第 148 頁第 2-(1) 題】單位換算：9087 公尺 ＝（　　）公里（　　）公尺？",
+          options: [
+            { text: "9 公里 87 公尺", isCorrect: true, reason: "正解！1 公里 ＝ 1000 公尺，9000 公尺 ＝ 9 公里，剩下 87 公尺。" },
+            { text: "90 公里 87 公尺", isCorrect: false, reason: "迷思：誤以為 1 公里 ＝ 100 公尺。" },
+            { text: "9 公里 870 公尺", isCorrect: false, reason: "087 公尺是 87 公尺，不能多補 0 變成 870。" },
+            { text: "9 公里 807 公尺", isCorrect: false, reason: "十位與百位數字看錯。" }
+          ]
+        },
+        {
+          id: "U10_03",
+          unit: "單元 10",
+          title: "公里公尺減法計算",
+          page: 148,
+          section: "第 3 大題第 (2) 小題",
+          prompt: "【📖 課本第 148 頁第 3-(2) 題】請在小白板列出直式計算：7 km － 3 km 85 m ＝（　）km（　）m？",
+          options: [
+            { text: "3 km 915 m", isCorrect: true, reason: "正解！借 1 km ＝ 1000 m，1000 － 85 ＝ 915 m；6 － 3 ＝ 3 km。" },
+            { text: "4 km 85 m", isCorrect: false, reason: "迷思：忘記 0 m 不能直接減 85 m，也忘記向公里借位。" },
+            { text: "3 km 15 m", isCorrect: false, reason: "迷思：誤以為 1 公里 ＝ 100 公尺，算成 100 － 85 ＝ 15。" },
+            { text: "4 km 915 m", isCorrect: false, reason: "公里借 1 後剩下 6 km，6 － 3 ＝ 3 km。" }
+          ]
+        },
+        {
+          id: "U10_04",
+          unit: "單元 10",
+          title: "路線距離相加換算",
+          page: 149,
+          section: "第 4 大題第 (1) 小題",
+          prompt: "【📖 課本第 149 頁第 4-(1) 題路線圖】振凌從學校經過公園到市場（706m ＋ 730m），一共是幾公里幾公尺？",
+          diagramSvg: `<svg width="280" height="90" viewBox="0 0 280 90" style="max-width: 100%; height: auto; display: block; margin: 6px auto;">
+  <circle cx="30" cy="45" r="8" fill="#ef4444"/><text x="30" y="70" font-size="11" font-weight="900" text-anchor="middle">市場</text>
+  <circle cx="120" cy="20" r="7" fill="#f59e0b"/><text x="120" y="11" font-size="11" font-weight="900" text-anchor="middle">振凌家</text>
+  <circle cx="165" cy="70" r="7" fill="#22c55e"/><text x="165" y="86" font-size="11" font-weight="900" text-anchor="middle">公園</text>
+  <circle cx="250" cy="45" r="8" fill="#2563eb"/><text x="250" y="70" font-size="11" font-weight="900" text-anchor="middle">學校</text>
+  <line x1="30" y1="45" x2="120" y2="20" stroke="#64748b" stroke-width="2" stroke-dasharray="3,2"/><text x="68" y="25" font-size="10" font-weight="800">455m</text>
+  <line x1="120" y1="20" x2="250" y2="45" stroke="#64748b" stroke-width="2" stroke-dasharray="3,2"/><text x="188" y="25" font-size="10" font-weight="800">1000m</text>
+  <line x1="30" y1="45" x2="165" y2="70" stroke="#16a34a" stroke-width="2.5"/><text x="90" y="72" font-size="11" font-weight="900" fill="#15803d">730m</text>
+  <line x1="165" y1="70" x2="250" y2="45" stroke="#16a34a" stroke-width="2.5"/><text x="215" y="72" font-size="11" font-weight="900" fill="#15803d">706m</text>
+</svg>`,
+          options: [
+            { text: "1 公里 436 公尺", isCorrect: true, reason: "正解！706 ＋ 730 ＝ 1436 公尺 ＝ 1 公里 436 公尺。" },
+            { text: "1 公里 455 公尺", isCorrect: false, reason: "這是永香經過振凌家（1000＋455）的距離。" },
+            { text: "14 公里 36 公尺", isCorrect: false, reason: "換算進位錯誤：1000 公尺才是 1 公里。" },
+            { text: "1 公里 36 公尺", isCorrect: false, reason: "百位數字 400 公尺漏掉了。" }
+          ]
+        },
+        {
+          id: "U10_05",
+          unit: "單元 10",
+          title: "兩條路線距離比較",
+          page: 149,
+          section: "第 4 大題第 (3) 小題",
+          prompt: "【📖 課本第 149 頁第 4-(3) 題路線圖】振凌走公園路線（1436m）與永香走振凌家路線（1455m），兩條路線相差幾公尺？",
+          diagramSvg: `<svg width="280" height="90" viewBox="0 0 280 90" style="max-width: 100%; height: auto; display: block; margin: 6px auto;">
+  <circle cx="30" cy="45" r="8" fill="#ef4444"/><text x="30" y="70" font-size="11" font-weight="900" text-anchor="middle">市場</text>
+  <circle cx="120" cy="20" r="7" fill="#f59e0b"/><text x="120" y="11" font-size="11" font-weight="900" text-anchor="middle">振凌家</text>
+  <circle cx="165" cy="70" r="7" fill="#22c55e"/><text x="165" y="86" font-size="11" font-weight="900" text-anchor="middle">公園</text>
+  <circle cx="250" cy="45" r="8" fill="#2563eb"/><text x="250" y="70" font-size="11" font-weight="900" text-anchor="middle">學校</text>
+  <line x1="30" y1="45" x2="120" y2="20" stroke="#f59e0b" stroke-width="2.5"/><text x="68" y="25" font-size="10" font-weight="900" fill="#b45309">455m</text>
+  <line x1="120" y1="20" x2="250" y2="45" stroke="#f59e0b" stroke-width="2.5"/><text x="188" y="25" font-size="10" font-weight="900" fill="#b45309">1000m</text>
+  <line x1="30" y1="45" x2="165" y2="70" stroke="#16a34a" stroke-width="2.5"/><text x="90" y="72" font-size="11" font-weight="900" fill="#15803d">730m</text>
+  <line x1="165" y1="70" x2="250" y2="45" stroke="#16a34a" stroke-width="2.5"/><text x="215" y="72" font-size="11" font-weight="900" fill="#15803d">706m</text>
+</svg>`,
+          options: [
+            { text: "19 公尺", isCorrect: true, reason: "正解！1455 － 1436 ＝ 19 公尺。" },
+            { text: "29 公尺", isCorrect: false, reason: "十位退位減法錯誤：4 減 3 等於 1。" },
+            { text: "21 公尺", isCorrect: false, reason: "個位減法錯誤。" },
+            { text: "119 公尺", isCorrect: false, reason: "百位相減已經是 0。" }
+          ]
+        },
+        {
+          id: "U10_06",
+          unit: "單元 10",
+          title: "複名數除法應用",
+          page: 149,
+          section: "第 5 大題第 (2) 小題",
+          prompt: "【📖 課本第 149 頁第 5-(2) 題】宣宣沿著河濱公園跑了 5 圈，共跑了 9 公里，河濱公園 1 圈長幾公里幾公尺？",
+          options: [
+            { text: "1 公里 800 公尺", isCorrect: true, reason: "正解！先換算 9 公里 ＝ 9000 公尺，9000 ÷ 5 ＝ 1800 公尺 ＝ 1 公里 800 公尺。" },
+            { text: "1 公里 400 公尺", isCorrect: false, reason: "迷思：9 ÷ 5 ＝ 1 餘 4，但餘數 4 公里是 4000 公尺再除以 5 等於 800 公尺，不是直接變 400 公尺！" },
+            { text: "1 公里 80 公尺", isCorrect: false, reason: "少補了一個 0，1800 公尺是 1 公里 800 公尺。" },
+            { text: "2 公里", isCorrect: false, reason: "2 × 5 ＝ 10 公里，超過 9 公里了。" }
+          ]
+        }
+      ],
+
+      // ===== 加油小站二：綜合生活應用 =====
+      review: [
+        {
+          id: "REV_01",
+          unit: "加油小站二",
+          title: "水母樂園分數分類",
+          page: 150,
+          section: "第 1 大題水母樂園",
+          prompt: "【📖 課本第 150 頁水母樂園】在分數水母「7/9、6/6、11/8」中，哪幾個要放進「假分數」的框框裡？",
+          options: [
+            { text: "6/6 和 11/8", isCorrect: true, reason: "正解！分子大於或等於分母都是假分數，所以 6/6 和 11/8 都是假分數！" },
+            { text: "只有 11/8", isCorrect: false, reason: "迷思：6/6 分子等於分母，也是假分數喔！" },
+            { text: "7/9 和 6/6", isCorrect: false, reason: "7/9 分子小於分母，是真分數。" },
+            { text: "全部都是", isCorrect: false, reason: "7/9 是真分數。" }
+          ]
+        },
+        {
+          id: "REV_02",
+          unit: "加油小站二",
+          title: "電影院左邊奇數座位",
+          page: 151,
+          section: "第 2 大題第 (1)(2) 小題",
+          prompt: "【📖 課本第 151 頁真善美大戲院】觀察座位規律（左邊 1,3,5,7 / 9,11,13,15…），第 5 排最左邊的 ？ 是幾號？小美買到 35 號會坐在哪一邊第幾排？",
+          tableHtml: `<div style="background: white; border: 2px solid #cbd5e1; border-radius: 10px; padding: 6px; margin: 6px 0; width: 100%; box-sizing: border-box; overflow-x: auto;">
+  <table style="width: 100%; border-collapse: collapse; text-align: center; font-size: 13px; font-weight: 800;">
+    <thead>
+      <tr style="background: #f1f5f9; color: #334155;">
+        <th colspan="4" style="padding: 3px; border: 1px solid #cbd5e1; color: #2563eb;">左邊（奇數）</th>
+        <th style="padding: 3px; border: 1px solid #cbd5e1;">排數</th>
+        <th colspan="4" style="padding: 3px; border: 1px solid #cbd5e1; color: #dc2626;">右邊（偶數）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>3</td><td>5</td><td>7</td><td style="background:#f8fafc;">第1排</td><td>8</td><td>6</td><td>4</td><td>2</td></tr>
+      <tr><td>9</td><td>11</td><td>13</td><td>15</td><td style="background:#f8fafc;">第2排</td><td>16</td><td>14</td><td>12</td><td>10</td></tr>
+      <tr><td>17</td><td>19</td><td>21</td><td>23</td><td style="background:#f8fafc;">第3排</td><td>24</td><td>22</td><td>20</td><td>18</td></tr>
+      <tr><td>25</td><td>27</td><td>29</td><td>31</td><td style="background:#f8fafc;">第4排</td><td>32</td><td>30</td><td>28</td><td>26</td></tr>
+      <tr><td style="background:#fef08a; color:#b45309;">?</td><td></td><td></td><td></td><td style="background:#f8fafc;">第5排</td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+</div>`,
+          options: [
+            { text: "33 號 ； 左邊第 5 排", isCorrect: true, reason: "正解！每排 8 個座位，第 4 排最後是 32 號，第 5 排從 33 號開始，奇數 35 在左邊第 5 排！" },
+            { text: "33 號 ； 右邊第 5 排", isCorrect: false, reason: "奇數座位全部都在左邊，偶數才在右邊。" },
+            { text: "35 號 ； 左邊第 5 排", isCorrect: false, reason: "31 再往下加 2（或 32＋1）是 33 號，不是 35 號。" },
+            { text: "33 號 ； 左邊第 4 排", isCorrect: false, reason: "第 4 排左邊只有 25~31 號。" }
+          ]
+        },
+        {
+          id: "REV_03",
+          unit: "加油小站二",
+          title: "電影院偶數排數推算",
+          page: 151,
+          section: "第 2 大題第 (3) 小題",
+          prompt: "【📖 課本第 151 頁真善美大戲院】每排共有 8 個座位（左 4 個奇數、右 4 個偶數），小麗買到的電影票是 48 號，她會坐到左邊還是右邊？在第幾排？",
+          tableHtml: `<div style="background: white; border: 2px solid #cbd5e1; border-radius: 10px; padding: 6px; margin: 6px 0; width: 100%; box-sizing: border-box; overflow-x: auto;">
+  <table style="width: 100%; border-collapse: collapse; text-align: center; font-size: 13px; font-weight: 800;">
+    <thead>
+      <tr style="background: #f1f5f9; color: #334155;">
+        <th colspan="4" style="padding: 3px; border: 1px solid #cbd5e1; color: #2563eb;">左邊（奇數）</th>
+        <th style="padding: 3px; border: 1px solid #cbd5e1;">排數</th>
+        <th colspan="4" style="padding: 3px; border: 1px solid #cbd5e1; color: #dc2626;">右邊（偶數）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>3</td><td>5</td><td>7</td><td style="background:#f8fafc;">第1排</td><td>8</td><td>6</td><td>4</td><td>2</td></tr>
+      <tr><td>9</td><td>11</td><td>13</td><td>15</td><td style="background:#f8fafc;">第2排</td><td>16</td><td>14</td><td>12</td><td>10</td></tr>
+      <tr><td>17</td><td>19</td><td>21</td><td>23</td><td style="background:#f8fafc;">第3排</td><td>24</td><td>22</td><td>20</td><td>18</td></tr>
+      <tr><td>25</td><td>27</td><td>29</td><td>31</td><td style="background:#f8fafc;">第4排</td><td>32</td><td>30</td><td>28</td><td>26</td></tr>
+    </tbody>
+  </table>
+</div>`,
+          options: [
+            { text: "右邊，第 6 排", isCorrect: true, reason: "正解！48 是偶數在右邊；每排 8 個座位，48 ÷ 8 ＝ 6，剛好是第 6 排！" },
+            { text: "左邊，第 6 排", isCorrect: false, reason: "偶數座位都在右邊喔！" },
+            { text: "右邊，第 5 排", isCorrect: false, reason: "第 5 排最大號碼是 8 × 5 ＝ 40 號。" },
+            { text: "右邊，第 7 排", isCorrect: false, reason: "48 ÷ 8 ＝ 6，剛好在第 6 排，還沒到第 7 排。" }
+          ]
+        },
+        {
+          id: "REV_04",
+          unit: "加油小站二",
+          title: "阿里山祝山線鐵路",
+          page: 152,
+          section: "第 3 大題第 (1) 小題",
+          prompt: "【📖 課本第 152 頁阿里山國家森林遊樂區】祝山線鐵路全長 6250 公尺，也可以說是幾公里幾公尺？",
+          options: [
+            { text: "6 公里 250 公尺", isCorrect: true, reason: "正解！6000 公尺 ＝ 6 公里，剩下 250 公尺。" },
+            { text: "62 公里 50 公尺", isCorrect: false, reason: "迷思：1 公里 ＝ 1000 公尺，不是 100 公尺。" },
+            { text: "6 公里 25 公尺", isCorrect: false, reason: "個位的 0 漏掉了，250 公尺不等於 25 公尺。" },
+            { text: "625 公里", isCorrect: false, reason: "單位換算方向錯誤。" }
+          ]
+        },
+        {
+          id: "REV_05",
+          unit: "加油小站二",
+          title: "阿里山神木高度差",
+          page: 152,
+          section: "第 3 大題第 (2)(3) 小題",
+          prompt: "【📖 課本第 152 頁阿里山國家森林遊樂區】33 號神木高 25.25 公尺，25 號神木高 24.51 公尺，這兩棵神木的高度相差多少公尺？",
+          options: [
+            { text: "0.74 公尺", isCorrect: true, reason: "正解！25.25 － 24.51 ＝ 0.74 公尺。" },
+            { text: "1.74 公尺", isCorrect: false, reason: "迷思：十分位 2 不夠減 5 向個位借 1，個位剩 4 減 4 等於 0，不是 1！" },
+            { text: "1.34 公尺", isCorrect: false, reason: "十分位直接用大數 5 減小數 2 了，計算錯誤。" },
+            { text: "0.84 公尺", isCorrect: false, reason: "十分位借位減法 12 － 5 ＝ 7。" }
+          ]
+        }
+      ]
+    };
+
+    /* ============================================================
+       3. 五組設定與 5x5 戰術棋盤配置
+       ============================================================ */
+    const TEAMS = [
+      { id: 0, name: "第 1 組", icon: "🔴", color: "#ef4444", score: 0 },
+      { id: 1, name: "第 2 組", icon: "🔵", color: "#2563eb", score: 0 },
+      { id: 2, name: "第 3 組", icon: "🟢", color: "#16a34a", score: 0 },
+      { id: 3, name: "第 4 組", icon: "🟠", color: "#d97706", score: 0 },
+      { id: 4, name: "第 5 組", icon: "🟣", color: "#9333ea", score: 0 }
+    ];
+
+    const BOARD_LAYOUT = [
+      { unit: "unit6", tag: "U6 分數", cls: "u-6", name: "帶分數判讀" },
+      { unit: "unit7", tag: "U7 規律", cls: "u-7", name: "奇偶數乘法" },
+      { unit: "unit8", tag: "U8 四則", cls: "u-8", name: "括號先算" },
+      { unit: "unit9", tag: "U9 小數", cls: "u-9", name: "二位小數" },
+      { unit: "unit10", tag: "U10 長度", cls: "u-10", name: "單位量感" },
+
+      { unit: "unit7", tag: "U7 規律", cls: "u-7", name: "菱形數陣" },
+      { unit: "unit6", tag: "⚡ 雙倍格", cls: "u-spec", name: "分數雙倍搶分", special: "double" },
+      { unit: "unit9", tag: "U9 小數", cls: "u-9", name: "小數比大小" },
+      { unit: "unit8", tag: "🛡️ 護盾格", cls: "u-spec", name: "四則鐵壁護盾", special: "shield" },
+      { unit: "unit10", tag: "U10 長度", cls: "u-10", name: "公里換算" },
+
+      { unit: "unit8", tag: "U8 四則", cls: "u-8", name: "先乘除後加減" },
+      { unit: "unit10", tag: "U10 長度", cls: "u-10", name: "路線距離" },
+      { unit: "review", tag: "👑 中心王座", cls: "u-rev", name: "綜合大挑戰", special: "double" },
+      { unit: "unit6", tag: "U6 分數", cls: "u-6", name: "假帶互換" },
+      { unit: "unit9", tag: "U9 小數", cls: "u-9", name: "小數數線" },
+
+      { unit: "unit9", tag: "U9 小數", cls: "u-9", name: "小數加減" },
+      { unit: "unit7", tag: "💣 突襲格", cls: "u-spec", name: "座位規律突襲", special: "bomb" },
+      { unit: "unit10", tag: "U10 長度", cls: "u-10", name: "複名數除減" },
+      { unit: "unit8", tag: "U8 四則", cls: "u-8", name: "兩步驟併式" },
+      { unit: "unit6", tag: "U6 分數", cls: "u-6", name: "分數數線" },
+
+      { unit: "review", tag: "加油二", cls: "u-rev", name: "戲院座位" },
+      { unit: "unit6", tag: "U6 分數", cls: "u-6", name: "真假帶分類" },
+      { unit: "unit7", tag: "U7 規律", cls: "u-7", name: "奇偶加法" },
+      { unit: "unit8", tag: "U8 四則", cls: "u-8", name: "鮮奶茶平分" },
+      { unit: "review", tag: "加油二", cls: "u-rev", name: "阿里山神木" }
+    ];
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // 每局隨機洗牌 24 個外圍格（保留中央 index 12 👑 中心王座）
+    const centerTile = BOARD_LAYOUT[12];
+    const outerTiles = shuffleArray([...BOARD_LAYOUT.slice(0, 12), ...BOARD_LAYOUT.slice(13)]);
+    const shuffledBoard = [...outerTiles.slice(0, 12), centerTile, ...outerTiles.slice(12)];
+
+    const tiles = shuffledBoard.map((cfg, idx) => ({
+      ...cfg,
+      id: idx,
+      owner: null,
+      shielded: false
+    }));
+
+    // 跨局題庫輪替（記錄尚未出過的題號，確保每局優先出新題不重複）
+    const POOL_STORAGE_KEY = "arena_5teams_u6_u10_remaining_qids_v1";
+    function loadSavedPools() {
+      try {
+        const raw = localStorage.getItem(POOL_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    }
+    function savePools(pools) {
+      try {
+        localStorage.setItem(POOL_STORAGE_KEY, JSON.stringify(pools));
+      } catch (e) {}
+    }
+
+    const drawPools = loadSavedPools();
+    function drawQuestion(unitCat) {
+      const allQs = UNIT_QUESTION_POOLS[unitCat] || [];
+      if (!Array.isArray(drawPools[unitCat]) || drawPools[unitCat].length === 0) {
+        drawPools[unitCat] = shuffleArray(allQs.map(q => q.id));
+      }
+      const nextId = drawPools[unitCat].pop();
+      savePools(drawPools);
+      return allQs.find(q => q.id === nextId) || allQs[0];
+    }
+
+    /* ============================================================
+       4. 遊戲狀態與連線計算
+       ============================================================ */
+    const state = {
+      playerCount: 5,
+      currentTeam: Math.floor(Math.random() * 5),
+      secondsLeft: 360, // 6 分鐘
+      qTimer: null,
+      qSecondsLeft: 40,
+      pickSecondsLeft: 10,
+      activeTile: null,
+      activeQ: null,
+      answered: false,
+      isStarted: false,
+      isPaused: false,
+      isGameOver: false
+    };
+
+    // 計算 5x5 中所有「長度 >= 3 的連續同色線」
+    function computeTeamLines(teamId) {
+      const dirs = [[0, 1], [1, 0], [1, 1], [1, -1]];
+      let lines = 0;
+      const inLineTiles = new Set();
+
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 5; c++) {
+          for (const [dr, dc] of dirs) {
+            // 只從起點算（前一格不是同隊）
+            const pr = r - dr, pc = c - dc;
+            if (pr >= 0 && pr < 5 && pc >= 0 && pc < 5 && tiles[pr * 5 + pc].owner === teamId) continue;
+
+            let len = 0;
+            const cells = [];
+            let cr = r, cc = c;
+            while (cr >= 0 && cr < 5 && cc >= 0 && cc < 5 && tiles[cr * 5 + cc].owner === teamId) {
+              cells.push(cr * 5 + cc);
+              len++;
+              cr += dr;
+              cc += dc;
+            }
+            if (len >= 3) {
+              lines++;
+              cells.forEach(id => inLineTiles.add(id));
+            }
+          }
+        }
+      }
+      return { lines, inLineTiles };
+    }
+
+    function getActivePlayers() {
+      return TEAMS.slice(0, state.playerCount);
+    }
+
+    function isRushMode() {
+      return state.secondsLeft <= 120;
+    }
+
+    /* ============================================================
+       5. 渲染介面
+       ============================================================ */
+    function renderTeams() {
+      const leftCol = document.getElementById("leftTeamsCol");
+      const rightCol = document.getElementById("rightTeamsCol");
+      leftCol.innerHTML = "";
+      rightCol.innerHTML = "";
+
+      const allLineTiles = new Set();
+      getActivePlayers().forEach((t, idx) => {
+        const ownedCount = tiles.filter(x => x.owner === t.id).length;
+        const { lines, inLineTiles } = computeTeamLines(t.id);
+        inLineTiles.forEach(id => allLineTiles.add(id));
+
+        const card = document.createElement("div");
+        card.className = `team-card ${state.currentTeam === t.id ? "active-turn" : ""}`;
+        card.dataset.team = t.id;
+        card.innerHTML = `
+          <div class="team-header">
+            <div class="team-name" style="color:${t.color};">
+              <span>${t.icon}</span>
+              <span>${t.name}</span>
+            </div>
+            <span class="team-turn-badge" style="background:${t.color};">輪到這組！</span>
+          </div>
+          <div class="team-score-row">
+            <div class="team-score" style="color:${t.color};">${t.score} <span style="font-size:15px;">分</span></div>
+            <div class="team-meta">🚩 ${ownedCount} 地 ｜ ⭐ ${lines} 連線</div>
+          </div>
+        `;
+        if (idx < 3) leftCol.appendChild(card);
+        else rightCol.appendChild(card);
+      });
+
+      if (state.playerCount === 5) {
+        // 5 人組時右側補上一張 6 分鐘計分規則速查卡
+        const infoCard = document.createElement("div");
+        infoCard.className = "team-card";
+        infoCard.style.background = "#f8fafc";
+        infoCard.style.borderColor = "#94a3b8";
+        infoCard.innerHTML = `
+          <div style="font-size:16px; font-weight:900; color:#0f172a;">📊 6 分鐘計分速查</div>
+          <div style="font-size:14px; font-weight:800; color:#475569; line-height:1.55;">
+            • 佔無人格：<b>+100</b> 分<br>
+            • 搶敵組格：<b>+120</b> 分<br>
+            • 守自家格：升起 <b>🛡️ 護盾</b><br>
+            • 三格連線：每條 <b>+150</b> 分<br>
+            • 最後 2 分鐘：<b style="color:#dc2626;">得分全面 ×2</b>
+          </div>
+        `;
+        rightCol.appendChild(infoCard);
+      }
+
+      // 更新棋盤高亮連線
+      document.querySelectorAll(".arena-tile").forEach((el, idx) => {
+        el.classList.toggle("in-line", allLineTiles.has(idx));
+      });
+    }
+
+    function renderBoard() {
+      const grid = document.getElementById("grid5x5");
+      grid.innerHTML = "";
+      tiles.forEach(tile => {
+        const div = document.createElement("div");
+        div.className = "arena-tile";
+        if (tile.owner !== null) div.classList.add(`owned-${tile.owner}`);
+        if (tile.shielded) div.classList.add("shielded");
+
+        const ownerBadge = tile.owner !== null
+          ? `<span style="color:${TEAMS[tile.owner].color};">${TEAMS[tile.owner].icon} ${TEAMS[tile.owner].name}</span>`
+          : `<span>未佔領</span>`;
+
+        div.innerHTML = `
+          <div class="tile-top-row">
+            <span class="unit-pill ${tile.cls}">${tile.tag}</span>
+          </div>
+          <div class="tile-center-name">${tile.name}</div>
+          <div class="tile-bottom-row">${ownerBadge}</div>
+        `;
+        div.addEventListener("click", () => handleTileClick(tile));
+        grid.appendChild(div);
+      });
+    }
+
+    function updateTurnBanner() {
+      const t = TEAMS[state.currentTeam];
+      const banner = document.getElementById("turnBanner");
+      banner.style.background = t.color;
+      document.getElementById("turnBannerText").textContent =
+        `🎯 請【${t.icon} ${t.name}】派代表上台點擊任一領地！`;
+      document.getElementById("rushBadge").classList.toggle("show", isRushMode());
+      updatePickTimerBadge();
+    }
+
+    function updatePickTimerBadge() {
+      const badge = document.getElementById("pickTimerBadge");
+      if (!badge) return;
+      badge.textContent = `⏱️ 選地 ${state.pickSecondsLeft} 秒`;
+      badge.style.background = state.pickSecondsLeft <= 3 ? "#dc2626" : "#0f172a";
+      badge.style.color = state.pickSecondsLeft <= 3 ? "#ffffff" : "#fde047";
+    }
+
+    /* ============================================================
+       6. 點擊領地與題目作答流程
+       ============================================================ */
+    function handleTileClick(tile) {
+      if (!state.isStarted || state.isPaused || state.isGameOver) return;
+      if (tile.shielded && tile.owner !== state.currentTeam) {
+        beep(200, 0.15, "sawtooth");
+        alert(`這格已經被【${TEAMS[tile.owner].name}】用 🛡️ 護盾鎖定了，請選擇其他領地！`);
+        return;
+      }
+
+      beep(440, 0.08);
+      state.activeTile = tile;
+      state.activeQ = drawQuestion(tile.unit);
+      state.answered = false;
+
+      const team = TEAMS[state.currentTeam];
+      const chip = document.getElementById("qTeamChip");
+      chip.textContent = `${team.icon} ${team.name}`;
+      chip.style.background = team.color;
+
+      document.getElementById("qBookRef").textContent = `📖 課本第 ${state.activeQ.page} 頁`;
+      let promptHtml = `<div>${state.activeQ.prompt}</div>`;
+      if (state.activeQ.diagramSvg) promptHtml += state.activeQ.diagramSvg;
+      if (state.activeQ.tableHtml) promptHtml += state.activeQ.tableHtml;
+      document.getElementById("qPromptBox").innerHTML = promptHtml;
+
+      const optsGrid = document.getElementById("qOptionsGrid");
+      optsGrid.innerHTML = "";
+      const shuffled = [...state.activeQ.options].sort(() => Math.random() - 0.5);
+      const labels = ["A", "B", "C", "D"];
+      shuffled.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.innerHTML = `<span style="color:#0284c7;">${labels[i]}.</span> <span>${opt.text}</span>`;
+        btn.addEventListener("click", () => handleAnswer(opt, btn, shuffled));
+        optsGrid.appendChild(btn);
+      });
+
+      document.getElementById("verdictBox").className = "verdict-box";
+      document.getElementById("verdictBox").innerHTML = "";
+      document.getElementById("nextTurnActionBar").style.display = "none";
+
+      document.getElementById("questionModal").classList.remove("hidden");
+      startQuestionTimer();
+    }
+
+    function startQuestionTimer() {
+      clearInterval(state.qTimer);
+      state.qSecondsLeft = 40;
+      const el = document.getElementById("qTimerText");
+      el.textContent = `⏳ ${state.qSecondsLeft} 秒`;
+      state.qTimer = setInterval(() => {
+        if (state.isPaused || state.isGameOver) return;
+        state.qSecondsLeft--;
+        el.textContent = `⏳ ${state.qSecondsLeft} 秒`;
+        if (state.qSecondsLeft <= 0) {
+          clearInterval(state.qTimer);
+          if (!state.answered) {
+            handleTimeout();
+          }
+        }
+      }, 1000);
+    }
+
+    function handleTimeout() {
+      state.answered = true;
+      playWrongSound();
+      document.querySelectorAll("#qOptionsGrid .opt-btn").forEach(b => b.disabled = true);
+      const vBox = document.getElementById("verdictBox");
+      vBox.className = "verdict-box show bad";
+      vBox.innerHTML = "⌛ 時間到！未能在 40 秒內作答，領地保持原狀。";
+      showNextTurnActionBar();
+    }
+
+    function handleAnswer(opt, clickedBtn, allOpts) {
+      if (state.answered) return;
+      state.answered = true;
+      clearInterval(state.qTimer);
+
+      const btns = document.querySelectorAll("#qOptionsGrid .opt-btn");
+      btns.forEach((b, idx) => {
+        b.disabled = true;
+        if (allOpts[idx].isCorrect) b.classList.add("correct");
+      });
+
+      const vBox = document.getElementById("verdictBox");
+      const team = TEAMS[state.currentTeam];
+      const tile = state.activeTile;
+      const mult = (isRushMode() ? 2 : 1) * (tile.special === "double" ? 2 : 1);
+
+      if (opt.isCorrect) {
+        playCorrectSound();
+        let pts = 0;
+        let actionMsg = "";
+
+        if (tile.owner === null) {
+          pts = 100 * mult;
+          tile.owner = team.id;
+          if (tile.special === "shield") tile.shielded = true;
+          actionMsg = `🚩 成功佔領【${tile.name}】！獲得 +${pts} 分`;
+        } else if (tile.owner !== team.id) {
+          const oldOwner = TEAMS[tile.owner];
+          pts = 120 * mult;
+          tile.owner = team.id;
+          if (tile.special === "shield") tile.shielded = true;
+          actionMsg = `⚔️ 成功從【${oldOwner.name}】手中奪下【${tile.name}】！獲得 +${pts} 分`;
+        } else {
+          pts = 80 * mult;
+          tile.shielded = true;
+          actionMsg = `🛡️ 鞏固自家領地【${tile.name}】並升起護盾！獲得 +${pts} 分`;
+        }
+
+        if (tile.special === "bomb") {
+          const enemies = getActivePlayers().filter(t => t.id !== team.id).sort((a, b) => b.score - a.score);
+          if (enemies[0] && enemies[0].score > 0) {
+            const cut = Math.min(enemies[0].score, 60);
+            enemies[0].score -= cut;
+            actionMsg += ` ｜ 💣 突襲成功！領先組【${enemies[0].name}】被扣 ${cut} 分！`;
+          }
+        }
+
+        team.score += pts;
+        vBox.className = "verdict-box show ok";
+        vBox.innerHTML = `✅ 答對了！${actionMsg}<br><small>${opt.reason}</small>`;
+      } else {
+        clickedBtn.classList.add("wrong");
+        playWrongSound();
+        vBox.className = "verdict-box show bad";
+        vBox.innerHTML = `❌ 答錯了！領地維持原狀。<br><small>${opt.reason}</small>`;
+      }
+
+      renderBoard();
+      renderTeams();
+      showNextTurnActionBar();
+    }
+
+    function showNextTurnActionBar() {
+      document.getElementById("nextTurnActionBar").style.display = "flex";
+    }
+
+    function finishTurnAndAdvance() {
+      document.getElementById("questionModal").classList.add("hidden");
+      state.activeTile = null;
+      state.currentTeam = (state.currentTeam + 1) % state.playerCount;
+      state.pickSecondsLeft = 10;
+      renderTeams();
+      updateTurnBanner();
+    }
+
+    /* ============================================================
+       7. 10 分鐘全域倒數與總結算
+       ============================================================ */
+    function startGlobalTimer() {
+      setInterval(() => {
+        if (!state.isStarted || state.isPaused || state.isGameOver) return;
+        state.secondsLeft--;
+        const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, "0");
+        const s = String(state.secondsLeft % 60).padStart(2, "0");
+        document.getElementById("globalTimerText").textContent = `${m}:${s}`;
+
+        if (state.secondsLeft === 120) {
+          document.getElementById("globalTimerPill").classList.add("urgent");
+          updateTurnBanner();
+          playFanfare();
+        }
+        if (state.secondsLeft <= 0) {
+          endAndSettle();
+          return;
+        }
+        // 未開啟題目彈窗時，執行 10 秒選地倒數
+        if (!state.activeTile) {
+          state.pickSecondsLeft--;
+          if (state.pickSecondsLeft <= 0) {
+            playWrongSound();
+            state.currentTeam = (state.currentTeam + 1) % state.playerCount;
+            state.pickSecondsLeft = 10;
+            renderTeams();
+            updateTurnBanner();
+          } else {
+            if (state.pickSecondsLeft <= 3) beep(660, 0.05);
+            updatePickTimerBadge();
+          }
+        }
+      }, 1000);
+    }
+
+    function endAndSettle() {
+      state.isGameOver = true;
+      clearInterval(state.qTimer);
+      document.getElementById("questionModal").classList.add("hidden");
+      document.getElementById("pauseOverlay").classList.add("hidden");
+      document.getElementById("confirmSettleModal").classList.add("hidden");
+      playFanfare();
+
+      const results = getActivePlayers().map(t => {
+        const lands = tiles.filter(x => x.owner === t.id).length;
+        const { lines } = computeTeamLines(t.id);
+        const total = t.score + lands * 50 + lines * 150;
+        return { ...t, lands, lines, total };
+      }).sort((a, b) => b.total - a.total);
+
+      const list = document.getElementById("rankList");
+      list.innerHTML = "";
+      results.forEach((r, idx) => {
+        const row = document.createElement("div");
+        row.className = `rank-row ${idx === 0 ? "rank-1" : ""}`;
+        const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `第 ${idx + 1} 名`;
+        row.innerHTML = `
+          <div>${medal} ${r.icon} ${r.name}</div>
+          <div style="font-size:15px; color:#475569;">積分 ${r.score} ＋ ${r.lands}地(${r.lands * 50}) ＋ ${r.lines}連線(${r.lines * 150})</div>
+          <div style="color:${r.color}; font-size:26px;">${r.total} 分</div>
+        `;
+        list.appendChild(row);
+      });
+
+      document.getElementById("settleModal").classList.remove("hidden");
+    }
+
+    /* ============================================================
+       8. 初始化綁定
+       ============================================================ */
+    function toggleStartOrPause() {
+      if (state.isGameOver) return;
+      const btn = document.getElementById("pauseBtn");
+      const overlay = document.getElementById("pauseOverlay");
+      if (!state.isStarted) {
+        state.isStarted = true;
+        state.isPaused = false;
+        overlay.classList.add("hidden");
+        btn.textContent = "⏸️ 暫停";
+        btn.style.background = "#fef3c7";
+        btn.style.borderColor = "#f59e0b";
+        btn.style.color = "#92400e";
+        playFanfare();
+      } else if (!state.isPaused) {
+        state.isPaused = true;
+        document.getElementById("pauseTitle").textContent = "⏸️ 遊戲暫停中";
+        document.getElementById("pauseDesc").textContent = "計時器已暫停，點擊下方按鈕即可繼續對戰！";
+        
+        document.getElementById("overlayActionBtn").textContent = "▶️ 繼續遊戲";
+        overlay.classList.remove("hidden");
+        btn.textContent = "▶️ 繼續遊戲";
+        btn.style.background = "#dcfce7";
+        btn.style.borderColor = "#16a34a";
+        btn.style.color = "#15803d";
+      } else {
+        state.isPaused = false;
+        overlay.classList.add("hidden");
+        btn.textContent = "⏸️ 暫停";
+        btn.style.background = "#fef3c7";
+        btn.style.borderColor = "#f59e0b";
+        btn.style.color = "#92400e";
+        beep(523, 0.1);
+      }
+    }
+
+    document.getElementById("pauseBtn").addEventListener("click", toggleStartOrPause);
+    document.getElementById("overlayActionBtn").addEventListener("click", toggleStartOrPause);
+    document.getElementById("overlayRulesBtn").addEventListener("click", () => {
+      document.getElementById("rulesModal").classList.remove("hidden");
+    });
+    document.getElementById("confirmNextBtn").addEventListener("click", finishTurnAndAdvance);
+    document.getElementById("skipTurnBtn").addEventListener("click", () => {
+      state.activeTile = null;
+      state.currentTeam = (state.currentTeam + 1) % state.playerCount;
+      state.pickSecondsLeft = 10;
+      renderTeams();
+      updateTurnBanner();
+    });
+    document.getElementById("soundBtn").addEventListener("click", (e) => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = soundEnabled ? "🔊 音效開" : "🔇 音效關";
+    });
+    document.getElementById("rulesBtn").addEventListener("click", () => {
+      document.getElementById("rulesModal").classList.remove("hidden");
+    });
+    document.getElementById("closeRulesBtn").addEventListener("click", () => {
+      document.getElementById("rulesModal").classList.add("hidden");
+    });
+    document.getElementById("startPlayBtn").addEventListener("click", () => {
+      document.getElementById("rulesModal").classList.add("hidden");
+    });
+    document.getElementById("endEarlyBtn").addEventListener("click", () => {
+      document.getElementById("confirmSettleModal").classList.remove("hidden");
+    });
+    document.getElementById("cancelSettleBtn").addEventListener("click", () => {
+      document.getElementById("confirmSettleModal").classList.add("hidden");
+    });
+    document.getElementById("confirmSettleBtn").addEventListener("click", endAndSettle);
+
+    function setPlayerCount(count) {
+      state.playerCount = count;
+      state.currentTeam = Math.floor(Math.random() * count);
+      const b5 = document.getElementById("mode5Btn");
+      const b6 = document.getElementById("mode6Btn");
+      if (count === 5) {
+        b5.className = "primary-btn";
+        b5.style.cssText = "background:#0284c7; font-size:18px; padding:10px 20px;";
+        b6.className = "btn-top";
+        b6.style.cssText = "font-size:18px; padding:10px 20px;";
+      } else {
+        b6.className = "primary-btn";
+        b6.style.cssText = "background:#0284c7; font-size:18px; padding:10px 20px;";
+        b5.className = "btn-top";
+        b5.style.cssText = "font-size:18px; padding:10px 20px;";
+      }
+      renderTeams();
+      updateTurnBanner();
+      updatePauseDesc();
+    }
+
+    function updatePauseDesc() {
+      document.getElementById("pauseDesc").innerHTML =
+        `南一四上 U6–U10 期末複習｜5 組輪流上台觸控搶地對戰<br>每局 6 分鐘，最後 2 分鐘得分全面雙倍！<br><span style="display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:${TEAMS[state.currentTeam].color};color:#fff;font-weight:900;">🎲 本局隨機先攻：${TEAMS[state.currentTeam].icon} ${TEAMS[state.currentTeam].name}</span>`;
+    }
+
+    
+
+    renderBoard();
+    renderTeams();
+    updateTurnBanner();
+    updatePauseDesc();
+    startGlobalTimer();
+  </script>
+</body>
+</html>
