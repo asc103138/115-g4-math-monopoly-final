@@ -451,6 +451,7 @@
     </div>
 
     <div class="topbar-actions">
+      <button class="btn-top" id="pauseBtn" style="background:#dcfce7; border-color:#16a34a; color:#15803d;">▶️ 開始遊戲</button>
       <button class="btn-top" id="soundBtn">🔊 音效開</button>
       <button class="btn-top" id="rulesBtn">📖 玩法說明</button>
       <button class="btn-top danger" id="endEarlyBtn">🏁 提早結算</button>
@@ -533,6 +534,21 @@
       <div id="rankList" style="display:flex; flex-direction:column; gap:10px;"></div>
       <div style="display:flex; justify-content:center; gap:12px; margin-top:8px;">
         <button class="primary-btn" onclick="location.reload()">🔄 再戰一局（10 分鐘）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗 4：開局準備 / 暫停遮罩 -->
+  <div class="modal-overlay" id="pauseOverlay">
+    <div class="modal-card" style="width:min(560px, 92vw); text-align:center; align-items:center;">
+      <div style="font-size:52px;">⚔️</div>
+      <h2 id="pauseTitle" style="font-size:32px; font-weight:900; color:#0f172a;">五強爭霸領地戰・準備開戰！</h2>
+      <p id="pauseDesc" style="font-size:19px; font-weight:700; color:#475569; line-height:1.5;">
+        南一四上 U6–U10 期末複習｜5 組輪流上台觸控搶地<br>每局 10 分鐘，最後 2 分鐘得分全面雙倍！
+      </p>
+      <div style="display:flex; gap:12px; margin-top:6px;">
+        <button class="primary-btn" id="overlayActionBtn" style="font-size:24px; padding:14px 32px;">🚀 開始遊戲（10:00）</button>
+        <button class="btn-top" id="overlayRulesBtn" style="font-size:18px; padding:14px 20px;">📖 玩法說明</button>
       </div>
     </div>
   </div>
@@ -1259,6 +1275,8 @@
       activeTile: null,
       activeQ: null,
       answered: false,
+      isStarted: false,
+      isPaused: false,
       isGameOver: false
     };
 
@@ -1394,7 +1412,7 @@
        6. 點擊領地與題目作答流程
        ============================================================ */
     function handleTileClick(tile) {
-      if (state.isGameOver) return;
+      if (!state.isStarted || state.isPaused || state.isGameOver) return;
       if (tile.shielded && tile.owner !== state.currentTeam) {
         beep(200, 0.15, "sawtooth");
         alert(`這格已經被【${TEAMS[tile.owner].name}】用 🛡️ 護盾鎖定了，請選擇其他領地！`);
@@ -1443,6 +1461,7 @@
       const el = document.getElementById("qTimerText");
       el.textContent = `⏳ ${state.qSecondsLeft} 秒`;
       state.qTimer = setInterval(() => {
+        if (state.isPaused || state.isGameOver) return;
         state.qSecondsLeft--;
         el.textContent = `⏳ ${state.qSecondsLeft} 秒`;
         if (state.qSecondsLeft <= 0) {
@@ -1542,7 +1561,7 @@
        ============================================================ */
     function startGlobalTimer() {
       setInterval(() => {
-        if (state.isGameOver) return;
+        if (!state.isStarted || state.isPaused || state.isGameOver) return;
         state.secondsLeft--;
         const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, "0");
         const s = String(state.secondsLeft % 60).padStart(2, "0");
@@ -1592,6 +1611,45 @@
     /* ============================================================
        8. 初始化綁定
        ============================================================ */
+    function toggleStartOrPause() {
+      if (state.isGameOver) return;
+      const btn = document.getElementById("pauseBtn");
+      const overlay = document.getElementById("pauseOverlay");
+      if (!state.isStarted) {
+        state.isStarted = true;
+        state.isPaused = false;
+        overlay.classList.add("hidden");
+        btn.textContent = "⏸️ 暫停";
+        btn.style.background = "#fef3c7";
+        btn.style.borderColor = "#f59e0b";
+        btn.style.color = "#92400e";
+        playFanfare();
+      } else if (!state.isPaused) {
+        state.isPaused = true;
+        document.getElementById("pauseTitle").textContent = "⏸️ 遊戲暫停中";
+        document.getElementById("pauseDesc").textContent = "計時器已暫停，點擊下方按鈕即可繼續對戰！";
+        document.getElementById("overlayActionBtn").textContent = "▶️ 繼續遊戲";
+        overlay.classList.remove("hidden");
+        btn.textContent = "▶️ 繼續遊戲";
+        btn.style.background = "#dcfce7";
+        btn.style.borderColor = "#16a34a";
+        btn.style.color = "#15803d";
+      } else {
+        state.isPaused = false;
+        overlay.classList.add("hidden");
+        btn.textContent = "⏸️ 暫停";
+        btn.style.background = "#fef3c7";
+        btn.style.borderColor = "#f59e0b";
+        btn.style.color = "#92400e";
+        beep(523, 0.1);
+      }
+    }
+
+    document.getElementById("pauseBtn").addEventListener("click", toggleStartOrPause);
+    document.getElementById("overlayActionBtn").addEventListener("click", toggleStartOrPause);
+    document.getElementById("overlayRulesBtn").addEventListener("click", () => {
+      document.getElementById("rulesModal").classList.remove("hidden");
+    });
     document.getElementById("confirmNextBtn").addEventListener("click", finishTurnAndAdvance);
     document.getElementById("skipTurnBtn").addEventListener("click", () => {
       state.currentTeam = (state.currentTeam + 1) % 5;
