@@ -468,6 +468,7 @@
       <div class="turn-banner" id="turnBanner">
         <span id="turnBannerText">🎯 請【第 1 組】派代表上台點擊任一領地！</span>
         <div style="display:flex; align-items:center; gap:8px;">
+          <span id="pickTimerBadge" style="background:#0f172a;color:#fde047;padding:4px 12px;border-radius:999px;font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;">⏱️ 選地 10 秒</span>
           <span class="rush-badge" id="rushBadge">🔥 最後 2 分鐘・得分雙倍！</span>
           <button class="btn-top" id="skipTurnBtn" style="padding:4px 10px; font-size:13px;">⏭️ 換下一組</button>
         </div>
@@ -511,7 +512,7 @@
         <button class="btn-top" id="closeRulesBtn">✕ 關閉</button>
       </div>
       <div style="font-size:19px; line-height:1.65; color:#334155; display:flex; flex-direction:column; gap:10px;">
-        <p>1. <b>10 分鐘五組輪流攻防</b>：5 組依序派代表上台，在大螢幕點擊想搶佔或攻打的 5×5 領地格，40 秒內觸控作答。</p>
+        <p>1. <b>10 分鐘五組輪流攻防</b>：5 組依序派代表上台，<b>限時 10 秒內</b>點擊想搶佔或攻打的 5×5 領地格（超時自動換組），再於 40 秒內觸控作答。</p>
         <p>2. <b>搶地、奪地與護盾</b>：答對無人格直接插旗（+100 分）；答對敵隊格可<b>直接搶奪領地</b>（+120 分）；答對自己已佔領格則升起 <b>🛡️ 護盾</b>（別人搶不走）！</p>
         <p>3. <b>戰術特殊格</b>：⚡ <b>雙倍搶分格</b>（得分 ×2）、🛡️ <b>鐵壁護盾格</b>（直接加護盾）、💣 <b>戰術突襲格</b>（額外扣除最高分組 60 分）。</p>
         <p>4. <b>三格連線加成</b>：橫、直、斜連成 3 格或以上，結算時每條連線額外加 <b>+150 分</b>！</p>
@@ -1285,6 +1286,7 @@
       secondsLeft: 600, // 10 分鐘
       qTimer: null,
       qSecondsLeft: 40,
+      pickSecondsLeft: 10,
       activeTile: null,
       activeQ: null,
       answered: false,
@@ -1419,6 +1421,15 @@
       document.getElementById("turnBannerText").textContent =
         `🎯 請【${t.icon} ${t.name}】派代表上台點擊任一領地！`;
       document.getElementById("rushBadge").classList.toggle("show", isRushMode());
+      updatePickTimerBadge();
+    }
+
+    function updatePickTimerBadge() {
+      const badge = document.getElementById("pickTimerBadge");
+      if (!badge) return;
+      badge.textContent = `⏱️ 選地 ${state.pickSecondsLeft} 秒`;
+      badge.style.background = state.pickSecondsLeft <= 3 ? "#dc2626" : "#0f172a";
+      badge.style.color = state.pickSecondsLeft <= 3 ? "#ffffff" : "#fde047";
     }
 
     /* ============================================================
@@ -1564,7 +1575,9 @@
 
     function finishTurnAndAdvance() {
       document.getElementById("questionModal").classList.add("hidden");
+      state.activeTile = null;
       state.currentTeam = (state.currentTeam + 1) % 5;
+      state.pickSecondsLeft = 10;
       renderTeams();
       updateTurnBanner();
     }
@@ -1587,6 +1600,21 @@
         }
         if (state.secondsLeft <= 0) {
           endAndSettle();
+          return;
+        }
+        // 未開啟題目彈窗時，執行 10 秒選地倒數
+        if (!state.activeTile) {
+          state.pickSecondsLeft--;
+          if (state.pickSecondsLeft <= 0) {
+            playWrongSound();
+            state.currentTeam = (state.currentTeam + 1) % 5;
+            state.pickSecondsLeft = 10;
+            renderTeams();
+            updateTurnBanner();
+          } else {
+            if (state.pickSecondsLeft <= 3) beep(660, 0.05);
+            updatePickTimerBadge();
+          }
         }
       }, 1000);
     }
@@ -1667,7 +1695,9 @@
     });
     document.getElementById("confirmNextBtn").addEventListener("click", finishTurnAndAdvance);
     document.getElementById("skipTurnBtn").addEventListener("click", () => {
+      state.activeTile = null;
       state.currentTeam = (state.currentTeam + 1) % 5;
+      state.pickSecondsLeft = 10;
       renderTeams();
       updateTurnBanner();
     });
