@@ -466,7 +466,7 @@
     <!-- 中央：5x5 領地棋盤 -->
     <section class="board-stage">
       <div class="turn-banner" id="turnBanner">
-        <span id="turnBannerText">🎯 請【第 1 組 紅獅隊】派代表上台點擊任一領地！</span>
+        <span id="turnBannerText">🎯 請【第 1 組】派代表上台點擊任一領地！</span>
         <div style="display:flex; align-items:center; gap:8px;">
           <span class="rush-badge" id="rushBadge">🔥 最後 2 分鐘・得分雙倍！</span>
           <button class="btn-top" id="skipTurnBtn" style="padding:4px 10px; font-size:13px;">⏭️ 換下一組</button>
@@ -485,7 +485,7 @@
     <div class="modal-card">
       <div class="q-header">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <span class="q-team-chip" id="qTeamChip">第 1 組 紅獅隊</span>
+          <span class="q-team-chip" id="qTeamChip">第 1 組</span>
           <span class="q-book-ref" id="qBookRef">📖 課本第 92 頁</span>
         </div>
         <div class="q-timer" id="qTimerText">⏳ 40 秒</div>
@@ -1223,11 +1223,11 @@
        3. 五組設定與 5x5 戰術棋盤配置
        ============================================================ */
     const TEAMS = [
-      { id: 0, name: "紅獅隊", icon: "🦁", color: "#ef4444", score: 0 },
-      { id: 1, name: "藍鯨隊", icon: "🐳", color: "#2563eb", score: 0 },
-      { id: 2, name: "綠龍隊", icon: "🐲", color: "#16a34a", score: 0 },
-      { id: 3, name: "金鷹隊", icon: "🦅", color: "#d97706", score: 0 },
-      { id: 4, name: "紫豹隊", icon: "🐆", color: "#9333ea", score: 0 }
+      { id: 0, name: "第 1 組", icon: "🦁", color: "#ef4444", score: 0 },
+      { id: 1, name: "第 2 組", icon: "🐳", color: "#2563eb", score: 0 },
+      { id: 2, name: "第 3 組", icon: "🐲", color: "#16a34a", score: 0 },
+      { id: 3, name: "第 4 組", icon: "🦅", color: "#d97706", score: 0 },
+      { id: 4, name: "第 5 組", icon: "🐆", color: "#9333ea", score: 0 }
     ];
 
     const BOARD_LAYOUT = [
@@ -1351,7 +1351,7 @@
           <div class="team-header">
             <div class="team-name" style="color:${t.color};">
               <span>${t.icon}</span>
-              <span>第 ${t.id + 1} 組 ${t.name}</span>
+              <span>${t.name}</span>
             </div>
             <span class="team-turn-badge" style="background:${t.color};">輪到這組！</span>
           </div>
@@ -1417,7 +1417,7 @@
       const banner = document.getElementById("turnBanner");
       banner.style.background = t.color;
       document.getElementById("turnBannerText").textContent =
-        `🎯 請【第 ${t.id + 1} 組 ${t.icon} ${t.name}】派代表上台點擊任一領地！`;
+        `🎯 請【${t.icon} ${t.name}】派代表上台點擊任一領地！`;
       document.getElementById("rushBadge").classList.toggle("show", isRushMode());
     }
 
@@ -1439,7 +1439,7 @@
 
       const team = TEAMS[state.currentTeam];
       const chip = document.getElementById("qTeamChip");
-      chip.textContent = `第 ${team.id + 1} 組 ${team.icon} ${team.name}`;
+      chip.textContent = `${team.icon} ${team.name}`;
       chip.style.background = team.color;
 
       document.getElementById("qBookRef").textContent = `📖 課本第 ${state.activeQ.page} 頁`;
@@ -1613,7 +1613,7 @@
         row.className = `rank-row ${idx === 0 ? "rank-1" : ""}`;
         const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `第 ${idx + 1} 名`;
         row.innerHTML = `
-          <div>${medal} ${r.icon} 第 ${r.id + 1} 組 ${r.name}</div>
+          <div>${medal} ${r.icon} ${r.name}</div>
           <div style="font-size:15px; color:#475569;">積分 ${r.score} ＋ ${r.lands}地(${r.lands * 50}) ＋ ${r.lines}連線(${r.lines * 150})</div>
           <div style="color:${r.color}; font-size:26px;">${r.total} 分</div>
         `;
