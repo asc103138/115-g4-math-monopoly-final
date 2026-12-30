@@ -1,0 +1,4740 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>四年級南一數期末複習大富翁｜中正國小專用</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎲</text></svg>">
+  <style>
+    :root {
+      --p1-color: #ef4444;
+      --p1-light: #fee2e2;
+      --p1-dark: #b91c1c;
+      --p2-color: #3b82f6;
+      --p2-light: #dbeafe;
+      --p2-dark: #1d4ed8;
+      --gold: #f59e0b;
+      --gold-light: #fef3c7;
+      --board-bg: #f8fafc;
+      --text-main: #1e293b;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100vw;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: var(--text-main);
+      width: 100vw;
+      height: 100vh;
+      max-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      padding: 6px 14px;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    /* 頂部全域計時與控制列 - 2倍放大字體 */
+    header {
+      width: 100%;
+      max-width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 8px 20px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 6px;
+      border: 2px solid #e2e8f0;
+      box-sizing: border-box;
+    }
+
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-title h1 {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .timer-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f1f5f9;
+      padding: 6px 22px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 32px;
+      color: #334155;
+      letter-spacing: 1px;
+      border: 2.5px solid #cbd5e1;
+      transition: all 0.3s;
+    }
+
+    .timer-container.urgent {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #ef4444;
+      animation: pulse-red 1s infinite alternate;
+    }
+
+    @keyframes pulse-red {
+      from { transform: scale(1); box-shadow: 0 0 0px #ef4444; }
+      to { transform: scale(1.05); box-shadow: 0 0 12px rgba(239, 68, 68, 0.6); }
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: #e2e8f0;
+      transform: translateY(-1px);
+    }
+
+    /* 遊戲主舞台 - 寬螢幕黃金比例自適應（為棋盤預留充沛空間，全螢幕與平板均不失衡） */
+    main {
+      width: 100%;
+      max-width: 100%;
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(210px, 250px) 1fr minmax(210px, 250px);
+      gap: clamp(8px, 1vw, 12px);
+      align-items: stretch;
+      min-height: 0;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 1400px) and (min-width: 1181px) {
+      main {
+        grid-template-columns: minmax(180px, 215px) 1fr minmax(180px, 215px);
+        gap: 8px;
+      }
+    }
+
+    /* 玩家資訊面板卡片 - 2倍放大字體 */
+    .player-panel {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      border: 3.5px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      height: 100%;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+      overflow-y: auto;
+    }
+
+    .player-panel.active-p1 {
+      border-color: var(--p1-color);
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.35);
+      transform: scale(1.01);
+    }
+
+    .player-panel.active-p2 {
+      border-color: var(--p2-color);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.35);
+      transform: scale(1.01);
+    }
+
+    .player-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: white;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      border: 3px solid white;
+      background: #f1f5f9;
+      flex-shrink: 0;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-p1 { background: linear-gradient(135deg, #f87171, #dc2626); }
+    .avatar-p2 { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+
+    .player-title {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .player-seat {
+      font-size: 20px;
+      color: #475569;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: 800;
+      border: 1.5px solid #e2e8f0;
+    }
+
+    .stat-val {
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .gold-val { color: #d97706; font-size: 30px; }
+    .lap-val { color: #0284c7; }
+
+    .lands-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 48px;
+      background: #f1f5f9;
+      padding: 8px;
+      border-radius: 12px;
+    }
+
+    .land-chip {
+      font-size: 18px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 800;
+      color: white;
+    }
+
+    .chip-p1 { background: var(--p1-color); }
+    .chip-p2 { background: var(--p2-color); }
+
+    /* 中央環形大富翁棋盤 - 16:9 黃金比例，全螢幕與平板嚴格自適應不變形 */
+    .board-container {
+      background: white;
+      border-radius: 18px;
+      padding: clamp(4px, 0.6vw, 8px);
+      box-shadow: var(--shadow);
+      position: relative;
+      border: 3px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: clamp(3px, 0.45vw, 6px);
+      aspect-ratio: 16 / 9;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      margin: auto;
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    .tile {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 3px 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      font-size: 18px;
+      font-weight: 900;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+      transition: all 0.2s;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .tile.active-highlight {
+      border-color: #f59e0b;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.95);
+      transform: scale(1.03);
+      z-index: 5;
+    }
+
+    .tile.owned-p1 {
+      border-color: var(--p1-color);
+      background: var(--p1-light);
+    }
+
+    .tile.owned-p2 {
+      border-color: var(--p2-color);
+      background: var(--p2-light);
+    }
+
+    .flag-pin {
+      position: absolute;
+      top: -3px;
+      right: -1px;
+      font-size: 28px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
+    }
+
+    .tile-tag {
+      font-size: clamp(12px, 0.95vw, 15px);
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #e2e8f0;
+      color: #1e293b;
+      white-space: nowrap;
+      font-weight: 900;
+    }
+
+    .tag-ch1 { background: #fee2e2; color: #991b1b; }
+    .tag-ch2 { background: #fed7aa; color: #9a3412; }
+    .tag-ch3 { background: #fef08a; color: #854d0e; }
+    .tag-ch4 { background: #dcfce7; color: #166534; }
+    .tag-ch5 { background: #e0e7ff; color: #3730a3; }
+    .tag-special { background: #f3e8ff; color: #6b21a8; }
+
+    .tile-thumb {
+      width: clamp(26px, 2.5vw, 42px);
+      height: clamp(26px, 2.5vw, 42px);
+      border-radius: 7px;
+      object-fit: cover;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.16);
+      border: 1.5px solid rgba(255,255,255,0.9);
+      margin: 1px 0;
+    }
+
+    .tile-name {
+      font-size: clamp(15px, 1.2vw, 20px);
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.15;
+      margin: 1px 0;
+    }
+
+    .tile-price {
+      font-size: clamp(13px, 1.0vw, 17px);
+      color: #b45309;
+      font-weight: 900;
+    }
+
+    /* 棋子樣式 */
+    .piece-container {
+      display: flex;
+      gap: 3px;
+      position: absolute;
+      bottom: 2px;
+      z-index: 10;
+    }
+
+    .piece {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2.5px solid white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .piece-p1 { background: var(--p1-color); }
+    .piece-p2 { background: var(--p2-color); }
+
+    /* 棋盤中央控制核心 - 滿版豐富儀表板（2倍放大字體） */
+    .board-center {
+      grid-column: 2 / 7;
+      grid-row: 2 / 5;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border: 2.5px solid #cbd5e1;
+      text-align: center;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.03), 0 4px 14px rgba(0,0,0,0.06);
+      position: relative;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    /* 頂部即時對峙資訊列 */
+    .center-top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .center-team-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      background: white;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .center-team-card.team-p1 {
+      border-color: #fca5a5;
+      background: #fff5f5;
+    }
+
+    .center-team-card.team-p2 {
+      border-color: #93c5fd;
+      background: #f0f7ff;
+    }
+
+    .center-team-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid white;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+
+    .center-team-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .center-team-name {
+      font-size: 18px;
+      font-weight: 900;
+      color: #1e293b;
+    }
+
+    .center-team-stats {
+      font-size: 16px;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    .turn-announcer {
+      font-size: 22px;
+      font-weight: 900;
+      padding: 5px 18px;
+      border-radius: 999px;
+      color: white;
+      animation: bounce 0.6s infinite alternate;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-3px); }
+    }
+
+    .turn-p1 { background: var(--p1-color); box-shadow: 0 3px 8px rgba(239, 68, 68, 0.4); }
+    .turn-p2 { background: var(--p2-color); box-shadow: 0 3px 8px rgba(59, 130, 246, 0.4); }
+
+    .turn-avatar-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid white;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    /* 中部三欄儀表板網格 */
+    .center-main-grid {
+      width: 100%;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 1fr;
+      gap: clamp(4px, 0.6vw, 8px);
+      align-items: stretch;
+      min-height: 0;
+      margin-bottom: 2px;
+    }
+
+    .center-panel-box {
+      background: white;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: clamp(3px, 0.5vw, 6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+      box-sizing: border-box;
+      overflow: hidden;
+      position: relative;
+      min-width: 0;
+    }
+
+    .center-box-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 2px;
+    }
+
+    .board-hero-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+      border: 2px solid white;
+      cursor: pointer;
+    }
+
+    .board-hero-card:hover .board-hero-img {
+      transform: scale(1.06);
+    }
+
+    .unit-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .unit-badge-pill {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #334155;
+      transition: all 0.2s;
+    }
+
+    .unit-badge-pill.conquered-p1 {
+      border-color: var(--p1-color);
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 900;
+    }
+
+    .unit-badge-pill.conquered-p2 {
+      border-color: var(--p2-color);
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 900;
+    }
+
+    .mini-unit-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    /* 骰子控制中欄 - 優先保證觸控操作與最高層級，防止文字覆蓋按不到 */
+    .center-dice-box {
+      background: linear-gradient(135deg, #ffffff 0%, #fefce8 100%);
+      border-color: #fde047;
+      position: relative;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .dice-btn {
+      width: clamp(66px, 5.5vw, 88px);
+      height: clamp(66px, 5.5vw, 88px);
+      background: white;
+      border-radius: 18px;
+      border: 3.5px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(42px, 3.8vw, 56px);
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12), inset 0 -3px 0 #cbd5e1;
+      transition: all 0.15s;
+      position: relative;
+      z-index: 50;
+      touch-action: manipulation;
+      pointer-events: auto;
+      margin: 2px auto;
+    }
+
+    .dice-btn:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.05);
+      border-color: #f59e0b;
+    }
+
+    .dice-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .dice-history-pill {
+      font-size: clamp(12px, 1.0vw, 15px);
+      font-weight: 900;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1.5px solid #fde68a;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      pointer-events: none;
+    }
+
+    .action-hint {
+      margin-top: 2px;
+      font-size: clamp(13px, 1.05vw, 16px);
+      font-weight: 900;
+      color: #475569;
+      line-height: 1.2;
+      pointer-events: none;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .rule-quick-tag {
+      font-size: clamp(10.5px, 0.85vw, 13px);
+      font-weight: 800;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-top: 1px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* 課本任務情報右欄 - 嚴格限制文字溢出，保障平板空間 */
+    .book-radar-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      justify-content: space-around;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .radar-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 2px 4px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .radar-icon {
+      font-size: clamp(14px, 1.1vw, 17px);
+      flex-shrink: 0;
+    }
+
+    .radar-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      line-height: 1.15;
+      font-size: clamp(11px, 0.95vw, 14px);
+      font-weight: 800;
+      color: #1e293b;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .radar-text b {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .radar-text small {
+      color: #64748b;
+      font-size: clamp(9.5px, 0.8vw, 12px);
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    
+    /* ============================================================
+       平板 (Tablets / iPads / 全螢幕比例失衡防護)：徹底解決棋盤被兩側擠壓成窄條問題
+       涵蓋所有 iPad (1024x768, 1112x834, 1180x820)、直向螢幕與長寬比 < 1.48 之螢幕
+       ============================================================ */
+    @media (max-width: 1180px), (max-aspect-ratio: 1.48/1), (orientation: portrait) {
+      body {
+        height: 100vh;
+        max-height: 100vh;
+        overflow: hidden;
+        padding: 4px 8px;
+      }
+
+      header {
+        padding: 6px 14px;
+        margin-bottom: 4px;
+      }
+
+      .header-title h1 {
+        font-size: 19px;
+      }
+
+      .timer-container {
+        font-size: 20px;
+        padding: 4px 12px;
+      }
+
+      .icon-btn {
+        padding: 4px 10px;
+        font-size: 14px;
+      }
+
+      /* 直向時：兩隊面板移到上方並排，中央棋盤在下方享有 100% 全寬度 */
+      main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto 1fr;
+        grid-template-areas:
+          "p1 p2"
+          "board board";
+        gap: 6px;
+        height: calc(100vh - 66px);
+      }
+
+      #p1Panel {
+        grid-area: p1;
+      }
+      #p2Panel {
+        grid-area: p2;
+      }
+
+      #p1Panel, #p2Panel {
+        padding: 4px 10px;
+        height: auto;
+        min-height: 44px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .player-panel .player-header {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .player-panel .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+
+      .player-panel .avatar-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .player-panel .player-title {
+        font-size: 15px;
+        font-weight: 900;
+        line-height: 1.15;
+      }
+
+      .player-panel .player-seat {
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .player-panel .stat-row {
+        padding: 2px 8px;
+        font-size: 13px;
+        font-weight: 800;
+        background: #f8fafc;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        white-space: nowrap;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .player-panel .stat-val {
+        font-size: 14px;
+      }
+
+      .player-panel .gold-val {
+        font-size: 16px;
+      }
+
+      .player-panel .lands-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-shrink: 1;
+        min-width: 0;
+      }
+
+      .player-panel .lands-title {
+        font-size: 12px !important;
+        font-weight: 800;
+        margin-bottom: 0 !important;
+        white-space: nowrap;
+      }
+
+      .player-panel .lands-grid {
+        min-height: auto;
+        padding: 2px 4px;
+        gap: 3px;
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+      }
+
+      .player-panel .land-chip {
+        font-size: 11px;
+        padding: 1px 5px;
+        white-space: nowrap;
+      }
+
+      .board-container {
+        grid-area: board;
+        width: 100%;
+        height: 100%;
+        padding: 4px;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .board-grid {
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        max-height: 100%;
+        height: auto;
+        margin: auto;
+      }
+
+      .board-hero-img {
+        width: clamp(45px, 5vw, 75px) !important;
+        height: clamp(45px, 5vw, 75px) !important;
+      }
+      .unit-badge-pill {
+        font-size: clamp(10.5px, 1.1vw, 13.5px);
+        padding: 1px 4px;
+      }
+      .radar-item {
+        font-size: clamp(11.5px, 1.1vw, 13.5px);
+        gap: 4px;
+      }
+      .dice-btn {
+        width: clamp(66px, 6vw, 84px);
+        height: clamp(66px, 6vw, 84px);
+        font-size: clamp(40px, 4vw, 54px);
+      }
+
+      /* 棋盤格子字體於直向自適應 */
+      .tile {
+        padding: 2px 3px;
+        font-size: 13px;
+      }
+      .tile-name {
+        font-size: clamp(11px, 1.3vw, 15px);
+      }
+      .tile-tag {
+        font-size: clamp(9.5px, 0.9vw, 11.5px);
+        padding: 1px 3px;
+      }
+      .tile-thumb {
+        width: clamp(18px, 2.5vw, 28px);
+        height: clamp(18px, 2.5vw, 28px);
+      }
+      .tile-price {
+        font-size: clamp(10px, 1.0vw, 12px);
+      }
+    }
+
+    
+    /* 課本圖形題專屬卡片與標籤 */
+    .question-diagram-card {
+      margin: 8px 0;
+      background: white;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 6px 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .diagram-tag {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .diagram-pill-badge {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* 換隊提醒浮動橫幅 (紅隊/藍隊清晰分明) */
+    .turn-switch-toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      padding: 8px 24px;
+      border-radius: 999px;
+      font-size: clamp(18px, 1.6vw, 24px);
+      font-weight: 900;
+      color: white;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      opacity: 0;
+      transform: translateX(-50%) translateY(-20px);
+    }
+    .turn-switch-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .turn-switch-toast.toast-p1 {
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      border: 3px solid #fecaca;
+      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.5);
+    }
+    .turn-switch-toast.toast-p2 {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      border: 3px solid #bfdbfe;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.5);
+    }
+    .turn-switch-toast-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid white;
+    }
+
+    /* 底部賽程進度里程碑 */
+    .center-bottom-bar {
+      width: 100%;
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 3px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-sizing: border-box;
+    }
+
+    .round-track-label {
+      font-size: 16px;
+      font-weight: 900;
+      color: #1e293b;
+    }
+
+    .round-milestones {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .milestone-step {
+      font-size: 15px;
+      font-weight: 800;
+      color: #64748b;
+      background: white;
+      border: 1px solid #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+
+    .milestone-step.active-step {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #15803d;
+      font-weight: 900;
+    }
+
+    .step-num {
+      background: #e2e8f0;
+      color: #334155;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .active-step .step-num {
+      background: #16a34a;
+      color: white;
+    }
+
+    .step-arrow {
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    /* 彈跳視窗（題目、結算、排行榜、開局設定） - 2倍放大字體 */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 14px;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      background: white;
+      border-radius: 28px;
+      width: 100%;
+      max-width: 860px;
+      box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.35);
+      border: 4px solid #cbd5e1;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2.5px solid #f1f5f9;
+      padding-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 27px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* 課本指示橫幅 - 2倍特大字體 38px */
+    .book-banner {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 2.5px solid #f59e0b;
+      border-radius: 18px;
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .book-target {
+      font-size: 30px;
+      font-weight: 900;
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .role-dispatch {
+      display: flex;
+      justify-content: space-between;
+      font-size: 22px;
+      font-weight: 800;
+      color: #78350f;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 8px 16px;
+      border-radius: 12px;
+    }
+
+    /* 答題倒數條 */
+    .question-timer-bar {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .question-timer-progress {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444);
+      width: 100%;
+      transition: width 1s linear;
+    }
+
+    .question-box {
+      background: #f8fafc;
+      border: 2.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 20px;
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1.6;
+      color: #0f172a;
+    }
+
+    /* 4 個大尺寸觸控作答按鈕 - 2倍放大字體 26px */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 650px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      background: #f1f5f9;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-size: 26px;
+      font-weight: 800;
+      color: #1e293b;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .opt-btn:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+      transform: translateY(-2px);
+    }
+
+    .opt-btn:active {
+      transform: translateY(1px);
+    }
+
+    .opt-key {
+      background: #cbd5e1;
+      color: #334155;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    /* 迷思診斷回饋視窗內容 */
+    .feedback-box {
+      padding: 16px;
+      border-radius: 16px;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    .feedback-success {
+      background: #dcfce7;
+      border: 2.5px solid #22c55e;
+      color: #15803d;
+    }
+
+    .feedback-error {
+      background: #fee2e2;
+      border: 2.5px solid #ef4444;
+      color: #b91c1c;
+    }
+
+    /* 大按鈕 */
+    .primary-btn {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 18px;
+      font-size: 26px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.35);
+      transition: all 0.2s;
+      width: 100%;
+      text-align: center;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    /* 開局選號介面 */
+    .setup-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .setup-player-card {
+      background: #f8fafc;
+      border: 2.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .setup-player-card.p1-border { border-color: var(--p1-color); }
+    .setup-player-card.p2-border { border-color: var(--p2-color); }
+
+    .seat-select {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 2.5px solid #cbd5e1;
+      font-size: 24px;
+      font-weight: 800;
+      background: white;
+      cursor: pointer;
+    }
+
+    /* 歷史戰績排行榜表格 */
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 22px;
+      margin-top: 12px;
+    }
+
+    .leaderboard-table th, .leaderboard-table td {
+      padding: 12px 10px;
+      text-align: center;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .leaderboard-table th {
+      background: #f1f5f9;
+      font-weight: 900;
+      color: #334155;
+    }
+
+    /* 裁判監督審查區 */
+    .referee-box {
+      background: #eff6ff;
+      border: 3px solid #3b82f6;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+      animation: popIn 0.3s ease-out;
+    }
+
+    .referee-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .referee-choice-display {
+      background: white;
+      border: 2px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 24px;
+      font-weight: 900;
+      color: #1e3a8a;
+    }
+
+    .referee-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-size: 24px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+
+    .btn-agree {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+    }
+
+    .btn-agree:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+    }
+
+    .btn-reject {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+    }
+
+    .btn-reject:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+    }
+
+    /* 雙人失誤連帶處罰卡片（小白板題） */
+    .penalty-round-badge {
+      background: #dc2626;
+      color: white;
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .penalty-status-bar {
+      background: #fff;
+      border: 2px dashed #f87171;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #991b1b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mutual-review-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .review-btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .review-choice-btn {
+      border: 2px solid #cbd5e1;
+      background: white;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .review-choice-btn:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .review-choice-btn.selected-pass {
+      background: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #15803d !important;
+      box-shadow: 0 0 0 2px #86efac;
+    }
+
+    .review-choice-btn.selected-fail {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #b91c1c !important;
+      box-shadow: 0 0 0 2px #fca5a5;
+    }
+
+    .penalty-card {
+      background: #fef2f2;
+      border: 3px solid #ef4444;
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+      animation: flash 1s alternate;
+    }
+
+    .penalty-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .penalty-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 700px) {
+      .penalty-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .penalty-item-box {
+      background: white;
+      border: 2.5px solid #fca5a5;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 3px 8px rgba(239, 68, 68, 0.08);
+    }
+
+    /* 決戰模式警報全域橫幅 */
+    .urgent-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #dc2626;
+      color: white;
+      text-align: center;
+      font-weight: 900;
+      font-size: 24px;
+      padding: 10px;
+      z-index: 999;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      animation: flash 1s infinite alternate;
+    }
+
+    @keyframes flash {
+      from { opacity: 0.9; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 最後 5 分鐘決戰警報橫幅 -->
+  <div id="urgentBanner" class="urgent-banner">
+    🚨 進入最後 5 分鐘決戰衝刺模式！翻書加速，爭奪最終大富翁總冠軍！
+  </div>
+
+  <!-- 頂部資訊列 -->
+  <header>
+    <div class="header-title">
+      <span style="font-size: 38px;">🎲</span>
+      <div>
+        <h1 style="font-size: 28px; font-weight: 900; color: #0f172a;">四年級數學期末複習大富翁</h1>
+        <div style="font-size: 16.5px; color: #64748b; font-weight: 700;">南一四上 Ch06~Ch10・每輪隨機換頁翻書挑戰</div>
+      </div>
+    </div>
+
+    <!-- 總遊戲計時器 -->
+    <div class="timer-container" id="gameTimerDisplay">
+      <span style="font-size: 34px;">⏱️</span>
+      <span id="timerText">30:00</span>
+    </div>
+
+    <!-- 功能控制按鈕 -->
+    <div class="header-actions">
+      <button class="icon-btn" id="soundToggleBtn">🔊 音效開</button>
+      <button class="icon-btn" id="rulesBtn">📖 規則說明</button>
+      <button class="icon-btn" id="leaderboardBtn">🏆 戰績榜</button>
+      <button class="icon-btn" id="settleNowBtn" style="color: #b91c1c;">🏳️ 提早結算</button>
+    </div>
+  </header>
+  <!-- 全螢幕換隊過場提醒橫幅 -->
+  <div id="turnSwitchToast" class="turn-switch-toast"></div>
+
+  <!-- 遊戲主區塊 -->
+  <main>
+    <!-- 左側：玩家 1 面板 -->
+    <section class="player-panel active-p1" id="p1Panel">
+      <div class="player-header">
+        <div class="avatar avatar-p1"><img src="assets/avatar_p1.jpg" class="avatar-img" alt="紅隊頭像"></div>
+        <div>
+          <div class="player-title" style="color: var(--p1-dark);" id="p1Title">紅隊探險家</div>
+          <div class="player-seat" id="p1SeatDisplay">座號：尚未選取</div>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <span>💰 金幣資產</span>
+        <span class="stat-val gold-val" id="p1Gold">1000</span>
+      </div>
+
+      <div class="stat-row">
+        <span>🏁 完成圈數</span>
+        <span class="stat-val lap-val" id="p1Laps">第 1 / 4 輪</span>
+      </div>
+
+      <div class="lands-wrapper">
+        <div class="lands-title" style="font-size: 24px; font-weight: 900; color: #475569; margin-bottom: 6px;">🚩 佔領領地 (過路費收益)</div>
+        <div class="lands-grid" id="p1Lands">
+          <span style="font-size: 20px; color: #94a3b8; font-weight: 800;">尚未佔領領地</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 中央：環狀棋盤 -->
+    <section class="board-container">
+      <div class="board-grid" id="boardGrid">
+        <!-- 20 個棋格由 JS 動態生成在四個外圍邊緣 -->
+        
+        <!-- 中央核心操作區 (16:9 滿版豐富主控台) -->
+        <div class="board-center">
+          <!-- 頂部：對局戰況即時比拼看板 -->
+          <div class="center-top-bar">
+            <!-- P1 迷你戰況 -->
+            <div class="center-team-card team-p1">
+              <img src="assets/avatar_p1.jpg" class="center-team-avatar" alt="紅隊" />
+              <div class="center-team-info">
+                <div class="center-team-name" id="centerP1Name">紅隊探險家</div>
+                <div class="center-team-stats">
+                  💰 <span id="centerP1GoldVal">$1000</span> ｜ 🚩 <span id="centerP1LandsVal">0 處</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 回合指示廣播條 -->
+            <div class="turn-announcer turn-p1" id="turnAnnouncer">
+              <img src="assets/avatar_p1.jpg" class="turn-avatar-badge" id="turnAvatarBadge" alt="回合玩家" />
+              <span id="turnText">輪到 紅隊探險家 擲骰！</span>
+            </div>
+
+            <!-- P2 迷你戰況 -->
+            <div class="center-team-card team-p2">
+              <div class="center-team-info" style="text-align: right;">
+                <div class="center-team-name" id="centerP2Name">藍隊大富翁</div>
+                <div class="center-team-stats">
+                  💰 <span id="centerP2GoldVal">$1000</span> ｜ 🚩 <span id="centerP2LandsVal">0 處</span>
+                </div>
+              </div>
+              <img src="assets/avatar_p2.jpg" class="center-team-avatar" alt="藍隊" />
+            </div>
+          </div>
+
+          <!-- 中部：三核心功能面板 (左: 冒險成就 ｜ 中: 3D 骰子主機 ｜ 右: 課本情報站) -->
+          <div class="center-main-grid">
+            <!-- 左欄：冒險主角與五大單元成就 -->
+            <div class="center-panel-box">
+              <div class="center-box-title">🏆 單元冒險進度</div>
+              <div class="board-hero-card" title="四年級期末數學大冒險！" style="margin: 2px 0;">
+                <img src="assets/board_center.jpg" class="board-hero-img" alt="數學大冒險主視覺" style="width: clamp(80px, 9vw, 130px); height: clamp(80px, 9vw, 130px);" />
+              </div>
+              <div class="unit-badges-row">
+                <div class="unit-badge-pill" id="badgeUnit1" title="單元6：分數">
+                  <img src="assets/unit_ch1.jpg" class="mini-unit-icon" alt="Ch1" />
+                  <span>U6 分數</span>
+                </div>
+                <div class="unit-badge-pill" id="badgeUnit2" title="單元7：數量關係">
+                  <img src="assets/unit_ch2.jpg" class="mini-unit-icon" alt="Ch2" />
+                  <span>U7 規律</span>
+                </div>
+                <div class="unit-badge-pill" id="badgeUnit3" title="單元8：整數四則">
+                  <img src="assets/unit_ch3.jpg" class="mini-unit-icon" alt="Ch3" />
+                  <span>U8 四則</span>
+                </div>
+                <div class="unit-badge-pill" id="badgeUnit4" title="單元9：小數">
+                  <img src="assets/unit_ch4.jpg" class="mini-unit-icon" alt="Ch4" />
+                  <span>U9 小數</span>
+                </div>
+                <div class="unit-badge-pill" id="badgeUnit5" title="單元10：長度">
+                  <img src="assets/unit_ch5.jpg" class="mini-unit-icon" alt="Ch5" />
+                  <span>U10 長度</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 中欄：3D 骰子控制核心 -->
+            <div class="center-panel-box center-dice-box">
+              <div class="center-box-title">🎲 擲骰推進器</div>
+              <button class="dice-btn" id="diceBtn" title="點擊擲骰子">🎲</button>
+              <div class="dice-history-pill" id="diceHistoryPill">🎲 上次擲出：【 準備起跑 】</div>
+              <div class="action-hint" id="actionHint">點擊骰子向前移動 (1~4 步)</div>
+              <div class="rule-quick-tag">
+                ✍️ 小白板計算 ✕ 🔍 裁判翻書核對
+              </div>
+            </div>
+
+            <!-- 右欄：實體課本翻頁指南與特殊格雷達 -->
+            <div class="center-panel-box">
+              <div class="center-box-title">📖 課本任務情報</div>
+              <div class="book-radar-list">
+                <div class="radar-item">
+                  <span class="radar-icon">📑</span>
+                  <div class="radar-text">
+                    <b>課本核心複習頁碼</b>
+                    <small>Ch6~Ch10 (p.81 ~ p.153)</small>
+                  </div>
+                </div>
+                <div class="radar-item">
+                  <span class="radar-icon">⛽</span>
+                  <div class="radar-text">
+                    <b>加油補給站</b>
+                    <small>小白板速查任務領 $150</small>
+                  </div>
+                </div>
+                <div class="radar-item">
+                  <span class="radar-icon">⚡</span>
+                  <div class="radar-text">
+                    <b>順風快進格</b>
+                    <small>極速答題直接衝刺 2 步</small>
+                  </div>
+                </div>
+                <div class="radar-item">
+                  <span class="radar-icon">🍀</span>
+                  <div class="radar-text">
+                    <b>機會命運事件</b>
+                    <small>課堂任務抽驚喜卡片</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 底部：4 輪賽道里程碑進度條 -->
+          <div class="center-bottom-bar">
+            <div class="round-track-label">
+              🏁 4 輪對局進度（保證 4 輪巡迴）：
+            </div>
+            <div class="round-milestones">
+              <div class="milestone-step active-step" id="mStep1">
+                <span class="step-num">1</span> 第 1 輪 (起跑)
+              </div>
+              <div class="step-arrow">➔</div>
+              <div class="milestone-step" id="mStep2">
+                <span class="step-num">2</span> 第 2 輪 (爭奪)
+              </div>
+              <div class="step-arrow">➔</div>
+              <div class="milestone-step" id="mStep3">
+                <span class="step-num">3</span> 第 3 輪 (白熱化)
+              </div>
+              <div class="step-arrow">➔</div>
+              <div class="milestone-step" id="mStep4">
+                <span class="step-num">4</span> 第 4 輪 (決戰)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右側：玩家 2 面板 -->
+    <section class="player-panel" id="p2Panel">
+      <div class="player-header">
+        <div class="avatar avatar-p2"><img src="assets/avatar_p2.jpg" class="avatar-img" alt="藍隊頭像"></div>
+        <div>
+          <div class="player-title" style="color: var(--p2-dark);" id="p2Title">藍隊大富翁</div>
+          <div class="player-seat" id="p2SeatDisplay">座號：尚未選取</div>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <span>💰 金幣資產</span>
+        <span class="stat-val gold-val" id="p2Gold">1000</span>
+      </div>
+
+      <div class="stat-row">
+        <span>🏁 完成圈數</span>
+        <span class="stat-val lap-val" id="p2Laps">第 1 / 4 輪</span>
+      </div>
+
+      <div class="lands-wrapper">
+        <div class="lands-title" style="font-size: 24px; font-weight: 900; color: #475569; margin-bottom: 6px;">🚩 佔領領地 (過路費收益)</div>
+        <div class="lands-grid" id="p2Lands">
+          <span style="font-size: 20px; color: #94a3b8; font-weight: 800;">尚未佔領領地</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 彈窗 1：開局座號與時間設定 (必填) -->
+  <div class="modal-overlay" id="setupModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">🎲 遊戲開局設定 (1~28 號選定)</div>
+        <div class="badge">雙人對局</div>
+      </div>
+
+      <div class="setup-container">
+        <!-- 遊戲規則指引卡片 -->
+        <div style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid #86efac; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div style="font-size: 26px; font-weight: 900; color: #166534; display: flex; align-items: center; gap: 8px;">
+              <span>📖</span> 遊戲規則與過關指南（開局必讀）
+            </div>
+            <button class="icon-btn" id="openDetailedRulesBtn" style="padding: 6px 14px; font-size: 22px; background: white;">詳細細則 🔍</button>
+          </div>
+          <div style="font-size: 22px; font-weight: 800; color: #15803d; line-height: 1.6; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>🔹 <b>小白板計算</b>：作答者可在實體小白板動筆直式運算並點選答案。</div>
+            <div>🔹 <b>裁判翻書審查</b>：裁判翻閱課本審查答案！審查正確雙方依比例賺取金幣。</div>
+            <div>🔹 <b>抓錯反制佔地</b>：若作答者答錯被裁判抓出，換裁判獲得佔地優先權！</div>
+            <div>🔹 <b>雙人連帶處罰</b>：若答錯裁判沒看出，兩人皆在小白板罰寫不同類似題！</div>
+          </div>
+        </div>
+
+        <div style="font-size: 22px; font-weight: 800; color: #475569;">
+          請兩位四年級小朋友準備好實體數學課本、鉛筆與計算紙，並選擇各自的座號：
+        </div>
+
+        <!-- 玩家 1 座號 -->
+        <div class="setup-player-card p1-border">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="assets/avatar_p1.jpg" style="width: 66px; height: 66px; border-radius: 18px; object-fit: cover; border: 2px solid var(--p1-color); box-shadow: 0 2px 6px rgba(0,0,0,0.1);" alt="紅隊" />
+            <div>
+              <label style="font-size: 22.5px; font-weight: 900; color: var(--p1-dark);">
+                🔴 玩家 1（紅隊・火焰獅子探險家）：選擇座號
+              </label>
+              <div style="font-size: 16.5px; color: #64748b; font-weight: 700;">活力果敢・勇闖大數與乘法挑戰</div>
+            </div>
+          </div>
+          <select id="p1SeatSelect" class="seat-select">
+            <option value="">-- 請選擇 1 ~ 28 號 --</option>
+          </select>
+        </div>
+
+        <!-- 玩家 2 座號 -->
+        <div class="setup-player-card p2-border">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="assets/avatar_p2.jpg" style="width: 66px; height: 66px; border-radius: 18px; object-fit: cover; border: 2px solid var(--p2-color); box-shadow: 0 2px 6px rgba(0,0,0,0.1);" alt="藍隊" />
+            <div>
+              <label style="font-size: 22.5px; font-weight: 900; color: var(--p2-dark);">
+                🔵 玩家 2（藍隊・智慧企鵝學者）：選擇座號
+              </label>
+              <div style="font-size: 16.5px; color: #64748b; font-weight: 700;">沉著冷靜・精通量角與除法驗算</div>
+            </div>
+          </div>
+          <select id="p2SeatSelect" class="seat-select">
+            <option value="">-- 請選擇 1 ~ 28 號 --</option>
+          </select>
+        </div>
+
+        <!-- 課堂時間選擇 -->
+        <div class="setup-player-card">
+          <label style="font-size: 21px; font-weight: 900; color: #334155;">
+            ⏱️ 課堂對局總時間
+          </label>
+          <select id="durationSelect" class="seat-select">
+            <option value="30">30 分鐘（推薦：預留前後開場與結算）</option>
+            <option value="35">35 分鐘（充裕練習時間）</option>
+            <option value="20">20 分鐘（快速複習模式）</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="primary-btn" id="startGameBtn">🚀 認證座號・開始大富翁！</button>
+      <button class="icon-btn" id="viewHistoryFromSetup" style="justify-content: center;">🏆 查看全班歷史戰績榜</button>
+    </div>
+  </div>
+
+  <!-- 彈窗 2：課本翻書解題任務卡 -->
+  <div class="modal-overlay hidden" id="questionModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="qModalHeader" style="display: flex; align-items: center; gap: 8px;"><img id="qUnitBadge" src="assets/unit_ch1.jpg" style="width: 48px; height: 48px; border-radius: 12px; object-fit: cover; box-shadow: 0 2px 6px rgba(0,0,0,0.15);" alt="單元徽章"><span id="qModalTitleText">📘 課本翻書任務挑戰</span></div>
+        <div class="badge" id="qLapBadge">第 1 輪</div>
+      </div>
+
+      <!-- 課本指示橫幅 -->
+      <div class="book-banner">
+        <div class="book-target" id="bookTargetDisplay">
+          📖 請翻開數學課本 第 18 頁 第 2-(4) 題
+        </div>
+        <div class="role-dispatch" id="roleDispatchBox">
+          <span id="roleAnswerer" style="padding: 2px 10px; border-radius: 8px;">👤 作答者：紅隊 — 請在「小白板」計算答案</span>
+          <span id="roleChecker" style="padding: 2px 10px; border-radius: 8px;">🔍 裁判監督：藍隊 — 翻到指定頁準備審查</span>
+        </div>
+      </div>
+
+      <!-- 75秒作答倒數進度條 -->
+      <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; color: #64748b;">
+        <span>⏳ 翻書作答倒數</span>
+        <span id="qTimerText">75 秒</span>
+      </div>
+      <div class="question-timer-bar">
+        <div class="question-timer-progress" id="qTimerBar"></div>
+      </div>
+
+      <!-- 課本原文精確題目 -->
+      <div class="question-box" id="qProblemText">
+        題目載入中...
+      </div>
+
+      <!-- 作答選項 -->
+      <div class="options-grid" id="optionsContainer">
+        <!-- 4 個選項按鈕動態生成 -->
+      </div>
+
+      <!-- 裁判監督審查區（作答者選完後展開） -->
+      <div class="referee-box hidden" id="refereeBox">
+        <div class="referee-header">
+          <span style="font-size: 36px;">🔍</span>
+          <div>
+            <div style="font-size: 26px; font-weight: 900; color: #1e3a8a;" id="refereeTitle">裁判監督審查階段</div>
+            <div style="font-size: 22px; color: #475569; font-weight: 800;" id="refereeNotice">
+              請裁判監督翻閱實體課本核對答案！
+            </div>
+          </div>
+        </div>
+
+        <div class="referee-choice-display" id="refereeChoiceDisplay">
+          👤 作答者選擇了：【--】
+        </div>
+
+        <div style="font-size: 24px; font-weight: 900; color: #1e293b; margin: 6px 0;">
+          請裁判對照課本內容進行審查判定：
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+          <button class="referee-btn btn-agree" id="btnReviewAgree">
+            ✅ 作答者的答案【正確】
+          </button>
+          <button class="referee-btn btn-reject" id="btnReviewReject">
+            ❌ 作答者的答案【不正確】（我抓出錯誤！）
+          </button>
+        </div>
+      </div>
+
+      <!-- 迷思解析與判定回饋區 -->
+      <div class="feedback-box hidden" id="feedbackBox"></div>
+
+      <!-- 連帶處罰卡片：小白板類似題罰寫專區 (當作答者錯且裁判沒審出時觸發) -->
+      <div class="penalty-card hidden" id="penaltyCard">
+        <div class="penalty-header" style="justify-content: space-between; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 36px;">🚨</span>
+            <div>
+              <div style="font-size: 26px; font-weight: 900; color: #b91c1c;">雙人失誤連帶責任處罰（小白板題互審）</div>
+              <div style="font-size: 20px; color: #991b1b; font-weight: 800;">
+                作答者答錯且裁判未審出！兩人皆須在小白板上算題，雙方互審皆通過才能解除處罰！
+              </div>
+            </div>
+          </div>
+          <span class="penalty-round-badge" id="penaltyRoundBadge">第 1 / 3 輪處罰</span>
+        </div>
+
+        <div class="penalty-status-bar" id="penaltyStatusBar">
+          <span id="penaltyStatusMsg">兩位同學請翻閱課本，在小白板列出算式後互相審查！</span>
+          <span id="penaltyFailCounts" style="color: #dc2626; font-weight: 900;">累計未通過：作答者 0 次 ｜ 裁判 0 次</span>
+        </div>
+
+        <div class="penalty-grid">
+          <!-- 作答者題目 -->
+          <div class="penalty-item-box">
+            <div style="font-size: 26px; font-weight: 900; color: var(--p1-dark);" id="penaltyAnswererTitle">👤 作答者小白板題</div>
+            <div style="font-size: 20px; color: #64748b; font-weight: 800;" id="penaltyAnswererPage">📖 南一課本出處</div>
+            <div style="font-size: 24px; font-weight: 900; color: #0f172a; line-height: 1.6; background: #f8fafc; padding: 14px; border-radius: 14px; border: 2px solid #cbd5e1;" id="penaltyAnswererPrompt">題目原文</div>
+            
+            <div style="font-size: 19px; color: #92400e; font-weight: 900; background: #fef3c7; padding: 8px 14px; border-radius: 10px; border: 1.5px solid #fde68a;">
+              💡 翻書指引：請翻閱課本對應頁數例題，在小白板寫下完整計算過程（不直接提供答案照抄）！
+            </div>
+
+            <!-- 互審區：由裁判審查作答者 -->
+            <div class="mutual-review-box">
+              <div style="font-size: 20px; font-weight: 900; color: #1e3a8a;" id="penaltyReviewerLabel1">🔍 由裁判監督審查此題：</div>
+              <div class="review-btn-group">
+                <button type="button" class="review-choice-btn" id="p1ReviewPassBtn">✅ 通過</button>
+                <button type="button" class="review-choice-btn" id="p1ReviewFailBtn">❌ 未通過</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 裁判題目 -->
+          <div class="penalty-item-box">
+            <div style="font-size: 26px; font-weight: 900; color: var(--p2-dark);" id="penaltyRefereeTitle">🔍 裁判監督小白板題</div>
+            <div style="font-size: 20px; color: #64748b; font-weight: 800;" id="penaltyRefereePage">📖 南一課本出處</div>
+            <div style="font-size: 24px; font-weight: 900; color: #0f172a; line-height: 1.6; background: #f8fafc; padding: 14px; border-radius: 14px; border: 2px solid #cbd5e1;" id="penaltyRefereePrompt">題目原文</div>
+            
+            <div style="font-size: 19px; color: #92400e; font-weight: 900; background: #fef3c7; padding: 8px 14px; border-radius: 10px; border: 1.5px solid #fde68a;">
+              💡 翻書指引：請翻閱課本對應頁數例題，在小白板寫下完整計算過程（不直接提供答案照抄）！
+            </div>
+
+            <!-- 互審區：由作答者審查裁判 -->
+            <div class="mutual-review-box">
+              <div style="font-size: 20px; font-weight: 900; color: #991b1b;" id="penaltyReviewerLabel2">👤 由作答者審查此題：</div>
+              <div class="review-btn-group">
+                <button type="button" class="review-choice-btn" id="p2ReviewPassBtn">✅ 通過</button>
+                <button type="button" class="review-choice-btn" id="p2ReviewFailBtn">❌ 未通過</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 提交互審結果按鈕 -->
+        <button class="primary-btn" id="submitMutualReviewBtn" style="background: #dc2626; margin-top: 6px; font-size: 17px; padding: 12px 20px;">
+          ⚖️ 雙方已在小白板算完・送出互審結果
+        </button>
+
+        <!-- 互審結論回饋盒 -->
+        <div id="penaltyVerdictBox" class="hidden" style="padding: 12px; border-radius: 12px; font-size: 15px; font-weight: 800; line-height: 1.5;"></div>
+
+        <!-- 進入下一輪處罰按鈕 -->
+        <button class="primary-btn hidden" id="penaltyNextRoundBtn" style="background: #ea580c; margin-top: 6px; font-size: 17px; padding: 12px 20px;">
+          🔄 抽換全新題目・進入下一輪處罰
+        </button>
+
+        <!-- 解除處罰按鈕 -->
+        <button class="primary-btn hidden" id="penaltyDoneBtn" style="background: #16a34a; margin-top: 6px; font-size: 17px; padding: 12px 20px;">
+          🎉 處罰已解除・繼續遊戲
+        </button>
+      </div>
+
+      <!-- 買地插旗確認按鈕區 -->
+      <div id="landActionGroup" class="hidden" style="display: flex; gap: 12px; flex-direction: column;">
+        <button class="primary-btn" id="buyLandBtn">🚩 花費金幣插旗佔領此地</button>
+        <button class="icon-btn" id="skipBuyBtn" style="justify-content: center; padding: 14px; font-size: 20px;">
+          💰 保留金幣不佔領
+        </button>
+      </div>
+
+      <!-- 下一輪換人按鈕 -->
+      <button class="primary-btn hidden" id="nextTurnBtn" style="background: #2563eb;">➡️ 換下一位玩家擲骰</button>
+    </div>
+  </div>
+
+  <!-- 彈窗 3：機會／補給／加速任務檢核卡 -->
+  <div class="modal-overlay hidden" id="eventModal">
+    <div class="modal-card" style="text-align: center;">
+      <div style="display: flex; justify-content: center; margin-bottom: 8px;" id="eventIconBox">
+        <img id="eventImg" src="assets/tile_gas.jpg" style="width: 76px; height: 76px; border-radius: 18px; object-fit: cover; box-shadow: 0 4px 12px rgba(0,0,0,0.12); border: 2.5px solid white;" alt="事件圖標" />
+      </div>
+      <h2 style="font-size: 32px; font-weight: 900; color: #0f172a; margin-bottom: 8px;" id="eventTitle">⛽ 加油小站・體力充值任務</h2>
+      <p style="font-size: 21px; font-weight: 700; color: #475569; line-height: 1.6;" id="eventDesc">抵達補給站！完成課本速查與小白板任務，即可享有精力補給！</p>
+
+      <!-- 任務指示卡片 -->
+      <div style="background: #f0fdf4; border: 3px solid #86efac; border-radius: 20px; padding: 20px; text-align: left; margin: 12px 0;" id="eventTaskCard">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+          <div style="font-size: 22px; font-weight: 900; color: #166534;" id="eventTaskHeader">
+            📖 課本任務要求
+          </div>
+          <div class="badge" style="background: #dcfce7; color: #15803d; font-size: 17px; padding: 6px 14px;" id="eventRewardBadge">
+            🎁 獎勵：金幣 +$150
+          </div>
+        </div>
+
+        <div style="font-size: 20px; font-weight: 800; color: #92400e; margin-bottom: 6px;" id="eventTaskPage">
+          南一課本 第 62 頁
+        </div>
+        <div style="font-size: 20px; font-weight: 900; color: #0f172a; line-height: 1.6; background: white; padding: 12px 14px; border-radius: 14px; border: 2px solid #cbd5e1;" id="eventTaskPrompt">
+          請作答者翻開課本指定頁數，在小白板列出算式與解答，完成後交給裁判核對！
+        </div>
+
+        <div style="margin-top: 10px; font-size: 16px; color: #166534; font-weight: 800;" id="eventTaskHint">
+          🔍 裁判監督職責：請翻開實體課本指定頁數，核對作答者的小白板算式與內容是否完全正確！
+        </div>
+      </div>
+
+      <!-- 任務結果回饋 -->
+      <div class="feedback-box hidden" id="eventFeedbackBox"></div>
+
+      <!-- 裁判認證按鈕區 -->
+      <div id="eventActionGroup" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px;">
+        <button class="referee-btn btn-agree" id="eventPassBtn">
+          ✅ 裁判認證：任務完成！享有獎勵
+        </button>
+        <button class="referee-btn btn-reject" id="eventFailBtn">
+          ❌ 未完成（放棄本次獎勵）
+        </button>
+      </div>
+
+      <button class="primary-btn hidden" id="eventConfirmBtn" style="margin-top: 14px;">繼續遊戲 ➡️</button>
+    </div>
+  </div>
+
+  <!-- 彈窗 4：時間到總結算排行榜 -->
+  <div class="modal-overlay hidden" id="settleModal">
+    <div class="modal-card" style="text-align: center;">
+      <div class="settle-trophy-container">
+        <img src="assets/trophy_winner.jpg" class="settle-trophy-img" alt="總冠軍黃金獎盃" />
+      </div>
+      <h2 style="font-size: 34px; font-weight: 900; color: #0f172a;" id="settleTitle">對局時間結束・資產總結算！</h2>
+      <div style="font-size: 19.5px; font-weight: 700; color: #64748b;" id="settleSub">
+        恭喜兩位小朋友在 30 分鐘內完成期末數學全單元大複習！
+      </div>
+
+      <!-- 雙方資產對比卡 -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px;">
+        <div class="setup-player-card p1-border" id="settleP1Card">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <img src="assets/avatar_p1.jpg" style="width: 56px; height: 56px; border-radius: 15px; object-fit: cover; border: 2px solid var(--p1-color);" alt="紅隊" />
+            <div style="font-size: 28px; font-weight: 900; color: var(--p1-dark);" id="settleP1Name">紅隊 (1號)</div>
+          </div>
+          <div style="font-size: 13px; color: #64748b; font-weight: 700;" id="settleP1Laps">完成圈數：4 輪</div>
+          <div style="font-size: 21px; font-weight: 800; margin-top: 8px;">現金：<span id="settleP1Cash">$1200</span></div>
+          <div style="font-size: 21px; font-weight: 800;">地產價值：<span id="settleP1LandsVal">$800</span></div>
+          <div style="font-size: 30px; font-weight: 900; color: #d97706; margin-top: 8px; border-top: 3px dashed #cbd5e1; padding-top: 8px;">
+            總資產：<span id="settleP1Total">$2000</span>
+          </div>
+        </div>
+
+        <div class="setup-player-card p2-border" id="settleP2Card">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <img src="assets/avatar_p2.jpg" style="width: 56px; height: 56px; border-radius: 15px; object-fit: cover; border: 2px solid var(--p2-color);" alt="藍隊" />
+            <div style="font-size: 28px; font-weight: 900; color: var(--p2-dark);" id="settleP2Name">藍隊 (2號)</div>
+          </div>
+          <div style="font-size: 13px; color: #64748b; font-weight: 700;" id="settleP2Laps">完成圈數：4 輪</div>
+          <div style="font-size: 21px; font-weight: 800; margin-top: 8px;">現金：<span id="settleP2Cash">$1100</span></div>
+          <div style="font-size: 21px; font-weight: 800;">地產價值：<span id="settleP2LandsVal">$600</span></div>
+          <div style="font-size: 30px; font-weight: 900; color: #d97706; margin-top: 8px; border-top: 3px dashed #cbd5e1; padding-top: 8px;">
+            總資產：<span id="settleP2Total">$1700</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 冠軍宣布區 -->
+      <div style="background: #fef3c7; border: 3px solid #f59e0b; border-radius: 16px; padding: 16px 20px; margin-top: 12px; font-size: 28px; font-weight: 900; color: #92400e;" id="settleWinnerAnnouncement">
+        🏆 恭喜 紅隊 (1 號) 榮登本次數學大富翁總冠軍！
+      </div>
+
+      <!-- 平手驟死賽提示按鈕（平手時出現） -->
+      <button class="primary-btn hidden" id="suddenDeathBtn" style="background: #dc2626; margin-top: 10px;">
+        ⚔️ 總資產相同！啟動 1 題黃金搶答驟死賽！
+      </button>
+
+      <div style="display: flex; gap: 8px; margin-top: 14px;">
+        <button class="primary-btn" id="playAgainBtn">🔄 再玩一局 (回選號)</button>
+        <button class="icon-btn" id="viewHistoryFromSettle" style="flex: 1; justify-content: center;">🏆 查看戰績榜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗 5：全班歷史戰績榜 (LocalStorage) -->
+  <div class="modal-overlay hidden" id="leaderboardModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">🏆 四年級期末數學大富翁・全班戰績榜</div>
+        <button class="icon-btn" id="closeLeaderboardBtn">✕ 關閉</button>
+      </div>
+
+      <div style="font-size: 13px; color: #64748b; font-weight: 700;">
+        資料自動儲存於本機瀏覽器（免聯網），記錄每位座號的勝場、平均總資產與對局日期：
+      </div>
+
+      <div style="max-height: 320px; overflow-y: auto;">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>座號</th>
+              <th>參賽場次</th>
+              <th>獲勝次數</th>
+              <th>最高總資產</th>
+              <th>勝率</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody">
+            <!-- 動態生成座號戰績 -->
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+        <button class="icon-btn" id="clearHistoryBtn" style="color: #b91c1c; border-color: #fca5a5;">
+          🗑️ 清空歷史戰績
+        </button>
+        <button class="primary-btn" id="backToGameBtn" style="width: auto; padding: 8px 24px;">
+          返回遊戲
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗 6：詳細遊戲規則與過關指南 -->
+  <div class="modal-overlay hidden" id="rulesModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">📖 大富翁遊戲規則與過關秘笈</div>
+        <button class="icon-btn" id="closeRulesBtn">✕ 關閉</button>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 14px; font-size: 20px; line-height: 1.7; color: #334155;">
+        <div style="background: #f1f5f9; border-radius: 12px; padding: 12px; border-left: 5px solid #0284c7;">
+          <h3 style="font-size: 22.5px; font-weight: 900; color: #0369a1; margin-bottom: 4px;">🎯 遊戲總目標</h3>
+          <p>在 30~35 分鐘內，兩位四年級小朋友輪流擲骰移動，實體翻閱數學課本破除期末五大單元迷思，爭取在時間內繞滿 4 輪以上，累積最高的「現金＋地產價值」獲得大富翁總冠軍！</p>
+        </div>
+
+        <div style="background: #fef3c7; border-radius: 12px; padding: 12px; border-left: 5px solid #f59e0b;">
+          <h3 style="font-size: 22.5px; font-weight: 900; color: #92400e; margin-bottom: 4px;">📖 小白板計算與裁判翻書審查機制</h3>
+          <ul style="padding-left: 20px;">
+            <li><b>👤 作答者（小白板運算）</b>：踩中題目格時，翻閱南一課本指定頁數，在<b>實體小白板</b>動筆列式運算，75秒內送出答案。</li>
+            <li><b>🔍 裁判監督（翻書審查與裁決）</b>：裁判翻到指定頁數嚴格核對作答者答案，點選「審查判定：正確」或「抓出錯誤：不正確」。</li>
+            <li><b>💰 雙贏分潤與佔地</b>：作答正確且裁判審查正確，依比例分潤（作答者 $120、裁判 $60），作答者可選擇是否花金幣插旗佔領此格！</li>
+            <li><b>🎯 裁判抓錯反制</b>：作答者答錯且被裁判成功抓錯，裁判獨得 $150 獎勵金，並<b>換由裁判獲得此格佔領權</b>！</li>
+            <li><b>🚨 雙人失誤連帶處罰</b>：作答者答錯且裁判沒看出來，雙方扣款 $50！系統公佈詳解與步驟，並<b>各自派發一道同單元不同的課本原題</b>，兩人皆須在小白板上完成運算後方可解除處罰！</li>
+          </ul>
+        </div>
+
+        <div style="background: #fee2e2; border-radius: 12px; padding: 12px; border-left: 5px solid #ef4444;">
+          <h3 style="font-size: 22.5px; font-weight: 900; color: #b91c1c; margin-bottom: 4px;">🚩 插旗佔地與過路費博弈</h3>
+          <ul style="padding-left: 20px;">
+            <li>答對題目且該格為無人佔領的地產時，作答者可花費金幣插上代表色旗幟（🔴 紅旗 / 🏁 藍旗）佔領領地。</li>
+            <li>對手踩到你的領地時，需支付 <b>$80 ~ $200 過路費</b>（直接從對手現金扣除並匯入你的錢包）！</li>
+          </ul>
+        </div>
+
+        <div style="background: #e0f2fe; border-radius: 12px; padding: 12px; border-left: 5px solid #0284c7;">
+          <h3 style="font-size: 22.5px; font-weight: 900; color: #0369a1; margin-bottom: 4px;">⚡ 特殊格子與四輪保證</h3>
+          <ul style="padding-left: 20px;">
+            <li><b>⚡ 順風快進格</b>：踩中直接再向前推進 2 步，助攻 4 輪達成！</li>
+            <li><b>🍀 機會命運格</b>：抽取隨機好運卡（獎勵金幣或步數事件）。</li>
+            <li><b>⛽ 加油小站格</b>：免費領取 $150 精力補給金幣。</li>
+            <li><b>🚩 起點格</b>：經過或停留皆可領取 $200 起點獎金！</li>
+          </ul>
+        </div>
+
+        <div style="background: #f3e8ff; border-radius: 12px; padding: 12px; border-left: 5px solid #a855f7;">
+          <h3 style="font-size: 15px; font-weight: 900; color: #7e22ce; margin-bottom: 4px;">⏱️ 決戰衝刺與結算獲勝</h3>
+          <ul style="padding-left: 20px;">
+            <li><b>最後 5 分鐘</b>：全域響起決戰衝刺警報，把握最後反超機會！</li>
+            <li><b>時間歸零</b>：強制響笛鳴哨，系統自動結算「現金＋地產價值」最高者為冠軍。若總資產相同，進入 <b>⚔️ 1 題黃金搶答驟死賽</b>！</li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="primary-btn" id="startFromRulesBtn" style="margin-top: 14px;">
+        👍 我完全清楚規則了！開始遊戲！
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. 原生 Web Audio API 合成音效引擎 (零外部依賴、斷網可用)
+       ============================================================ */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) this.ctx = new AudioContext();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playTone(freq, type, duration, delay = 0, vol = 0.2) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        setTimeout(() => {
+          try {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+            gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start();
+            osc.stop(this.ctx.currentTime + duration);
+          } catch(e) {}
+        }, delay);
+      }
+
+      dice() {
+        for (let i = 0; i < 5; i++) {
+          this.playTone(300 + Math.random() * 200, 'triangle', 0.05, i * 60, 0.15);
+        }
+      }
+
+      move() {
+        this.playTone(520, 'sine', 0.08, 0, 0.25);
+      }
+
+      correct() {
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((f, i) => this.playTone(f, 'triangle', 0.25, i * 90, 0.3));
+      }
+
+      wrong() {
+        this.playTone(160, 'sawtooth', 0.3, 0, 0.3);
+        this.playTone(130, 'sawtooth', 0.4, 150, 0.3);
+      }
+
+      buy() {
+        this.playTone(987.77, 'sine', 0.15, 0, 0.25);
+        this.playTone(1318.51, 'sine', 0.3, 100, 0.3);
+      }
+
+      toll() {
+        this.playTone(400, 'square', 0.12, 0, 0.2);
+        this.playTone(300, 'square', 0.25, 100, 0.2);
+      }
+
+      heartbeat() {
+        this.playTone(120, 'sine', 0.1, 0, 0.35);
+        this.playTone(90, 'sine', 0.15, 120, 0.25);
+      }
+
+      countdown() {
+        this.playTone(880, 'sine', 0.05, 0, 0.15);
+      }
+
+      fanfare() {
+        const melody = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+        const times = [0, 120, 240, 360, 520, 680];
+        melody.forEach((f, i) => this.playTone(f, 'triangle', 0.3, times[i], 0.35));
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    /* ============================================================
+       2. 分單元題庫池（每一輪指定頁數/範圍隨機更換，100% 課本原文）
+       ============================================================ */
+    const UNIT_QUESTION_POOLS = {
+      // ===== 單元 6：分數 =====
+      unit6: [
+        {
+          id: "U6_01",
+          unit: "單元 6",
+          title: "蛋糕帶分數判讀",
+          page: 92,
+          section: "第 2 大題第 (1) 小題",
+          prompt: "【📖 課本第 92 頁第 2-(1) 題】1 個蛋糕平分成 8 塊，圖中有 3 個完整蛋糕和 5 塊蛋糕，用「帶分數」表示共有幾個蛋糕？",
+          diagramSvg: `<svg width="280" height="82" viewBox="0 0 280 82" style="max-width: 100%; height: auto; display: block; margin: 6px auto;">
+  <g transform="translate(38,41)">
+    <circle r="28" fill="#fca5a5" stroke="#b91c1c" stroke-width="2.5"/>
+    <line x1="-28" y1="0" x2="28" y2="0" stroke="#fff" stroke-width="1.5"/>
+    <line x1="0" y1="-28" x2="0" y2="28" stroke="#fff" stroke-width="1.5"/>
+    <line x1="-20" y1="-20" x2="20" y2="20" stroke="#fff" stroke-width="1.5"/>
+    <line x1="-20" y1="20" x2="20" y2="-20" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(104,41)">
+    <circle r="28" fill="#fca5a5" stroke="#b91c1c" stroke-width="2.5"/>
+    <line x1="-28" y1="0" x2="28" y2="0" stroke="#fff" stroke-width="1.5"/>
+    <line x1="0" y1="-28" x2="0" y2="28" stroke="#fff" stroke-width="1.5"/>
+    <line x1="-20" y1="-20" x2="20" y2="20" stroke="#fff" stroke-width="1.5"/>
+    <line x1="-20" y1="20" x2="20" y2="-20" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(170,41)">
+    <circle r="28" fill="#fca5a5" stroke="#b91c1c" stroke-width="2.5"/>
+    <line x1="-28" y1="0" x2="28" y2="0" stroke="#fff" stroke-width="1.5"/>
+    <line x1="0" y1="-28" x2="0" y2="28" stroke="#fff" stroke-width="1.5"/>
+    <line x1="-20" y1="-20" x2="20" y2="20" stroke="#fff" stroke-width="1.5"/>
+    <line x1="-20" y1="20" x2="20" y2="-20" stroke="#fff" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(236,41)">
+    <circle r="28" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
+    <path d="M0,0 L0,-28 A28,28 0 1,1 -20,20 Z" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/>
+    <line x1="-28" y1="0" x2="28" y2="0" stroke="#fff" stroke-width="1.5"/>
+    <line x1="0" y1="-28" x2="0" y2="28" stroke="#fff" stroke-width="1.5"/>
+    <line x1="-20" y1="-20" x2="20" y2="20" stroke="#fff" stroke-width="1.5"/>
+    <line x1="-20" y1="20" x2="20" y2="-20" stroke="#fff" stroke-width="1.5"/>
+  </g>
+</svg>`,
+          options: [
+            { text: "3 又 5/8 個", isCorrect: true, reason: "正解！3 個完整蛋糕加上 5/8 個，帶分數記作 3 又 5/8 個。" },
+            { text: "29/8 個", isCorrect: false, reason: "迷思：29/8 是「假分數」，題目要求用「帶分數」表示。" },
+            { text: "3 又 3/8 個", isCorrect: false, reason: "數錯塊數了，塗色有 5 塊、沒塗的有 3 塊。" },
+            { text: "3 又 5/24 個", isCorrect: false, reason: "迷思：分母應以「1 個蛋糕」平分成的 8 塊為基準，不是全部塊數。" }
+          ]
+        },
+        {
+          id: "U6_02",
+          unit: "單元 6",
+          title: "線段假分數表示",
+          page: 92,
+          section: "第 2 大題第 (2) 小題",
+          prompt: "【📖 課本第 92 頁第 2-(2) 題】每 1 公尺平分成 4 份，塗色的部分共有 7 份，用「假分數」表示是幾公尺？",
+          diagramSvg: `<svg width="280" height="72" viewBox="0 0 280 72" style="max-width: 100%; height: auto; display: block; margin: 6px auto;">
+  <text x="75" y="16" font-size="12" font-weight="900" text-anchor="middle" fill="#334155">1 公尺</text>
+  <text x="195" y="16" font-size="12" font-weight="900" text-anchor="middle" fill="#334155">1 公尺</text>
+  <line x1="15" y1="22" x2="135" y2="22" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="135" y1="22" x2="255" y2="22" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="15" y="30" width="210" height="24" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+  <rect x="225" y="30" width="30" height="24" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
+  <line x1="45" y1="30" x2="45" y2="54" stroke="#15803d" stroke-width="1.5"/>
+  <line x1="75" y1="30" x2="75" y2="54" stroke="#15803d" stroke-width="1.5"/>
+  <line x1="105" y1="30" x2="105" y2="54" stroke="#15803d" stroke-width="1.5"/>
+  <line x1="135" y1="26" x2="135" y2="58" stroke="#0f172a" stroke-width="2.5"/>
+  <line x1="165" y1="30" x2="165" y2="54" stroke="#15803d" stroke-width="1.5"/>
+  <line x1="195" y1="30" x2="195" y2="54" stroke="#15803d" stroke-width="1.5"/>
+  <line x1="225" y1="30" x2="225" y2="54" stroke="#15803d" stroke-width="1.5"/>
+</svg>`,
+          options: [
+            { text: "7/4 公尺", isCorrect: true, reason: "正解！每 1 公尺平分 4 份（1 份是 1/4 公尺），7 份就是 7/4 公尺。" },
+            { text: "7/8 公尺", isCorrect: false, reason: "迷思：分母應是「1 公尺」平分的 4 份，不是 2 公尺的 8 份！" },
+            { text: "1 又 3/4 公尺", isCorrect: false, reason: "迷思：1 又 3/4 是帶分數，題目指定要用「假分數」表示。" },
+            { text: "4/7 公尺", isCorrect: false, reason: "分子與分母寫反了！" }
+          ]
+        },
+        {
+          id: "U6_03",
+          unit: "單元 6",
+          title: "雞蛋盒假分數",
+          page: 92,
+          section: "第 2 大題第 (3) 小題",
+          prompt: "【📖 課本第 92 頁第 2-(3) 題】1 盒雞蛋有 10 顆，圖中有 2 整盒和 4 顆雞蛋，用「假分數」表示有幾盒雞蛋？",
+          options: [
+            { text: "24/10 盒", isCorrect: true, reason: "正解！2 整盒是 20 顆，加上 4 顆共 24 顆，每盒 10 顆，所以是 24/10 盒。" },
+            { text: "2 又 4/10 盒", isCorrect: false, reason: "迷思：題目指定要用「假分數」表示，不是帶分數。" },
+            { text: "24/30 盒", isCorrect: false, reason: "迷思：分母是「1 盒」的 10 顆，不是 3 個盒子的 30 格。" },
+            { text: "14/10 盒", isCorrect: false, reason: "漏算了一整盒 10 顆雞蛋。" }
+          ]
+        },
+        {
+          id: "U6_04",
+          unit: "單元 6",
+          title: "真假帶分數分類",
+          page: 93,
+          section: "第 3 大題分類",
+          prompt: "【📖 課本第 93 頁第 3 題】在「1/12、9/9、15/6、3 又 3/7」四個分數中，哪一個是「真分數」？",
+          options: [
+            { text: "1/12", isCorrect: true, reason: "正解！分子 1 小於分母 12，所以 1/12 是真分數。" },
+            { text: "9/9", isCorrect: false, reason: "迷思：分子等於分母（9＝9）的分數也是「假分數」喔！" },
+            { text: "15/6", isCorrect: false, reason: "分子 15 大於分母 6，這是假分數。" },
+            { text: "3 又 3/7", isCorrect: false, reason: "由整數 3 與真分數 3/7 合起來的是帶分數。" }
+          ]
+        },
+        {
+          id: "U6_05",
+          unit: "單元 6",
+          title: "假分數與帶分數互換",
+          page: 93,
+          section: "第 4 大題互換",
+          prompt: "【📖 課本第 93 頁第 4-(3) 題】把假分數 28/5 換成帶分數，結果是多少？",
+          options: [
+            { text: "5 又 3/5", isCorrect: true, reason: "正解！28 ÷ 5 ＝ 5 ... 3，商 5 是整數，餘數 3 是分子，即 5 又 3/5。" },
+            { text: "5 又 5/3", isCorrect: false, reason: "餘數與除數放反了，分母維持 5 不變。" },
+            { text: "4 又 8/5", isCorrect: false, reason: "8/5 還是假分數，沒有換成最簡帶分數形式。" },
+            { text: "3 又 5/5", isCorrect: false, reason: "商與餘數位置對調錯誤。" }
+          ]
+        },
+        {
+          id: "U6_06",
+          unit: "單元 6",
+          title: "分數數線判讀",
+          page: 93,
+          section: "第 5 大題分數數線",
+          prompt: "【📖 課本第 93 頁第 5 題分數數線】以 1/2 為刻度的數線上，假分數 5/2 換成帶分數是多少？整數 3 換成假分數又是多少？",
+          diagramSvg: `<svg width="280" height="75" viewBox="0 0 280 75" style="max-width: 100%; height: auto; display: block; margin: 6px auto;">
+  <line x1="15" y1="36" x2="265" y2="36" stroke="#1e293b" stroke-width="2.5"/>
+  <polygon points="265,31 275,36 265,41" fill="#1e293b"/>
+  <line x1="25" y1="28" x2="25" y2="44" stroke="#1e293b" stroke-width="2"/><text x="25" y="58" font-size="12" font-weight="900" text-anchor="middle">0</text>
+  <line x1="65" y1="31" x2="65" y2="41" stroke="#64748b" stroke-width="2"/><text x="65" y="20" font-size="11" font-weight="800" text-anchor="middle">1/2</text>
+  <line x1="105" y1="28" x2="105" y2="44" stroke="#1e293b" stroke-width="2"/><text x="105" y="58" font-size="12" font-weight="900" text-anchor="middle">1</text>
+  <line x1="145" y1="31" x2="145" y2="41" stroke="#64748b" stroke-width="2"/><text x="145" y="58" font-size="11" font-weight="800" text-anchor="middle">1又1/2</text>
+  <line x1="185" y1="28" x2="185" y2="44" stroke="#1e293b" stroke-width="2"/><text x="185" y="58" font-size="12" font-weight="900" text-anchor="middle">2</text>
+  <line x1="225" y1="31" x2="225" y2="41" stroke="#dc2626" stroke-width="2.5"/><text x="225" y="20" font-size="12" font-weight="900" text-anchor="middle" fill="#dc2626">5/2</text>
+  <text x="225" y="60" font-size="12" font-weight="900" text-anchor="middle" fill="#dc2626">( ? )</text>
+  <line x1="255" y1="28" x2="255" y2="44" stroke="#2563eb" stroke-width="2.5"/><text x="255" y="58" font-size="12" font-weight="900" text-anchor="middle" fill="#2563eb">3</text>
+  <text x="255" y="20" font-size="12" font-weight="900" text-anchor="middle" fill="#2563eb">[ ? ]</text>
+</svg>`,
+          options: [
+            { text: "2 又 1/2 ； 6/2", isCorrect: true, reason: "正解！5/2 ＝ 2 又 1/2；整數 3 ＝ 3 × 2 ÷ 2 ＝ 6/2。" },
+            { text: "2 又 1/2 ； 3/2", isCorrect: false, reason: "3/2 是 1 又 1/2，整數 3 有 6 個 1/2，應是 6/2。" },
+            { text: "5 又 1/2 ； 6/2", isCorrect: false, reason: "5/2 是 2 又 1/2，不是 5 又 1/2。" },
+            { text: "2 又 2/2 ； 5/2", isCorrect: false, reason: "帶分數的分數部分必須是真分數。" }
+          ]
+        }
+      ],
+
+      // ===== 單元 7：數量關係 =====
+      unit7: [
+        {
+          id: "U7_01",
+          unit: "單元 7",
+          title: "奇數乘奇數規律",
+          page: 105,
+          section: "試試看第 2 題",
+          prompt: "【📖 課本第 105 頁試試看】不直接算出答案，觀察十十乘法表規律：「351 × 49」的積是奇數還是偶數？",
+          options: [
+            { text: "奇數", isCorrect: true, reason: "正解！351 是奇數、49 也是奇數，奇數 × 奇數 一定是奇數！" },
+            { text: "偶數", isCorrect: false, reason: "迷思：只有乘數中含有偶數時，積才會是偶數。" },
+            { text: "有時候奇數、有時候偶數", isCorrect: false, reason: "奇數乘奇數的結果固定一定是奇數。" },
+            { text: "無法判斷", isCorrect: false, reason: "只看個位數 1 × 9 ＝ 9 即可判斷是奇數。" }
+          ]
+        },
+        {
+          id: "U7_02",
+          unit: "單元 7",
+          title: "偶數乘法規律",
+          page: 105,
+          section: "乘法表奇偶規律",
+          prompt: "【📖 課本第 105 頁】觀察十十乘法表：偶數乘以奇數（例如 12 × 35），所得的積一定是什麼數？",
+          options: [
+            { text: "偶數", isCorrect: true, reason: "正解！偶數 × 奇數 一定是偶數。" },
+            { text: "奇數", isCorrect: false, reason: "只要有偶數相乘，積就會是 2 的倍數（偶數）。" },
+            { text: "奇數或偶數都有可能", isCorrect: false, reason: "規律固定為偶數。" },
+            { text: "0", isCorrect: false, reason: "非 0 的數相乘不會變成 0。" }
+          ]
+        },
+        {
+          id: "U7_03",
+          unit: "單元 7",
+          title: "菱形數陣規律",
+          page: 106,
+          section: "第 1 大題數的規律",
+          prompt: "【📖 課本第 106 頁第 1 題】觀察菱形數陣的規律（第 1 列 1,2,3,4,5；第 2 列 6,7,8,9,10...），請問第 4 列第 4 格（18 的右下方）應填入哪一個數？",
+          diagramSvg: `<svg width="240" height="90" viewBox="0 0 240 90" style="max-width: 100%; height: auto; display: block; margin: 6px auto;">
+  <text x="120" y="18" font-size="12" font-weight="900" text-anchor="middle" fill="#334155">斜排規律：1→2→3→4→5，下一排 6→7→8→9→10</text>
+  <rect x="20" y="30" width="38" height="26" fill="#e2e8f0" stroke="#64748b"/><text x="39" y="48" font-size="13" font-weight="900" text-anchor="middle">16</text>
+  <rect x="60" y="30" width="38" height="26" fill="#e2e8f0" stroke="#64748b"/><text x="79" y="48" font-size="13" font-weight="900" text-anchor="middle">17</text>
+  <rect x="100" y="30" width="38" height="26" fill="#e2e8f0" stroke="#64748b"/><text x="119" y="48" font-size="13" font-weight="900" text-anchor="middle">18</text>
+  <rect x="140" y="30" width="38" height="26" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/><text x="159" y="48" font-size="13" font-weight="900" text-anchor="middle" fill="#b45309">?</text>
+  <rect x="180" y="30" width="38" height="26" fill="#e2e8f0" stroke="#64748b"/><text x="199" y="48" font-size="13" font-weight="900" text-anchor="middle">20</text>
+  <text x="120" y="76" font-size="12" font-weight="800" text-anchor="middle" fill="#2563eb">上方相鄰格是 14，相鄰兩斜排相差 5</text>
+</svg>`,
+          options: [
+            { text: "19", isCorrect: true, reason: "正解！同斜排每次加 1（18＋1＝19），或從上方 14＋5＝19。" },
+            { text: "13", isCorrect: false, reason: "13 是上一斜排的數字。" },
+            { text: "23", isCorrect: false, reason: "23 是下一斜排（21~25）的數字。" },
+            { text: "15", isCorrect: false, reason: "15 是第 3 斜排最後一個數。" }
+          ]
+        },
+        {
+          id: "U7_04",
+          unit: "單元 7",
+          title: "遊覽車靠窗座位",
+          page: 106,
+          section: "第 2 大題第 (1) 小題",
+          prompt: "【📖 課本第 106 頁第 2-(1) 題】遊覽車左邊每排 2 座位（1、2／4、5…），右邊每排 1 座位（3／6／9…）。空位剩 5、9、13、18 號，小晶想坐「靠窗」位置，可以選哪些？",
+          options: [
+            { text: "9 號、13 號、18 號", isCorrect: true, reason: "正解！13 號是左邊靠窗，9 號與 18 號是右邊單人座（既靠窗又靠走道）；5 號只靠走道。" },
+            { text: "5 號、9 號、13 號", isCorrect: false, reason: "迷思：5 號在左排第 2 列靠走道，不靠窗；18 號是 3 的倍數在右排靠窗。" },
+            { text: "只有 13 號", isCorrect: false, reason: "右排 3 的倍數（9、18 號）也全部靠窗喔！" },
+            { text: "5 號、18 號", isCorrect: false, reason: "5 號靠走道不靠窗，漏掉了 9 號與 13 號。" }
+          ]
+        },
+        {
+          id: "U7_05",
+          unit: "單元 7",
+          title: "靠窗又靠走道座位",
+          page: 106,
+          section: "第 2 大題第 (3) 小題",
+          prompt: "【📖 課本第 106 頁第 2-(3) 題】空位剩 5、9、13、18 號，小美想坐「靠窗又要靠走道」的位置，她可以選哪些號碼？",
+          options: [
+            { text: "9 號、18 號", isCorrect: true, reason: "正解！右邊每排只有 1 個座位（3 的倍數），所以 9 號與 18 號同時靠窗又靠走道！" },
+            { text: "5 號、13 號", isCorrect: false, reason: "左邊每排有 2 座位，5 號只靠走道、13 號只靠窗。" },
+            { text: "9 號、13 號、18 號", isCorrect: false, reason: "13 號只靠窗，沒有靠走道。" },
+            { text: "全部都可以", isCorrect: false, reason: "只有右排單人座能同時靠窗又靠走道。" }
+          ]
+        },
+        {
+          id: "U7_06",
+          unit: "單元 7",
+          title: "奇偶數加法路線",
+          page: 107,
+          section: "第 4 大題奇偶路線",
+          prompt: "【📖 課本第 107 頁第 4 題】從數字 5 出發走「加法路線」，要加上哪些數（例如 ＋2 變成 7），結果才會一直是「奇數」？",
+          options: [
+            { text: "偶數（例如 2、4、6、8）", isCorrect: true, reason: "正解！奇數 ＋ 偶數 ＝ 奇數；若加上奇數，奇＋奇會變成偶數！" },
+            { text: "奇數（例如 1、3、5、7）", isCorrect: false, reason: "迷思：奇數 ＋ 奇數 ＝ 偶數（如 5＋3＝8），不是奇數。" },
+            { text: "任何數都可以", isCorrect: false, reason: "加上奇數會變成偶數。" },
+            { text: "只有 0 才可以", isCorrect: false, reason: "所有偶數加上奇數結果都是奇數。" }
+          ]
+        }
+      ],
+
+      // ===== 單元 8：整數四則 =====
+      unit8: [
+        {
+          id: "U8_01",
+          unit: "單元 8",
+          title: "先除後加併式應用",
+          page: 119,
+          section: "第 3 大題",
+          prompt: "【📖 課本第 119 頁第 3 題】番茄 3 盒賣 240 元，奇異果 1 盒賣 60 元，媽媽各買 1 盒，共要付幾元？",
+          options: [
+            { text: "140 元", isCorrect: true, reason: "正解！240 ÷ 3 ＋ 60 ＝ 80 ＋ 60 ＝ 140 元。" },
+            { text: "100 元", isCorrect: false, reason: "迷思：誤算成 (240＋60) ÷ 3 ＝ 100，要先算番茄 1 盒的價錢再加奇異果！" },
+            { text: "300 元", isCorrect: false, reason: "這是 3 盒番茄加 1 盒奇異果的價錢，題目問各買 1 盒。" },
+            { text: "180 元", isCorrect: false, reason: "除法計算錯誤。" }
+          ]
+        },
+        {
+          id: "U8_02",
+          unit: "單元 8",
+          title: "先除後減併式應用",
+          page: 119,
+          section: "第 4 大題",
+          prompt: "【📖 課本第 119 頁第 4 題】1 條法國麵包賣 75 元，4 個餐包賣 60 元，1 條法國麵包比 1 個餐包貴幾元？",
+          options: [
+            { text: "60 元", isCorrect: true, reason: "正解！75 － 60 ÷ 4 ＝ 75 － 15 ＝ 60 元。" },
+            { text: "15 元", isCorrect: false, reason: "15 元是 1 個餐包的價錢（75 － 60 則是沒先除 4）。" },
+            { text: "45 元", isCorrect: false, reason: "除法或減法計算錯誤。" },
+            { text: "50 元", isCorrect: false, reason: "計算錯誤：60 ÷ 4 ＝ 15，75 － 15 ＝ 60。" }
+          ]
+        },
+        {
+          id: "U8_03",
+          unit: "單元 8",
+          title: "有括號先算練習",
+          page: 120,
+          section: "第 1 大題第 (5) 小題",
+          prompt: "【📖 課本第 120 頁第 1-(5) 題】請在小白板列出步驟計算：264 －（100 － 36）＝？",
+          options: [
+            { text: "200", isCorrect: true, reason: "正解！括號先算 100 － 36 ＝ 64，再算 264 － 64 ＝ 200。" },
+            { text: "128", isCorrect: false, reason: "迷思：忘記有括號要先算，直接由左往右算 264 － 100 － 36 ＝ 128！" },
+            { text: "190", isCorrect: false, reason: "減法進退位計算錯誤。" },
+            { text: "228", isCorrect: false, reason: "計算錯誤：100 － 36 ＝ 64，不是 36。" }
+          ]
+        },
+        {
+          id: "U8_04",
+          unit: "單元 8",
+          title: "先乘除後加減",
+          page: 120,
+          section: "第 1 大題第 (6) 小題",
+          prompt: "【📖 課本第 120 頁第 1-(6) 題】請在小白板列出步驟計算：300 － 55 × 4 ＝？",
+          options: [
+            { text: "80", isCorrect: true, reason: "正解！先乘後減：55 × 4 ＝ 220，300 － 220 ＝ 80。" },
+            { text: "980", isCorrect: false, reason: "迷思：誤由左往右先算 300 － 55 ＝ 245，再乘以 4 得到 980！" },
+            { text: "70", isCorrect: false, reason: "乘法 55 × 4 ＝ 220 計算有誤。" },
+            { text: "120", isCorrect: false, reason: "計算錯誤。" }
+          ]
+        },
+        {
+          id: "U8_05",
+          unit: "單元 8",
+          title: "存錢買積木差額",
+          page: 121,
+          section: "第 3 大題第 (2) 小題",
+          prompt: "【📖 課本第 121 頁第 3-(2) 題】廷軒想買一組 500 元的積木，他每天存 35 元，已經存了一星期（7 天），還差幾元？",
+          options: [
+            { text: "255 元", isCorrect: true, reason: "正解！500 － 35 × 7 ＝ 500 － 245 ＝ 255 元。" },
+            { text: "245 元", isCorrect: false, reason: "245 元是已經存到的錢，題目問「還差幾元」。" },
+            { text: "465 元", isCorrect: false, reason: "忘了乘以一星期 7 天。" },
+            { text: "265 元", isCorrect: false, reason: "減法退位計算錯誤。" }
+          ]
+        },
+        {
+          id: "U8_06",
+          unit: "單元 8",
+          title: "調配鮮奶茶平分",
+          page: 121,
+          section: "第 3 大題第 (4) 小題",
+          prompt: "【📖 課本第 121 頁第 3-(4) 題】阿姨把 150 毫升的紅茶和 450 毫升的鮮奶調和成鮮奶茶，再平分成 5 杯，每杯有幾毫升？",
+          options: [
+            { text: "120 毫升", isCorrect: true, reason: "正解！（150 ＋ 450）÷ 5 ＝ 600 ÷ 5 ＝ 120 毫升。" },
+            { text: "240 毫升", isCorrect: false, reason: "迷思：列式沒加括號變成 150 ＋ 450 ÷ 5 ＝ 150 ＋ 90 ＝ 240！" },
+            { text: "480 毫升", isCorrect: false, reason: "這是沒加括號先算 150 ÷ 5 ＋ 450 的錯誤算式。" },
+            { text: "600 毫升", isCorrect: false, reason: "忘了平分成 5 杯。" }
+          ]
+        }
+      ],
+
+      // ===== 單元 9：小數 =====
+      unit9: [
+        {
+          id: "U9_01",
+          unit: "單元 9",
+          title: "二位小數位值認識",
+          page: 136,
+          section: "第 1 大題第 (2) 小題",
+          prompt: "【📖 課本第 136 頁第 1-(2) 題】107.27 的「十位數字」、「十分位數字」、「百分位數字」分別是多少？",
+          options: [
+            { text: "0 、 2 、 7", isCorrect: true, reason: "正解！十位是 0、十分位（小數點後第1位）是 2、百分位（小數點後第2位）是 7。" },
+            { text: "1 、 2 、 7", isCorrect: false, reason: "1 是百位數字，十位數字是 0。" },
+            { text: "0 、 7 、 2", isCorrect: false, reason: "十分位與百分位順序寫反了。" },
+            { text: "7 、 2 、 7", isCorrect: false, reason: "7 是個位數字，十位數字是 0。" }
+          ]
+        },
+        {
+          id: "U9_02",
+          unit: "單元 9",
+          title: "0.01 計數單位換算",
+          page: 136,
+          section: "第 1 大題第 (4) 小題",
+          prompt: "【📖 課本第 136 頁第 1-(4) 題】0.87 是幾個 0.01 合起來的？那 100 個 0.01 合起來是多少？",
+          options: [
+            { text: "87 個 ； 1", isCorrect: true, reason: "正解！0.87 ＝ 87 個 0.01；100 個 0.01 滿百進位等於 1。" },
+            { text: "87 個 ； 0.1", isCorrect: false, reason: "10 個 0.01 才是 0.1，100 個 0.01 是 1。" },
+            { text: "8.7 個 ； 10", isCorrect: false, reason: "計數個數應為整數 87 個。" },
+            { text: "7 個 ； 1", isCorrect: false, reason: "0.87 的十分位 8 也代表 80 個 0.01，合起來是 87 個。" }
+          ]
+        },
+        {
+          id: "U9_03",
+          unit: "單元 9",
+          title: "小數大小比較",
+          page: 136,
+          section: "第 2 大題比大小",
+          prompt: "【📖 課本第 136 頁第 2 題】比較兩小數的大小：4.04 □ 4.4，框框中應該填入哪一個符號？",
+          options: [
+            { text: "＜ （4.04 小於 4.4）", isCorrect: true, reason: "正解！十分位 0 ＜ 4，或看成 4.04 ＜ 4.40，所以 4.04 小於 4.4！" },
+            { text: "＞ （4.04 大於 4.4）", isCorrect: false, reason: "迷思：不能比小數點後位數多寡，4.4 ＝ 4.40 ＞ 4.04。" },
+            { text: "＝ （4.04 等於 4.4）", isCorrect: false, reason: "4.04 的 0 在十分位，與 4.4 的 4 在十分位不同。" },
+            { text: "無法比較", isCorrect: false, reason: "補零對齊後即可輕鬆比較大小。" }
+          ]
+        },
+        {
+          id: "U9_04",
+          unit: "單元 9",
+          title: "小數數線移動",
+          page: 136,
+          section: "第 3 大題小數數線",
+          prompt: "【📖 課本第 136 頁第 3 題】在每小格代表 0.1 的數線上，從 8.6 往左移 6 小格，會停在哪一個數？",
+          diagramSvg: `<svg width="280" height="68" viewBox="0 0 280 68" style="max-width: 100%; height: auto; display: block; margin: 6px auto;">
+  <line x1="15" y1="36" x2="265" y2="36" stroke="#1e293b" stroke-width="2.5"/>
+  <line x1="40" y1="26" x2="40" y2="46" stroke="#1e293b" stroke-width="2.5"/><text x="40" y="60" font-size="12" font-weight="900" text-anchor="middle">8</text>
+  <line x1="65" y1="31" x2="65" y2="41" stroke="#64748b"/><line x1="90" y1="31" x2="90" y2="41" stroke="#64748b"/>
+  <line x1="115" y1="31" x2="115" y2="41" stroke="#64748b"/><line x1="140" y1="31" x2="140" y2="41" stroke="#64748b"/>
+  <line x1="165" y1="29" x2="165" y2="43" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="190" y1="28" x2="190" y2="44" stroke="#dc2626" stroke-width="2.5"/><text x="190" y="60" font-size="12" font-weight="900" text-anchor="middle" fill="#dc2626">8.6</text>
+  <line x1="215" y1="31" x2="215" y2="41" stroke="#64748b"/><line x1="240" y1="31" x2="240" y2="41" stroke="#64748b"/>
+  <path d="M190,24 Q115,4 40,24" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="115" y="13" font-size="11" font-weight="900" text-anchor="middle" fill="#2563eb">← 往左移 6 小格 (－0.6)</text>
+</svg>`,
+          options: [
+            { text: "8 （或 8.0）", isCorrect: true, reason: "正解！8.6 － 0.6 ＝ 8.0，也就是整數 8。" },
+            { text: "8.2", isCorrect: false, reason: "往左只移動了 4 小格。" },
+            { text: "9.2", isCorrect: false, reason: "迷思：方向看反了，往右移 6 小格才是 8.6 ＋ 0.6 ＝ 9.2。" },
+            { text: "2.6", isCorrect: false, reason: "迷思：誤減成 6 而不是 0.6！" }
+          ]
+        },
+        {
+          id: "U9_05",
+          unit: "單元 9",
+          title: "公分換公尺小數減法",
+          page: 137,
+          section: "第 4 大題第 (1) 小題",
+          prompt: "【📖 課本第 137 頁第 4-(1) 題】1 條彩帶長 12.9 公尺，小黎做勞作用掉 58 公分後，剩下幾公尺的彩帶？（提示：1 公分＝0.01 公尺）",
+          options: [
+            { text: "12.32 公尺", isCorrect: true, reason: "正解！58 公分 ＝ 0.58 公尺，12.90 － 0.58 ＝ 12.32 公尺。" },
+            { text: "12.48 公尺", isCorrect: false, reason: "迷思：百分位補 0 退位減法錯誤，0 減 8 借位後應得 2。" },
+            { text: "7.1 公尺", isCorrect: false, reason: "迷思：誤把 58 公分當成 5.8 公尺了！" },
+            { text: "12.42 公尺", isCorrect: false, reason: "十分位退位後 8 － 5 ＝ 3，不是 4。" }
+          ]
+        },
+        {
+          id: "U9_06",
+          unit: "單元 9",
+          title: "整數減二位小數",
+          page: 137,
+          section: "第 4 大題第 (2) 小題",
+          prompt: "【📖 課本第 137 頁第 4-(2) 題】一瓶 2 公升的牛奶，銘銘喝掉 0.65 公升，還剩下幾公升的牛奶？",
+          options: [
+            { text: "1.35 公升", isCorrect: true, reason: "正解！將 2 看成 2.00，2.00 － 0.65 ＝ 1.35 公升。" },
+            { text: "1.45 公升", isCorrect: false, reason: "迷思：十分位忘記被借走 1，算成 10－6＝4。" },
+            { text: "1.65 公升", isCorrect: false, reason: "迷思：直接把 2 減 0，小數部分照抄 0.65。" },
+            { text: "2.65 公升", isCorrect: false, reason: "誤用加法計算。" }
+          ]
+        }
+      ],
+
+      // ===== 單元 10：長度 =====
+      unit10: [
+        {
+          id: "U10_01",
+          unit: "單元 10",
+          title: "生活長度單位選擇",
+          page: 148,
+          section: "第 1 大題填單位",
+          prompt: "【📖 課本第 148 頁第 1 題】在（　）裡填入合適的長度單位：雙龍七彩吊橋全長是 342（　）；中央山脈全長是 340（　）。",
+          options: [
+            { text: "公尺 ； 公里", isCorrect: true, reason: "正解！吊橋長約 342 公尺；橫跨臺灣的中央山脈長約 340 公里。" },
+            { text: "公里 ； 公里", isCorrect: false, reason: "吊橋全長 342 公里比整個臺灣高鐵路線還長，應為公尺。" },
+            { text: "公分 ； 公尺", isCorrect: false, reason: "342 公分只有 3 公尺多，太短了。" },
+            { text: "公尺 ； 公尺", isCorrect: false, reason: "中央山脈 340 公尺比吊橋還短，不合理，應為公里。" }
+          ]
+        },
+        {
+          id: "U10_02",
+          unit: "單元 10",
+          title: "公尺換算公里公尺",
+          page: 148,
+          section: "第 2 大題第 (1) 小題",
+          prompt: "【📖 課本第 148 頁第 2-(1) 題】單位換算：9087 公尺 ＝（　　）公里（　　）公尺？",
+          options: [
+            { text: "9 公里 87 公尺", isCorrect: true, reason: "正解！1 公里 ＝ 1000 公尺，9000 公尺 ＝ 9 公里，剩下 87 公尺。" },
+            { text: "90 公里 87 公尺", isCorrect: false, reason: "迷思：誤以為 1 公里 ＝ 100 公尺。" },
+            { text: "9 公里 870 公尺", isCorrect: false, reason: "087 公尺是 87 公尺，不能多補 0 變成 870。" },
+            { text: "9 公里 807 公尺", isCorrect: false, reason: "十位與百位數字看錯。" }
+          ]
+        },
+        {
+          id: "U10_03",
+          unit: "單元 10",
+          title: "公里公尺減法計算",
+          page: 148,
+          section: "第 3 大題第 (2) 小題",
+          prompt: "【📖 課本第 148 頁第 3-(2) 題】請在小白板列出直式計算：7 km － 3 km 85 m ＝（　）km（　）m？",
+          options: [
+            { text: "3 km 915 m", isCorrect: true, reason: "正解！借 1 km ＝ 1000 m，1000 － 85 ＝ 915 m；6 － 3 ＝ 3 km。" },
+            { text: "4 km 85 m", isCorrect: false, reason: "迷思：忘記 0 m 不能直接減 85 m，也忘記向公里借位。" },
+            { text: "3 km 15 m", isCorrect: false, reason: "迷思：誤以為 1 公里 ＝ 100 公尺，算成 100 － 85 ＝ 15。" },
+            { text: "4 km 915 m", isCorrect: false, reason: "公里借 1 後剩下 6 km，6 － 3 ＝ 3 km。" }
+          ]
+        },
+        {
+          id: "U10_04",
+          unit: "單元 10",
+          title: "路線距離相加換算",
+          page: 149,
+          section: "第 4 大題第 (1) 小題",
+          prompt: "【📖 課本第 149 頁第 4-(1) 題路線圖】振凌從學校經過公園到市場（706m ＋ 730m），一共是幾公里幾公尺？",
+          diagramSvg: `<svg width="280" height="90" viewBox="0 0 280 90" style="max-width: 100%; height: auto; display: block; margin: 6px auto;">
+  <circle cx="30" cy="45" r="8" fill="#ef4444"/><text x="30" y="70" font-size="11" font-weight="900" text-anchor="middle">市場</text>
+  <circle cx="120" cy="20" r="7" fill="#f59e0b"/><text x="120" y="11" font-size="11" font-weight="900" text-anchor="middle">振凌家</text>
+  <circle cx="165" cy="70" r="7" fill="#22c55e"/><text x="165" y="86" font-size="11" font-weight="900" text-anchor="middle">公園</text>
+  <circle cx="250" cy="45" r="8" fill="#2563eb"/><text x="250" y="70" font-size="11" font-weight="900" text-anchor="middle">學校</text>
+  <line x1="30" y1="45" x2="120" y2="20" stroke="#64748b" stroke-width="2" stroke-dasharray="3,2"/><text x="68" y="25" font-size="10" font-weight="800">455m</text>
+  <line x1="120" y1="20" x2="250" y2="45" stroke="#64748b" stroke-width="2" stroke-dasharray="3,2"/><text x="188" y="25" font-size="10" font-weight="800">1000m</text>
+  <line x1="30" y1="45" x2="165" y2="70" stroke="#16a34a" stroke-width="2.5"/><text x="90" y="72" font-size="11" font-weight="900" fill="#15803d">730m</text>
+  <line x1="165" y1="70" x2="250" y2="45" stroke="#16a34a" stroke-width="2.5"/><text x="215" y="72" font-size="11" font-weight="900" fill="#15803d">706m</text>
+</svg>`,
+          options: [
+            { text: "1 公里 436 公尺", isCorrect: true, reason: "正解！706 ＋ 730 ＝ 1436 公尺 ＝ 1 公里 436 公尺。" },
+            { text: "1 公里 455 公尺", isCorrect: false, reason: "這是永香經過振凌家（1000＋455）的距離。" },
+            { text: "14 公里 36 公尺", isCorrect: false, reason: "換算進位錯誤：1000 公尺才是 1 公里。" },
+            { text: "1 公里 36 公尺", isCorrect: false, reason: "百位數字 400 公尺漏掉了。" }
+          ]
+        },
+        {
+          id: "U10_05",
+          unit: "單元 10",
+          title: "兩條路線距離比較",
+          page: 149,
+          section: "第 4 大題第 (3) 小題",
+          prompt: "【📖 課本第 149 頁第 4-(3) 題路線圖】振凌走公園路線（1436m）與永香走振凌家路線（1455m），兩條路線相差幾公尺？",
+          options: [
+            { text: "19 公尺", isCorrect: true, reason: "正解！1455 － 1436 ＝ 19 公尺。" },
+            { text: "29 公尺", isCorrect: false, reason: "十位退位減法錯誤：4 減 3 等於 1。" },
+            { text: "21 公尺", isCorrect: false, reason: "個位減法錯誤。" },
+            { text: "119 公尺", isCorrect: false, reason: "百位相減已經是 0。" }
+          ]
+        },
+        {
+          id: "U10_06",
+          unit: "單元 10",
+          title: "複名數除法應用",
+          page: 149,
+          section: "第 5 大題第 (2) 小題",
+          prompt: "【📖 課本第 149 頁第 5-(2) 題】宣宣沿著河濱公園跑了 5 圈，共跑了 9 公里，河濱公園 1 圈長幾公里幾公尺？",
+          options: [
+            { text: "1 公里 800 公尺", isCorrect: true, reason: "正解！先換算 9 公里 ＝ 9000 公尺，9000 ÷ 5 ＝ 1800 公尺 ＝ 1 公里 800 公尺。" },
+            { text: "1 公里 400 公尺", isCorrect: false, reason: "迷思：9 ÷ 5 ＝ 1 餘 4，但餘數 4 公里是 4000 公尺再除以 5 等於 800 公尺，不是直接變 400 公尺！" },
+            { text: "1 公里 80 公尺", isCorrect: false, reason: "少補了一個 0，1800 公尺是 1 公里 800 公尺。" },
+            { text: "2 公里", isCorrect: false, reason: "2 × 5 ＝ 10 公里，超過 9 公里了。" }
+          ]
+        }
+      ],
+
+      // ===== 加油小站二：綜合生活應用 =====
+      review: [
+        {
+          id: "REV_01",
+          unit: "加油小站二",
+          title: "水母樂園分數分類",
+          page: 150,
+          section: "第 1 大題水母樂園",
+          prompt: "【📖 課本第 150 頁水母樂園】在分數水母「7/9、6/6、11/8」中，哪幾個要放進「假分數」的框框裡？",
+          options: [
+            { text: "6/6 和 11/8", isCorrect: true, reason: "正解！分子大於或等於分母都是假分數，所以 6/6 和 11/8 都是假分數！" },
+            { text: "只有 11/8", isCorrect: false, reason: "迷思：6/6 分子等於分母，也是假分數喔！" },
+            { text: "7/9 和 6/6", isCorrect: false, reason: "7/9 分子小於分母，是真分數。" },
+            { text: "全部都是", isCorrect: false, reason: "7/9 是真分數。" }
+          ]
+        },
+        {
+          id: "REV_02",
+          unit: "加油小站二",
+          title: "電影院左邊奇數座位",
+          page: 151,
+          section: "第 2 大題第 (1)(2) 小題",
+          prompt: "【📖 課本第 151 頁真善美大戲院】觀察座位規律（左邊 1,3,5,7 / 9,11,13,15…），第 5 排最左邊的 ？ 是幾號？小美買到 35 號會坐在哪一邊第幾排？",
+          tableHtml: `<div style="background: white; border: 2px solid #cbd5e1; border-radius: 10px; padding: 6px; margin: 6px 0; width: 100%; box-sizing: border-box; overflow-x: auto;">
+  <table style="width: 100%; border-collapse: collapse; text-align: center; font-size: 13px; font-weight: 800;">
+    <thead>
+      <tr style="background: #f1f5f9; color: #334155;">
+        <th colspan="4" style="padding: 3px; border: 1px solid #cbd5e1; color: #2563eb;">左邊（奇數）</th>
+        <th style="padding: 3px; border: 1px solid #cbd5e1;">排數</th>
+        <th colspan="4" style="padding: 3px; border: 1px solid #cbd5e1; color: #dc2626;">右邊（偶數）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>3</td><td>5</td><td>7</td><td style="background:#f8fafc;">第1排</td><td>8</td><td>6</td><td>4</td><td>2</td></tr>
+      <tr><td>9</td><td>11</td><td>13</td><td>15</td><td style="background:#f8fafc;">第2排</td><td>16</td><td>14</td><td>12</td><td>10</td></tr>
+      <tr><td>17</td><td>19</td><td>21</td><td>23</td><td style="background:#f8fafc;">第3排</td><td>24</td><td>22</td><td>20</td><td>18</td></tr>
+      <tr><td>25</td><td>27</td><td>29</td><td>31</td><td style="background:#f8fafc;">第4排</td><td>32</td><td>30</td><td>28</td><td>26</td></tr>
+      <tr><td style="background:#fef08a; color:#b45309;">?</td><td></td><td></td><td></td><td style="background:#f8fafc;">第5排</td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+</div>`,
+          options: [
+            { text: "33 號 ； 左邊第 5 排", isCorrect: true, reason: "正解！每排 8 個座位，第 4 排最後是 32 號，第 5 排從 33 號開始，奇數 35 在左邊第 5 排！" },
+            { text: "33 號 ； 右邊第 5 排", isCorrect: false, reason: "奇數座位全部都在左邊，偶數才在右邊。" },
+            { text: "35 號 ； 左邊第 5 排", isCorrect: false, reason: "31 再往下加 2（或 32＋1）是 33 號，不是 35 號。" },
+            { text: "33 號 ； 左邊第 4 排", isCorrect: false, reason: "第 4 排左邊只有 25~31 號。" }
+          ]
+        },
+        {
+          id: "REV_03",
+          unit: "加油小站二",
+          title: "電影院偶數排數推算",
+          page: 151,
+          section: "第 2 大題第 (3) 小題",
+          prompt: "【📖 課本第 151 頁真善美大戲院】每排共有 8 個座位（左 4 個奇數、右 4 個偶數），小麗買到的電影票是 48 號，她會坐到左邊還是右邊？在第幾排？",
+          options: [
+            { text: "右邊，第 6 排", isCorrect: true, reason: "正解！48 是偶數在右邊；每排 8 個座位，48 ÷ 8 ＝ 6，剛好是第 6 排！" },
+            { text: "左邊，第 6 排", isCorrect: false, reason: "偶數座位都在右邊喔！" },
+            { text: "右邊，第 5 排", isCorrect: false, reason: "第 5 排最大號碼是 8 × 5 ＝ 40 號。" },
+            { text: "右邊，第 7 排", isCorrect: false, reason: "48 ÷ 8 ＝ 6，剛好在第 6 排，還沒到第 7 排。" }
+          ]
+        },
+        {
+          id: "REV_04",
+          unit: "加油小站二",
+          title: "阿里山祝山線鐵路",
+          page: 152,
+          section: "第 3 大題第 (1) 小題",
+          prompt: "【📖 課本第 152 頁阿里山國家森林遊樂區】祝山線鐵路全長 6250 公尺，也可以說是幾公里幾公尺？",
+          options: [
+            { text: "6 公里 250 公尺", isCorrect: true, reason: "正解！6000 公尺 ＝ 6 公里，剩下 250 公尺。" },
+            { text: "62 公里 50 公尺", isCorrect: false, reason: "迷思：1 公里 ＝ 1000 公尺，不是 100 公尺。" },
+            { text: "6 公里 25 公尺", isCorrect: false, reason: "個位的 0 漏掉了，250 公尺不等於 25 公尺。" },
+            { text: "625 公里", isCorrect: false, reason: "單位換算方向錯誤。" }
+          ]
+        },
+        {
+          id: "REV_05",
+          unit: "加油小站二",
+          title: "阿里山神木高度差",
+          page: 152,
+          section: "第 3 大題第 (2)(3) 小題",
+          prompt: "【📖 課本第 152 頁阿里山國家森林遊樂區】33 號神木高 25.25 公尺，25 號神木高 24.51 公尺，這兩棵神木的高度相差多少公尺？",
+          options: [
+            { text: "0.74 公尺", isCorrect: true, reason: "正解！25.25 － 24.51 ＝ 0.74 公尺。" },
+            { text: "1.74 公尺", isCorrect: false, reason: "迷思：十分位 2 不夠減 5 向個位借 1，個位剩 4 減 4 等於 0，不是 1！" },
+            { text: "1.34 公尺", isCorrect: false, reason: "十分位直接用大數 5 減小數 2 了，計算錯誤。" },
+            { text: "0.84 公尺", isCorrect: false, reason: "十分位借位減法 12 － 5 ＝ 7。" }
+          ]
+        }
+      ]
+    };
+
+    // ===== 補給小站專屬任務（100% 南一課本 U6~U10 原題與概念，小白板速查任務） =====
+    const GAS_STATION_TASKS = [
+      {
+        id: "GAS_01",
+        title: "真分數、假分數、帶分數定義",
+        page: 85,
+        section: "分數分類概念",
+        prompt: "請作答者翻開課本第 85～86 頁，在實體小白板各舉出 1 個「真分數」、「假分數」與「帶分數」，並向裁判說明分子與分母的大小關係！",
+        answer: "真分數：分子＜分母；假分數：分子≧分母；帶分數：整數＋真分數",
+        gold: 150,
+        move: 0,
+        rewardText: "體力補給金幣 +$150"
+      },
+      {
+        id: "GAS_02",
+        title: "奇偶數乘法規律速查",
+        page: 105,
+        section: "十十乘法表規律",
+        prompt: "請作答者翻開課本第 105 頁，在實體小白板寫出「偶數×偶數」、「偶數×奇數」、「奇數×奇數」的積分別是奇數還是偶數！",
+        answer: "偶×偶＝偶數、偶×奇＝偶數、奇×奇＝奇數",
+        gold: 150,
+        move: 0,
+        rewardText: "精力充值金幣 +$150"
+      },
+      {
+        id: "GAS_03",
+        title: "四則運算兩大鐵則",
+        page: 119,
+        section: "整數四則運算順序",
+        prompt: "請作答者翻開課本第 119 頁，在實體小白板寫出整數四則運算的兩個最重要順序規則，並算出一題例題「125 ＋ 65 ÷ 5」！",
+        answer: "有括號先算；沒括號先乘除後加減（125＋13＝138）",
+        gold: 150,
+        move: 0,
+        rewardText: "活力補給金幣 +$150"
+      },
+      {
+        id: "GAS_04",
+        title: "小數位值表速查",
+        page: 124,
+        section: "二位小數位值",
+        prompt: "請作答者翻開課本第 124～127 頁，在實體小白板寫出小數點右邊第 1 位與第 2 位的位名，並寫出「16/100」的小數寫法！",
+        answer: "十分位、百分位；16/100 ＝ 0.16",
+        gold: 150,
+        move: 0,
+        rewardText: "算力充電金幣 +$150"
+      },
+      {
+        id: "GAS_05",
+        title: "長度單位進率關係",
+        page: 140,
+        section: "公里與公尺換算",
+        prompt: "請作答者翻開課本第 140～142 頁，在實體小白板寫出「1 公里 ＝ 幾公尺」以及「2494 公尺 ＝ 幾公里幾公尺」！",
+        answer: "1 公里 ＝ 1000 公尺；2494 公尺 ＝ 2 公里 494 公尺",
+        gold: 150,
+        move: 0,
+        rewardText: "速算充值金幣 +$150"
+      }
+    ];
+
+    // ===== 機會與命運事件任務池（100% 結合課本 U6~U10 概念與小白板動手做） =====
+    const CHANCE_EVENTS_WITH_TASKS = [
+      {
+        id: "CH_01",
+        title: "課本筆記工整認證",
+        desc: "老師突擊檢查課本筆記！翻開課本展示工整算式，經裁判確認後即可獲得獎金！",
+        page: 92,
+        section: "課本練習題筆記檢核",
+        prompt: "請作答者翻開課本第 92 頁或第 120 頁，向裁判展示課本上工整書寫的鉛筆練習題算式！",
+        answer: "字跡工整、算式完整無污損",
+        gold: 150,
+        move: 0,
+        rewardText: "獎勵金幣 +$150"
+      },
+      {
+        id: "CH_02",
+        title: "梧棲九降風巧算 24 點",
+        desc: "受到梧棲九降風強風助力！只要在小白板用四則運算湊出 24，即可順風向前推進 2 步！",
+        page: 153,
+        section: "巧算 24 點挑戰",
+        prompt: "請作答者翻開課本第 153 頁第 1 題，在實體小白板填入「＋、－、× 或 ÷」，完成「8 □ 4 □ 8 ＝ 24」與「8 □ 2 □ 6 ＝ 24」！",
+        answer: "8 × 4 － 8 ＝ 24 ； 8 × 2 ＋ 6 ＝ 22（或 8 ÷ 2 × 6 ＝ 24）",
+        gold: 0,
+        move: 2,
+        rewardText: "順風向前衝刺 2 步"
+      },
+      {
+        id: "CH_03",
+        title: "高美濕地木棧道長度",
+        desc: "去高美濕地散步！在小白板完成公里與公尺的換算，即可領取生態獎金！",
+        page: 147,
+        section: "公里與公尺除法",
+        prompt: "請作答者翻開課本第 147 頁第 6 題，在實體小白板算出「9 公里 600 公尺 ÷ 4 ＝ 幾公里幾公尺」！",
+        answer: "9600 ÷ 4 ＝ 2400 公尺 ＝ 2 公里 400 公尺",
+        gold: 120,
+        move: 0,
+        rewardText: "生態獎金 +$120"
+      },
+      {
+        id: "CH_04",
+        title: "帶分數換假分數快手",
+        desc: "在小白板快速完成課本帶分數換假分數，裁判核對正確立即領獎！",
+        page: 93,
+        section: "第 4 大題第 (1)(2) 小題",
+        prompt: "請作答者翻開課本第 93 頁第 4 題，在實體小白板把「2 又 1/3」與「3 又 3/9」換成假分數！",
+        answer: "2 又 1/3 ＝ 7/3 ； 3 又 3/9 ＝ 30/9",
+        gold: 120,
+        move: 0,
+        rewardText: "快手獎金 +$120"
+      },
+      {
+        id: "CH_05",
+        title: "小數加減神算手",
+        desc: "在小白板列出課本小數加減法直式並對齊小數點，裁判核對正確領取獎金！",
+        page: 137,
+        section: "第 4 大題第 (3) 小題",
+        prompt: "請作答者翻開課本第 137 頁第 4-(3) 題，在實體小白板算出「1.52 ＋ 0.48」與「1.52 － 0.48」的直式答案！",
+        answer: "1.52 ＋ 0.48 ＝ 2 ； 1.52 － 0.48 ＝ 1.04",
+        gold: 150,
+        move: 0,
+        rewardText: "神算獎勵金幣 +$150"
+      },
+      {
+        id: "CH_06",
+        title: "整理桌面整潔獎",
+        desc: "計算太認真鉛筆芯斷了！只要在小白板寫出算式差別，即可領取整潔獎勵！",
+        page: 119,
+        section: "解迷趣算式比較",
+        prompt: "請作答者翻開課本第 119 頁「解迷趣」，在實體小白板算出「125 ＋ 65 ÷ 5」和「(125 ＋ 65) ÷ 5」各自的答案！",
+        answer: "125 ＋ 65 ÷ 5 ＝ 138 ； (125 ＋ 65) ÷ 5 ＝ 38",
+        gold: 100,
+        move: 0,
+        rewardText: "整潔獎勵金幣 +$100"
+      }
+    ];
+
+    // ===== 順風快進格專屬極速考驗任務 =====
+    const BOOST_TASKS = [
+      {
+        id: "BST_01",
+        title: "小數計數極速答",
+        desc: "踩中順風快進格！作答者需在小白板完成速問速答，裁判核對無誤後即可向前推進 2 步！",
+        page: 136,
+        section: "第 1 大題第 (5) 小題",
+        prompt: "請作答者翻開課本第 136 頁第 1-(5) 題：在實體小白板寫出「5 個 0.1 和 9 個 0.01 合起來是多少」？",
+        answer: "0.59",
+        gold: 0,
+        move: 2,
+        rewardText: "向前推進 2 步"
+      },
+      {
+        id: "BST_02",
+        title: "公里換算極速答",
+        desc: "踩中順風快進格！作答者需在小白板完成速問速答，裁判核對無誤後即可向前推進 2 步！",
+        page: 148,
+        section: "第 2 大題第 (2) 小題",
+        prompt: "請作答者翻開課本第 148 頁第 2-(2) 題：在實體小白板寫出「10 公里 10 公尺 ＝ 幾公尺」？",
+        answer: "10010 公尺",
+        gold: 0,
+        move: 2,
+        rewardText: "向前推進 2 步"
+      },
+      {
+        id: "BST_03",
+        title: "假分數整數極速答",
+        desc: "踩中順風快進格！作答者需在小白板完成速問速答，裁判核對無誤後即可向前推進 2 步！",
+        page: 93,
+        section: "第 3 大題假分數辨識",
+        prompt: "請作答者翻開課本第 93 頁第 3 題：在實體小白板寫出「9/9」是真分數還是假分數？它等於整數幾？",
+        answer: "假分數，等於 1",
+        gold: 0,
+        move: 2,
+        rewardText: "向前推進 2 步"
+      }
+    ];
+
+    const CHANCE_EVENTS = [
+      { title: "課本筆記工整", desc: "老師檢查實體課本，發現你的練習題字跡工整、算式完整！獲得獎勵金幣 $150！", gold: 150, move: 0 },
+      { title: "順風大衝刺", desc: "受到梧棲九降風助力，思緒清晰！向前快進 2 格！", gold: 0, move: 2 },
+      { title: "熱心助人", desc: "把直尺借給忘了帶的同學畫分數數線，獲得老師熱心表揚！金幣 +$100！", gold: 100, move: 0 },
+      { title: "高美濕地戶外教學", desc: "算出高美濕地木棧道的公里與公尺換算，獲得生態獎金 $120！", gold: 120, move: 0 },
+      { title: "四則驗算成功", desc: "做完四則計算後細心檢查括號與先乘除後加減順序無誤！獎勵 $150！", gold: 150, move: 0 },
+      { title: "鉛筆斷芯整理桌面", desc: "計算太用力鉛筆芯斷了，削鉛筆整理桌面，支付材料費 $50。", gold: -50, move: 0 }
+    ];
+
+    /* ============================================================
+       3. 20 格環狀棋盤配置（每個題目格對應特定單元題庫池）
+       ============================================================ */
+    const TILES = [
+      // Top Row (Row 1, Cols 1..7) - 7 格
+      { id: 0, type: "start", name: "🚩 起點", tag: "獎勵站", desc: "經過或停留領取 $200 金幣", row: 1, col: 1, owner: null },
+      { id: 1, type: "quiz", unitCategory: "unit6", name: "單元 6 分數", tag: "單元 6", price: 200, rent: 80, row: 1, col: 2, owner: null },
+      { id: 2, type: "chance", name: "🍀 機會命運", tag: "事件格", desc: "抽取隨機好運卡", row: 1, col: 3, owner: null },
+      { id: 3, type: "quiz", unitCategory: "unit6", name: "單元 6 互換", tag: "單元 6", price: 220, rent: 90, row: 1, col: 4, owner: null },
+      { id: 4, type: "boost", name: "⚡ 順風快進", tag: "加速格", desc: "翻書神速！直接向前推進 2 步！", row: 1, col: 5, owner: null },
+      { id: 5, type: "quiz", unitCategory: "unit7", name: "單元 7 規律", tag: "單元 7", price: 260, rent: 100, row: 1, col: 6, owner: null },
+      { id: 6, type: "chance", name: "🍀 機會命運", tag: "事件格", desc: "抽取隨機好運卡", row: 1, col: 7, owner: null },
+
+      // Right Column (Col 7, Rows 2..4) - 3 格
+      { id: 7, type: "quiz", unitCategory: "unit7", name: "單元 7 奇偶", tag: "單元 7", price: 280, rent: 110, row: 2, col: 7, owner: null },
+      { id: 8, type: "gas", name: "⛽ 加油小站", tag: "補給格", desc: "休息充電！獲得金幣 $150 補給", row: 3, col: 7, owner: null },
+      { id: 9, type: "quiz", unitCategory: "unit8", name: "單元 8 括號", tag: "單元 8", price: 320, rent: 130, row: 4, col: 7, owner: null },
+
+      // Bottom Row (Row 5, Cols 7..1) - 7 格
+      { id: 10, type: "quiz", unitCategory: "unit8", name: "單元 8 併式", tag: "單元 8", price: 340, rent: 140, row: 5, col: 7, owner: null },
+      { id: 11, type: "chance", name: "🍀 機會命運", tag: "事件格", desc: "抽取隨機好運卡", row: 5, col: 6, owner: null },
+      { id: 12, type: "quiz", unitCategory: "unit9", name: "單元 9 小數", tag: "單元 9", price: 360, rent: 150, row: 5, col: 5, owner: null },
+      { id: 13, type: "boost", name: "⚡ 順風快進", tag: "加速格", desc: "神算加持！向前衝刺 2 步！", row: 5, col: 4, owner: null },
+      { id: 14, type: "quiz", unitCategory: "unit9", name: "單元 9 數線", tag: "單元 9", price: 380, rent: 160, row: 5, col: 3, owner: null },
+      { id: 15, type: "quiz", unitCategory: "unit9", name: "單元 9 加減", tag: "單元 9", price: 400, rent: 170, row: 5, col: 2, owner: null },
+      { id: 16, type: "chance", name: "🍀 機會命運", tag: "事件格", desc: "抽取隨機好運卡", row: 5, col: 1, owner: null },
+
+      // Left Column (Col 1, Rows 4..2) - 3 格
+      { id: 17, type: "quiz", unitCategory: "unit10", name: "單元 10 換算", tag: "單元 10", price: 420, rent: 180, row: 4, col: 1, owner: null },
+      { id: 18, type: "quiz", unitCategory: "unit10", name: "單元 10 距離", tag: "單元 10", price: 450, rent: 190, row: 3, col: 1, owner: null },
+      { id: 19, type: "quiz", unitCategory: "review", name: "綜合 加油二", tag: "統整活動", price: 500, rent: 200, row: 2, col: 1, owner: null }
+    ];
+
+    /* ============================================================
+       4. 隨機題目管理與每輪換頁機制 (Round & Randomness Engine)
+       ============================================================ */
+    // 用於記錄每個單元「尚未出過」的題目隊列，保證每輪換頁換題且隨機
+    const questionDrawManager = {
+      pools: {},
+
+      init() {
+        for (const cat in UNIT_QUESTION_POOLS) {
+          this.pools[cat] = [...UNIT_QUESTION_POOLS[cat]].sort(() => Math.random() - 0.5);
+        }
+      },
+
+      drawQuestion(cat) {
+        if (!this.pools[cat] || this.pools[cat].length === 0) {
+          // 若該單元題目已出完，重新洗牌補充，維持隨機循環
+          this.pools[cat] = [...UNIT_QUESTION_POOLS[cat]].sort(() => Math.random() - 0.5);
+        }
+        return this.pools[cat].pop();
+      }
+    };
+
+    /* ============================================================
+       5. 遊戲核心狀態管理 (Game State)
+       ============================================================ */
+    const gameState = {
+      p1: { seat: null, name: "紅隊探險家", gold: 1000, pos: 0, laps: 1, lands: [] },
+      p2: { seat: null, name: "藍隊大富翁", gold: 1000, pos: 0, laps: 1, lands: [] },
+      currentTurn: 1,
+      isRolling: false,
+      isAnswering: false,
+      currentQuizAnsweredCorrectly: false,
+      isSuddenDeath: false,
+      gameDurationMinutes: 30,
+      totalSecondsLeft: 1800,
+      timerInterval: null,
+      qTimerInterval: null,
+      currentQuiz: null,
+      currentTile: null,
+      penaltyState: null,
+      isUrgent: false,
+      isGameOver: false
+    };
+
+    /* ============================================================
+       6. 初始化與 DOM 綁定
+       ============================================================ */
+    document.addEventListener("DOMContentLoaded", () => {
+      questionDrawManager.init();
+      buildSeatOptions();
+      renderBoard();
+      setupEventListeners();
+      document.getElementById("setupModal").classList.remove("hidden");
+    });
+
+    // 建立 1~28 號下拉選單
+    function buildSeatOptions() {
+      const p1Select = document.getElementById("p1SeatSelect");
+      const p2Select = document.getElementById("p2SeatSelect");
+      p1Select.innerHTML = '<option value="">-- 請選擇 1 ~ 28 號 --</option>';
+      p2Select.innerHTML = '<option value="">-- 請選擇 1 ~ 28 號 --</option>';
+
+      for (let i = 1; i <= 28; i++) {
+        const opt1 = document.createElement("option");
+        opt1.value = i;
+        opt1.textContent = `${i} 號 同學`;
+        p1Select.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = i;
+        opt2.textContent = `${i} 號 同學`;
+        p2Select.appendChild(opt2);
+      }
+    }
+
+    // 取得棋格對應的 3D 生成圖標
+    function getTileIcon(tile) {
+      if (!tile) return "assets/tile_chance.jpg";
+      if (tile.type === "start") return "assets/tile_start.jpg";
+      if (tile.type === "chance") return "assets/tile_chance.jpg";
+      if (tile.type === "gas") return "assets/tile_gas.jpg";
+      if (tile.type === "boost") return "assets/tile_start.jpg";
+      if (tile.unitCategory === "unit6") return "assets/unit_ch1.jpg";
+      if (tile.unitCategory === "unit7") return "assets/unit_ch2.jpg";
+      if (tile.unitCategory === "unit8") return "assets/unit_ch3.jpg";
+      if (tile.unitCategory === "unit9") return "assets/unit_ch4.jpg";
+      if (tile.unitCategory === "unit10") return "assets/unit_ch5.jpg";
+      if (tile.unitCategory === "review") return "assets/unit_review.jpg";
+      return "assets/tile_chance.jpg";
+    }
+
+    // 渲染 20 格環狀棋盤
+    function renderBoard() {
+      const grid = document.getElementById("boardGrid");
+      const existingTiles = grid.querySelectorAll(".tile");
+      existingTiles.forEach(t => t.remove());
+
+      TILES.forEach(tile => {
+        const tileDiv = document.createElement("div");
+        tileDiv.className = "tile";
+        tileDiv.id = `tile-${tile.id}`;
+        tileDiv.style.gridRow = tile.row;
+        tileDiv.style.gridColumn = tile.col;
+
+        let tagClass = "tag-special";
+        if (tile.tag.includes("單元 10")) tagClass = "tag-ch5";
+        else if (tile.tag.includes("單元 6")) tagClass = "tag-ch1";
+        else if (tile.tag.includes("單元 7")) tagClass = "tag-ch2";
+        else if (tile.tag.includes("單元 8")) tagClass = "tag-ch3";
+        else if (tile.tag.includes("單元 9")) tagClass = "tag-ch4";
+
+        let priceHtml = "";
+        if (tile.price) {
+          priceHtml = `<div class="tile-price">💰$${tile.price} (租$${tile.rent})</div>`;
+        } else if (tile.desc) {
+          priceHtml = `<div style="font-size: 11.5px; font-weight: 800; color: #475569; line-height: 1.15;">${tile.desc}</div>`;
+        }
+
+        const iconPath = getTileIcon(tile);
+
+        tileDiv.innerHTML = `
+          <div class="tile-tag ${tagClass}">${tile.tag}</div>
+          <img src="${iconPath}" class="tile-thumb" alt="${tile.name}" />
+          <div class="tile-name">${tile.name}</div>
+          ${priceHtml}
+          <div class="piece-container" id="piece-box-${tile.id}"></div>
+        `;
+
+        grid.appendChild(tileDiv);
+      });
+
+      updatePiecesDisplay();
+    }
+
+    // 更新棋子位置
+    function updatePiecesDisplay() {
+      TILES.forEach(t => {
+        const box = document.getElementById(`piece-box-${t.id}`);
+        if (box) box.innerHTML = "";
+      });
+
+      const p1Box = document.getElementById(`piece-box-${gameState.p1.pos}`);
+      if (p1Box) {
+        const p1Piece = document.createElement("div");
+        p1Piece.className = "piece piece-p1";
+        p1Piece.title = `紅隊 (${gameState.p1.seat || "P1"} 號)`;
+        p1Box.appendChild(p1Piece);
+      }
+
+      const p2Box = document.getElementById(`piece-box-${gameState.p2.pos}`);
+      if (p2Box) {
+        const p2Piece = document.createElement("div");
+        p2Piece.className = "piece piece-p2";
+        p2Piece.title = `藍隊 (${gameState.p2.seat || "P2"} 號)`;
+        p2Box.appendChild(p2Piece);
+      }
+    }
+
+    // 事件監聽綁定
+    function setupEventListeners() {
+      // 規則說明彈窗
+      const openRules = () => document.getElementById("rulesModal").classList.remove("hidden");
+      const closeRules = () => document.getElementById("rulesModal").classList.add("hidden");
+      document.getElementById("rulesBtn").addEventListener("click", openRules);
+      document.getElementById("openDetailedRulesBtn").addEventListener("click", openRules);
+      document.getElementById("closeRulesBtn").addEventListener("click", closeRules);
+      document.getElementById("startFromRulesBtn").addEventListener("click", closeRules);
+
+      document.getElementById("startGameBtn").addEventListener("click", handleStartGame);
+      document.getElementById("diceBtn").addEventListener("click", handleRollDice);
+      document.getElementById("soundToggleBtn").addEventListener("click", toggleSound);
+      document.getElementById("leaderboardBtn").addEventListener("click", openLeaderboard);
+      document.getElementById("viewHistoryFromSetup").addEventListener("click", openLeaderboard);
+      document.getElementById("viewHistoryFromSettle").addEventListener("click", openLeaderboard);
+      document.getElementById("closeLeaderboardBtn").addEventListener("click", closeLeaderboard);
+      document.getElementById("backToGameBtn").addEventListener("click", closeLeaderboard);
+      document.getElementById("clearHistoryBtn").addEventListener("click", clearLeaderboard);
+      document.getElementById("settleNowBtn").addEventListener("click", () => {
+        if (confirm("確定要提早結算目前的資產與排行榜嗎？")) {
+          endGameAndSettle();
+        }
+      });
+      document.getElementById("playAgainBtn").addEventListener("click", resetToSetup);
+      // 事件/補給任務裁判認證
+      document.getElementById("eventPassBtn").addEventListener("click", () => handleEventTaskVerdict(true));
+      document.getElementById("eventFailBtn").addEventListener("click", () => handleEventTaskVerdict(false));
+
+      document.getElementById("eventConfirmBtn").addEventListener("click", () => {
+        document.getElementById("eventModal").classList.add("hidden");
+        const task = gameState.currentEventTask;
+        const player = gameState.currentEventPlayer;
+        const passed = gameState.currentEventPassed;
+
+        if (passed && task && task.move && task.move > 0) {
+          flashNotice(`⚡ 順風快進！向前推進 ${task.move} 步！`);
+          setTimeout(() => {
+            stepMovePlayer(player, task.move, () => handleTileArrival(player));
+          }, 400);
+        } else {
+          switchTurn();
+        }
+      });
+
+      // 裁判審查按鈕
+      document.getElementById("btnReviewAgree").addEventListener("click", () => handleRefereeVerdict(true));
+      document.getElementById("btnReviewReject").addEventListener("click", () => handleRefereeVerdict(false));
+
+      // 買地與跳過
+      document.getElementById("buyLandBtn").addEventListener("click", handleBuyLand);
+      document.getElementById("skipBuyBtn").addEventListener("click", () => {
+        document.getElementById("landActionGroup").classList.add("hidden");
+        showNextTurnButton();
+      });
+
+      // 互審選擇按鈕：裁判審查作答者
+      document.getElementById("p1ReviewPassBtn").addEventListener("click", () => {
+        if (!gameState.penaltyState || gameState.penaltyState.isFinished) return;
+        gameState.penaltyState.p1PassedThisRound = true;
+        document.getElementById("p1ReviewPassBtn").className = "review-choice-btn selected-pass";
+        document.getElementById("p1ReviewFailBtn").className = "review-choice-btn";
+        sound.click();
+      });
+      document.getElementById("p1ReviewFailBtn").addEventListener("click", () => {
+        if (!gameState.penaltyState || gameState.penaltyState.isFinished) return;
+        gameState.penaltyState.p1PassedThisRound = false;
+        document.getElementById("p1ReviewPassBtn").className = "review-choice-btn";
+        document.getElementById("p1ReviewFailBtn").className = "review-choice-btn selected-fail";
+        sound.click();
+      });
+
+      // 互審選擇按鈕：作答者審查裁判
+      document.getElementById("p2ReviewPassBtn").addEventListener("click", () => {
+        if (!gameState.penaltyState || gameState.penaltyState.isFinished) return;
+        gameState.penaltyState.p2PassedThisRound = true;
+        document.getElementById("p2ReviewPassBtn").className = "review-choice-btn selected-pass";
+        document.getElementById("p2ReviewFailBtn").className = "review-choice-btn";
+        sound.click();
+      });
+      document.getElementById("p2ReviewFailBtn").addEventListener("click", () => {
+        if (!gameState.penaltyState || gameState.penaltyState.isFinished) return;
+        gameState.penaltyState.p2PassedThisRound = false;
+        document.getElementById("p2ReviewPassBtn").className = "review-choice-btn";
+        document.getElementById("p2ReviewFailBtn").className = "review-choice-btn selected-fail";
+        sound.click();
+      });
+
+      // 送出互審結果按鈕
+      document.getElementById("submitMutualReviewBtn").addEventListener("click", () => {
+        const state = gameState.penaltyState;
+        if (!state || state.isFinished) return;
+
+        if (state.p1PassedThisRound === null || state.p2PassedThisRound === null) {
+          flashNotice("⚠️ 請雙方裁判皆完成對對手小白板的審查（請點選 通過 或 未通過）！");
+          sound.wrong();
+          return;
+        }
+
+        const currentPlayer = gameState.currentTurn === 1 ? gameState.p1 : gameState.p2;
+        const refereePlayer = gameState.currentTurn === 1 ? gameState.p2 : gameState.p1;
+        const round = state.round;
+
+        const verdictBox = document.getElementById("penaltyVerdictBox");
+        const nextRoundBtn = document.getElementById("penaltyNextRoundBtn");
+        const doneBtn = document.getElementById("penaltyDoneBtn");
+        const submitBtn = document.getElementById("submitMutualReviewBtn");
+
+        if (state.p1PassedThisRound === true && state.p2PassedThisRound === true) {
+          // ===== 兩人同時審查對方都通過 =====
+          sound.fanfare();
+          state.isFinished = true;
+          submitBtn.classList.add("hidden");
+
+          verdictBox.className = "feedback-box feedback-success";
+          verdictBox.style.marginTop = "8px";
+          verdictBox.innerHTML = `
+            <div style="font-size: 18px; font-weight: 900;">🎉 雙方互審皆通過！第 ${round} 輪處罰順利解除！</div>
+            <div style="margin-top: 8px; font-size: 24px; line-height: 1.6;">
+              兩位同學在實體小白板上均確實翻查課本並列出正確計算！<br>
+              學習態度優良，<b>免受任何金額扣款</b>！請點選下方按鈕繼續遊戲！
+            </div>
+          `;
+          verdictBox.classList.remove("hidden");
+
+          doneBtn.style.background = "#16a34a";
+          doneBtn.textContent = "🎉 處罰已解除・繼續遊戲";
+          doneBtn.classList.remove("hidden");
+          doneBtn.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+        } else {
+          // ===== 至少一人未通過 =====
+          if (!state.p1PassedThisRound) state.p1Fails++;
+          if (!state.p2PassedThisRound) state.p2Fails++;
+
+          document.getElementById("penaltyFailCounts").textContent = `累計未通過：${currentPlayer.name} ${state.p1Fails} 次 ｜ ${refereePlayer.name} ${state.p2Fails} 次`;
+
+          if (round < 3) {
+            // 進入下一輪處罰 (第 2 或第 3 輪)
+            sound.wrong();
+            submitBtn.classList.add("hidden");
+
+            verdictBox.className = "feedback-box feedback-error";
+            verdictBox.style.marginTop = "8px";
+            verdictBox.innerHTML = `
+              <div style="font-size: 18px; font-weight: 900;">❌ 第 ${round} 輪未全員通過！</div>
+              <div style="margin-top: 8px; font-size: 24px; line-height: 1.6;">
+                本輪審查結果：【${currentPlayer.name}】${state.p1PassedThisRound ? '通過 ✅' : '未通過 ❌'} ｜ 
+                【${refereePlayer.name}】${state.p2PassedThisRound ? '通過 ✅' : '未通過 ❌'}<br>
+                依規則抽換<b>全新課本題目</b>，請點擊下方按鈕進入第 ${round + 1} 輪處罰！
+              </div>
+            `;
+            verdictBox.classList.remove("hidden");
+
+            nextRoundBtn.textContent = `🔄 抽換全新題目・進入第 ${round + 1} 輪處罰`;
+            nextRoundBtn.classList.remove("hidden");
+            nextRoundBtn.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+          } else {
+            // 三輪都未通過：依規則僅處罰沒通過最多次的那位，若次數一樣則一起處罰，第三輪後強制結束
+            sound.wrong();
+            state.isFinished = true;
+            submitBtn.classList.add("hidden");
+
+            let penaltyMoneyMsg = "";
+            if (state.p1Fails > state.p2Fails) {
+              currentPlayer.gold = Math.max(0, currentPlayer.gold - 100);
+              penaltyMoneyMsg = `🚨 三輪處罰結束！【${currentPlayer.name}】累計未通過 <b>${state.p1Fails}</b> 次（多於【${refereePlayer.name}】的 ${state.p2Fails} 次）！<br>💰 依規則僅處罰未通過最多次者：【${currentPlayer.name}】扣除金幣 <b>-$100</b>！<br>🌟【${refereePlayer.name}】表現較佳，免除扣款！`;
+            } else if (state.p2Fails > state.p1Fails) {
+              refereePlayer.gold = Math.max(0, refereePlayer.gold - 100);
+              penaltyMoneyMsg = `🚨 三輪處罰結束！【${refereePlayer.name}】累計未通過 <b>${state.p2Fails}</b> 次（多於【${currentPlayer.name}】的 ${state.p1Fails} 次）！<br>💰 依規則僅處罰未通過最多次者：【${refereePlayer.name}】扣除金幣 <b>-$100</b>！<br>🌟【${currentPlayer.name}】表現較佳，免除扣款！`;
+            } else {
+              currentPlayer.gold = Math.max(0, currentPlayer.gold - 100);
+              refereePlayer.gold = Math.max(0, refereePlayer.gold - 100);
+              penaltyMoneyMsg = `🚨 三輪處罰結束！兩人累計未通過次數相同（各 <b>${state.p1Fails}</b> 次）！<br>💰 依規則雙方一同處罰：各扣除金幣 <b>-$100</b>！`;
+            }
+            updatePlayerStatsUI();
+
+            verdictBox.className = "feedback-box feedback-error";
+            verdictBox.style.marginTop = "8px";
+            verdictBox.innerHTML = `
+              <div style="font-size: 18px; font-weight: 900;">🛑 第三輪處罰已達上限，已實施金額處罰並強制結束！</div>
+              <div style="margin-top: 8px; font-size: 24px; line-height: 1.6;">
+                ${penaltyMoneyMsg}
+              </div>
+            `;
+            verdictBox.classList.remove("hidden");
+
+            doneBtn.style.background = "#475569";
+            doneBtn.textContent = "🔚 第三輪結束・強制結束處罰回到遊戲";
+            doneBtn.classList.remove("hidden");
+            doneBtn.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        }
+      });
+
+      // 進入下一輪處罰按鈕
+      document.getElementById("penaltyNextRoundBtn").addEventListener("click", () => {
+        if (!gameState.penaltyState || gameState.penaltyState.isFinished) return;
+        startPenaltyRound(gameState.penaltyState.round + 1);
+      });
+
+      // 解除處罰或強制結束按鈕
+      document.getElementById("penaltyDoneBtn").addEventListener("click", () => {
+        document.getElementById("questionModal").classList.add("hidden");
+        flashNotice("📝 兩位小朋友完成處罰審查，繼續前進！");
+        switchTurn();
+      });
+
+      document.getElementById("nextTurnBtn").addEventListener("click", () => {
+        document.getElementById("questionModal").classList.add("hidden");
+        switchTurn();
+      });
+    }
+
+    /* ============================================================
+       7. 開局與計時器管理 (30~35 分鐘 & 最後 5 分鐘警報)
+       ============================================================ */
+    function handleStartGame() {
+      const p1Seat = document.getElementById("p1SeatSelect").value;
+      const p2Seat = document.getElementById("p2SeatSelect").value;
+      const duration = parseInt(document.getElementById("durationSelect").value, 10);
+
+      if (!p1Seat || !p2Seat) {
+        alert("請兩位小朋友都選取自己的座號 (1~28 號) 後再開始！");
+        return;
+      }
+      if (p1Seat === p2Seat) {
+        alert("兩位玩家不能選擇同一個座號喔！請重新確認。");
+        return;
+      }
+
+      gameState.p1.seat = p1Seat;
+      gameState.p1.name = `紅隊 (${p1Seat}號)`;
+      gameState.p2.seat = p2Seat;
+      gameState.p2.name = `藍隊 (${p2Seat}號)`;
+      gameState.gameDurationMinutes = duration;
+      gameState.totalSecondsLeft = duration * 60;
+      gameState.isGameOver = false;
+
+      document.getElementById("p1Title").textContent = gameState.p1.name;
+      document.getElementById("p1SeatDisplay").textContent = `座號：${p1Seat} 號`;
+      document.getElementById("p2Title").textContent = gameState.p2.name;
+      document.getElementById("p2SeatDisplay").textContent = `座號：${p2Seat} 號`;
+
+      document.getElementById("setupModal").classList.add("hidden");
+      sound.fanfare();
+
+      startGlobalGameTimer();
+      updateTurnUI();
+    }
+
+    function startGlobalGameTimer() {
+      if (gameState.timerInterval) clearInterval(gameState.timerInterval);
+      updateTimerDisplay();
+
+      gameState.timerInterval = setInterval(() => {
+        if (gameState.totalSecondsLeft <= 0) {
+          clearInterval(gameState.timerInterval);
+          endGameAndSettle();
+          return;
+        }
+
+        gameState.totalSecondsLeft--;
+        updateTimerDisplay();
+
+        if (gameState.totalSecondsLeft <= 300 && !gameState.isUrgent) {
+          gameState.isUrgent = true;
+          document.getElementById("gameTimerDisplay").classList.add("urgent");
+          document.getElementById("urgentBanner").style.display = "block";
+          sound.wrong();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(gameState.totalSecondsLeft / 60);
+      const s = gameState.totalSecondsLeft % 60;
+      const mStr = m < 10 ? `0${m}` : `${m}`;
+      const sStr = s < 10 ? `0${s}` : `${s}`;
+      document.getElementById("timerText").textContent = `${mStr}:${sStr}`;
+    }
+
+    /* ============================================================
+       8. 擲骰子與移動棋子（保證 4 輪節奏）
+       ============================================================ */
+    function handleRollDice() {
+      if (gameState.isRolling || gameState.isGameOver) return;
+      gameState.isRolling = true;
+
+      const diceBtn = document.getElementById("diceBtn");
+      diceBtn.disabled = true;
+      diceBtn.classList.add("dice-rolling");
+      sound.dice();
+
+      const currentPlayer = gameState.currentTurn === 1 ? gameState.p1 : gameState.p2;
+      const rollValue = Math.floor(Math.random() * 4) + 1;
+      const histPill = document.getElementById("diceHistoryPill");
+      if (histPill) histPill.textContent = `🎲 上次擲出：【 ${rollValue} 步 】`;
+
+      setTimeout(() => {
+        diceBtn.classList.remove("dice-rolling");
+        const diceEmojis = ["⚀", "⚁", "⚂", "⚃"];
+        diceBtn.textContent = diceEmojis[rollValue - 1];
+
+        document.getElementById("actionHint").textContent = `${currentPlayer.name} 擲出了 ${rollValue} 點！向前邁進！`;
+
+        stepMovePlayer(currentPlayer, rollValue, () => {
+          gameState.isRolling = false;
+          diceBtn.disabled = false;
+          handleTileArrival(currentPlayer);
+        });
+      }, 600);
+    }
+
+    function stepMovePlayer(player, remainingSteps, onComplete) {
+      if (remainingSteps <= 0) {
+        onComplete();
+        return;
+      }
+
+      const prevPos = player.pos;
+      player.pos = (player.pos + 1) % TILES.length;
+
+      if (player.pos === 0 && prevPos !== 0) {
+        player.laps++;
+        player.gold += 200;
+        sound.buy();
+        flashNotice(`${player.name} 順利繞完一圈！領取起點獎勵金幣 $200！`);
+        updatePlayerStatsUI();
+      }
+
+      sound.move();
+      updatePiecesDisplay();
+
+      setTimeout(() => {
+        stepMovePlayer(player, remainingSteps - 1, onComplete);
+      }, 250);
+    }
+
+    // 抵達格子事件處置
+    function handleTileArrival(player) {
+      const tile = TILES[player.pos];
+      gameState.currentTile = tile;
+
+      const tileEl = document.getElementById(`tile-${tile.id}`);
+      if (tileEl) {
+        tileEl.classList.add("active-highlight");
+        setTimeout(() => tileEl.classList.remove("active-highlight"), 1200);
+      }
+
+      if (tile.type === "start") {
+        flashNotice("抵達起點！整備隊伍，準備迎戰下一輪！");
+        switchTurn();
+      } else if (tile.type === "boost") {
+        openBoostModal(player);
+      } else if (tile.type === "gas") {
+        openGasStationModal(player);
+      } else if (tile.type === "chance") {
+        openChanceEventModal(player);
+      } else if (tile.type === "quiz") {
+        const opponentTurn = gameState.currentTurn === 1 ? 2 : 1;
+        const opponent = gameState.currentTurn === 1 ? gameState.p2 : gameState.p1;
+        const isOpponentLand = (tile.owner === opponentTurn);
+        const isMyLand = (tile.owner === gameState.currentTurn);
+
+        if (isOpponentLand) {
+          sound.toll();
+          const rent = tile.rent;
+          player.gold = Math.max(0, player.gold - rent);
+          opponent.gold += rent;
+          updatePlayerStatsUI();
+          flashNotice(`⚠️ 踩到 ${opponent.name} 的地盤【${tile.name}】！支付過路費 $${rent}！`);
+        } else if (isMyLand) {
+          flashNotice(`🏰 抵達自己的領地【${tile.name}】！免付過路費，翻書挑戰賺取獎勵金！`);
+        }
+
+        setTimeout(() => {
+          openQuestionModal(tile);
+        }, 600);
+      }
+    }
+
+    /* ============================================================
+       9. 課本翻書解題核心邏輯（每輪隨機更換頁數與題型）
+       ============================================================ */
+    // 從指定單元題庫中抽出 2 道不同之課本原題供小白板罰寫訓練（100% 教材原文搬運，避開已抽過題號）
+    function getTwoDistinctPenaltyQuestions(unitCat, excludeIds = []) {
+      const cat = unitCat || "unit1";
+      const basePool = UNIT_QUESTION_POOLS[cat] || UNIT_QUESTION_POOLS["unit1"];
+      const combined = [...basePool, ...(UNIT_QUESTION_POOLS["review1"] || [])];
+      const filtered = combined.filter(q => !excludeIds.includes(q.id));
+      const poolToUse = filtered.length >= 2 ? filtered : combined;
+      const shuffled = [...poolToUse].sort(() => Math.random() - 0.5);
+      const q1 = shuffled[0] || basePool[0];
+      const q2 = (shuffled.length > 1 ? shuffled[1] : poolToUse.find(q => q.id !== q1.id)) || basePool[1] || basePool[0];
+      return [q1, q2];
+    }
+
+    // 啟動指定輪次的雙人互審處罰
+    function startPenaltyRound(round) {
+      const state = gameState.penaltyState;
+      if (!state) return;
+      state.round = round;
+      state.p1PassedThisRound = null;
+      state.p2PassedThisRound = null;
+
+      const currentPlayer = gameState.currentTurn === 1 ? gameState.p1 : gameState.p2;
+      const refereePlayer = gameState.currentTurn === 1 ? gameState.p2 : gameState.p1;
+
+      // 抽出 2 道全新且不重複的課本原題
+      const [pQ1, pQ2] = getTwoDistinctPenaltyQuestions(state.unitCategory, state.excludeIds);
+      state.excludeIds.push(pQ1.id, pQ2.id);
+
+      const pCard = document.getElementById("penaltyCard");
+      document.getElementById("penaltyRoundBadge").textContent = `第 ${round} / 3 輪處罰`;
+      document.getElementById("penaltyFailCounts").textContent = `累計未通過：${currentPlayer.name} ${state.p1Fails} 次 ｜ ${refereePlayer.name} ${state.p2Fails} 次`;
+      document.getElementById("penaltyStatusMsg").textContent = `第 ${round} 輪：兩位同學請翻閱課本例題，在小白板列出算式後互相審查！`;
+
+      // 作答者小白板題 (完全不揭露解答，避免抄寫)
+      document.getElementById("penaltyAnswererTitle").textContent = `👤 作答者【${currentPlayer.name}】小白板題`;
+      document.getElementById("penaltyAnswererPage").textContent = `📖 南一課本 第 ${pQ1.page} 頁 ${pQ1.section}`;
+      let p1Diag = pQ1.diagramSvg ? `<div class="question-diagram-card">${pQ1.diagramSvg}</div>` : (pQ1.tableHtml || "");
+      document.getElementById("penaltyAnswererPrompt").innerHTML = `<div>${pQ1.prompt}</div>${p1Diag}`;
+      document.getElementById("penaltyReviewerLabel1").textContent = `🔍 請裁判【${refereePlayer.name}】翻書審查此題：`;
+
+      // 裁判監督小白板題 (完全不揭露解答，避免抄寫)
+      document.getElementById("penaltyRefereeTitle").textContent = `🔍 裁判【${refereePlayer.name}】小白板題`;
+      document.getElementById("penaltyRefereePage").textContent = `📖 南一課本 第 ${pQ2.page} 頁 ${pQ2.section}`;
+      let p2Diag = pQ2.diagramSvg ? `<div class="question-diagram-card">${pQ2.diagramSvg}</div>` : (pQ2.tableHtml || "");
+      document.getElementById("penaltyRefereePrompt").innerHTML = `<div>${pQ2.prompt}</div>${p2Diag}`;
+      document.getElementById("penaltyReviewerLabel2").textContent = `👤 請作答者【${currentPlayer.name}】翻書審查此題：`;
+
+      // 重設互審選擇按鈕樣式
+      const p1Pass = document.getElementById("p1ReviewPassBtn");
+      const p1Fail = document.getElementById("p1ReviewFailBtn");
+      const p2Pass = document.getElementById("p2ReviewPassBtn");
+      const p2Fail = document.getElementById("p2ReviewFailBtn");
+
+      p1Pass.className = "review-choice-btn";
+      p1Fail.className = "review-choice-btn";
+      p2Pass.className = "review-choice-btn";
+      p2Fail.className = "review-choice-btn";
+
+      // 介面按鈕顯示/隱藏
+      const submitBtn = document.getElementById("submitMutualReviewBtn");
+      submitBtn.classList.remove("hidden");
+      submitBtn.textContent = `⚖️ 雙方已在小白板算完・送出第 ${round} 輪互審結果`;
+
+      document.getElementById("penaltyVerdictBox").classList.add("hidden");
+      document.getElementById("penaltyNextRoundBtn").classList.add("hidden");
+      document.getElementById("penaltyDoneBtn").classList.add("hidden");
+
+      pCard.classList.remove("hidden");
+      pCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function openQuestionModal(tile) {
+      gameState.isAnswering = false;
+      gameState.currentQuizAnsweredCorrectly = false;
+      gameState.currentSelectedOpt = null;
+      gameState.pendingBuyer = null;
+
+      // 從該單元池隨機抽出一道題目，確保每輪換頁換題！
+      const category = tile.unitCategory || "unit6";
+      const q = questionDrawManager.drawQuestion(category);
+      if (!q) {
+        switchTurn();
+        return;
+      }
+
+      gameState.currentQuiz = q;
+
+      const badgeImg = document.getElementById("qUnitBadge");
+      if (badgeImg) badgeImg.src = getTileIcon(tile);
+      const currentPlayer = gameState.currentTurn === 1 ? gameState.p1 : gameState.p2;
+      const otherPlayer = gameState.currentTurn === 1 ? gameState.p2 : gameState.p1;
+
+      // 視窗標題與第幾輪提示（依隊伍色彩動態分明）
+      document.getElementById("qModalHeader").textContent = `📘 ${q.unit}：${q.title} 翻書挑戰（隨機換題）`;
+      const lapBadge = document.getElementById("qLapBadge");
+      lapBadge.textContent = `${currentPlayer.name}・第 ${currentPlayer.laps} / 4 輪`;
+
+      const isCurrentP1 = (gameState.currentTurn === 1);
+      if (isCurrentP1) {
+        lapBadge.style.background = "#fee2e2";
+        lapBadge.style.color = "#b91c1c";
+        lapBadge.style.border = "2px solid #ef4444";
+      } else {
+        lapBadge.style.background = "#dbeafe";
+        lapBadge.style.color = "#1d4ed8";
+        lapBadge.style.border = "2px solid #3b82f6";
+      }
+
+      document.getElementById("bookTargetDisplay").textContent = `📖 請翻開數學課本 第 ${q.page} 頁 ${q.section}`;
+
+      const ansEl = document.getElementById("roleAnswerer");
+      const chkEl = document.getElementById("roleChecker");
+
+      if (isCurrentP1) {
+        ansEl.innerHTML = `<span style="background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 6px; font-weight: 900;">🔴 作答者：${currentPlayer.name}</span> — 請在「小白板」計算答案`;
+        chkEl.innerHTML = `<span style="background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 6px; font-weight: 900;">🔵 裁判監督：${otherPlayer.name}</span> — 翻到指定頁準備審查`;
+      } else {
+        ansEl.innerHTML = `<span style="background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 6px; font-weight: 900;">🔵 作答者：${currentPlayer.name}</span> — 請在「小白板」計算答案`;
+        chkEl.innerHTML = `<span style="background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 6px; font-weight: 900;">🔴 裁判監督：${otherPlayer.name}</span> — 翻到指定頁準備審查`;
+      }
+
+      let diagramBoxHtml = "";
+      if (q.diagramSvg) {
+        diagramBoxHtml = `
+          <div class="question-diagram-card">
+            <div class="diagram-tag">📐 幾何圖形對照（與課本完全對齊）</div>
+            ${q.diagramSvg}
+          </div>
+        `;
+      } else if (q.tableHtml) {
+        diagramBoxHtml = `
+          <div class="question-diagram-card">
+            <div class="diagram-tag">📊 課本數據表對照（第 ${q.page} 頁）</div>
+            ${q.tableHtml}
+          </div>
+        `;
+      }
+
+      document.getElementById("qProblemText").innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <span style="font-size: 15px; font-weight: 800; color: #475569;">課本出處：第 ${q.page} 頁 ${q.section}</span>
+          ${q.diagramSvg || q.tableHtml ? '<span class="diagram-pill-badge">🖼️ 課本圖表題</span>' : ''}
+        </div>
+        <div style="font-size: 24px; line-height: 1.5; font-weight: 900; color: #0f172a;">${q.prompt}</div>
+        ${diagramBoxHtml}
+      `;
+
+      // 渲染選項 (打亂順序，防止死記)
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+      const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
+
+      shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.innerHTML = `
+          <span class="opt-key">${["A", "B", "C", "D"][idx]}</span>
+          <span>${opt.text}</span>
+        `;
+        btn.addEventListener("click", () => handleAnswererSubmit(opt, btn, shuffledOptions));
+        optionsContainer.appendChild(btn);
+      });
+
+      // 重置各區塊狀態
+      document.getElementById("refereeBox").classList.add("hidden");
+      document.getElementById("feedbackBox").className = "feedback-box hidden";
+      document.getElementById("feedbackBox").innerHTML = "";
+      document.getElementById("penaltyCard").classList.add("hidden");
+      document.getElementById("landActionGroup").classList.add("hidden");
+      document.getElementById("nextTurnBtn").classList.add("hidden");
+
+      // 75秒作答計時器
+      startQuestionTimer();
+
+      document.getElementById("questionModal").classList.remove("hidden");
+    }
+
+    function startQuestionTimer() {
+      let timeLeft = 75;
+      const bar = document.getElementById("qTimerBar");
+      const textEl = document.getElementById("qTimerText");
+      bar.style.width = "100%";
+      textEl.textContent = `${timeLeft} 秒`;
+
+      if (gameState.qTimerInterval) clearInterval(gameState.qTimerInterval);
+
+      gameState.qTimerInterval = setInterval(() => {
+        timeLeft--;
+        textEl.textContent = `${timeLeft} 秒`;
+        bar.style.width = `${(timeLeft / 75) * 100}%`;
+
+        if (timeLeft <= 10) {
+          sound.countdown();
+        }
+
+        if (timeLeft <= 0) {
+          clearInterval(gameState.qTimerInterval);
+          handleQuestionTimeout();
+        }
+      }, 1000);
+    }
+
+    // 作答者超時未選
+    function handleQuestionTimeout() {
+      if (gameState.isAnswering) return;
+      gameState.isAnswering = true;
+      gameState.currentQuizAnsweredCorrectly = false;
+
+      document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+      sound.wrong();
+
+      const feedback = document.getElementById("feedbackBox");
+      feedback.className = "feedback-box feedback-error";
+      feedback.innerHTML = `
+        <div>⏰ 時間到！很可惜作答者未能於 75 秒內在小白板完成計算並送出答案。</div>
+        <div style="font-size: 17px; margin-top: 6px;">請裁判監督協助作答者翻閱課本訂正，共同釐清計算觀念！</div>
+      `;
+      feedback.classList.remove("hidden");
+
+      showNextTurnButton();
+    }
+
+    // 步驟 1：作答者在小白板算完並點選選項
+    function handleAnswererSubmit(selectedOpt, btnEl, allOptions) {
+      if (gameState.isAnswering) return;
+      gameState.isAnswering = true;
+      gameState.currentSelectedOpt = selectedOpt;
+
+      if (gameState.qTimerInterval) clearInterval(gameState.qTimerInterval);
+
+      // 鎖定全部選項，僅高亮選中項（暫不揭示對錯）
+      document.querySelectorAll(".opt-btn").forEach(b => {
+        b.disabled = true;
+        b.style.opacity = "0.7";
+      });
+      btnEl.style.opacity = "1";
+      btnEl.style.borderColor = "#f59e0b";
+      btnEl.style.background = "#fef3c7";
+
+      // 展開裁判審查區
+      const currentPlayer = gameState.currentTurn === 1 ? gameState.p1 : gameState.p2;
+      const otherPlayer = gameState.currentTurn === 1 ? gameState.p2 : gameState.p1;
+      const q = gameState.currentQuiz;
+
+      const refBox = document.getElementById("refereeBox");
+      document.getElementById("refereeTitle").textContent = `🔍 裁判監督【${otherPlayer.name}】審查時間`;
+      document.getElementById("refereeNotice").textContent = `請裁判監督翻閱課本 第 ${q.page} 頁 ${q.section}，嚴格核對答案！`;
+      document.getElementById("refereeChoiceDisplay").innerHTML = `
+        <span>👤 作答者【${currentPlayer.name}】的小白板答案為：</span>
+        <span style="color: #b45309; text-decoration: underline;">${selectedOpt.text}</span>
+      `;
+
+      refBox.classList.remove("hidden");
+      refBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    // 步驟 2：裁判監督進行審查判定（正確 vs 不正確）
+    function handleRefereeVerdict(refereeJudgeAgree) {
+      const selectedOpt = gameState.currentSelectedOpt;
+      const q = gameState.currentQuiz;
+      const tile = gameState.currentTile;
+      const currentPlayerNum = gameState.currentTurn;
+      const refereePlayerNum = currentPlayerNum === 1 ? 2 : 1;
+      const currentPlayer = currentPlayerNum === 1 ? gameState.p1 : gameState.p2;
+      const refereePlayer = refereePlayerNum === 1 ? gameState.p1 : gameState.p2;
+
+      document.getElementById("refereeBox").classList.add("hidden");
+
+      const correctOpt = q.options.find(o => o.isCorrect);
+      const isAnswererCorrect = selectedOpt && selectedOpt.isCorrect;
+      const feedback = document.getElementById("feedbackBox");
+
+      // 高亮標記選項對錯
+      document.querySelectorAll(".opt-btn").forEach(b => {
+        if (b.textContent.includes(correctOpt.text)) {
+          b.style.borderColor = "#22c55e";
+          b.style.background = "#dcfce7";
+          b.style.opacity = "1";
+        }
+      });
+
+      // 四大裁決情境判斷
+      if (isAnswererCorrect && refereeJudgeAgree) {
+        // ===== 情境一：作答者正確 且 裁判審查正確 =====
+        gameState.currentQuizAnsweredCorrectly = true;
+        gameState.pendingBuyer = currentPlayerNum; // 作答者享有佔地選擇權
+        sound.correct();
+
+        // 依比例賺取金額（作答者 $120 / 裁判監督 $60）
+        const rewardAns = 120;
+        const rewardRef = 60;
+        currentPlayer.gold += rewardAns;
+        refereePlayer.gold += rewardRef;
+        updatePlayerStatsUI();
+
+        feedback.className = "feedback-box feedback-success";
+        feedback.innerHTML = `
+          <div style="font-size: 28px; font-weight: 900;">🎉 雙方合作大成功！作答正確，審查精準！</div>
+          <div style="margin-top: 8px; font-size: 24px; line-height: 1.6;">
+            💰 <b>獎金分潤</b>：作答者【${currentPlayer.name}】小白板計算正確獲得 <b>+$${rewardAns}</b>！<br>
+            🔍 <b>審查獎金</b>：裁判監督【${refereePlayer.name}】翻書核對有功獲得 <b>+$${rewardRef}</b>！
+          </div>
+          <div style="font-size: 24px; color: #166534; margin-top: 8px;">📘 課本解題觀念：${correctOpt.reason}</div>
+        `;
+        feedback.classList.remove("hidden");
+
+        // 土地購買檢核（若土地未被佔領且作答者現金足夠）
+        showLandPurchaseOption(currentPlayer, "作答者");
+
+      } else if (!isAnswererCorrect && !refereeJudgeAgree) {
+        // ===== 情境二：作答者不正確 且 裁判審查出錯誤 =====
+        gameState.currentQuizAnsweredCorrectly = false;
+        gameState.pendingBuyer = refereePlayerNum; // 換裁判監督享有佔地選擇權！
+        sound.fanfare();
+
+        // 裁判抓錯立功獲得獎金 $150
+        const rewardRef = 150;
+        refereePlayer.gold += rewardRef;
+        updatePlayerStatsUI();
+
+        feedback.className = "feedback-box feedback-success";
+        feedback.style.borderColor = "#3b82f6";
+        feedback.style.background = "#eff6ff";
+        feedback.innerHTML = `
+          <div style="font-size: 28px; font-weight: 900; color: #1d4ed8;">🎯 裁判神抓錯！成功糾舉作答者計算盲點！</div>
+          <div style="margin-top: 8px; font-size: 24px; line-height: 1.6; color: #1e3a8a;">
+            🔍 <b>糾錯獎金</b>：裁判監督【${refereePlayer.name}】翻書審查抓出錯誤，獨得 <b>+$${rewardRef}</b>！<br>
+            👤 作答者【${currentPlayer.name}】答案有誤，本題無收益。
+          </div>
+          <div style="font-size: 24px; color: #b91c1c; margin-top: 6px;">❌ 作答者盲點：${selectedOpt.reason}</div>
+          <div style="font-size: 24px; color: #15803d; font-weight: 800;">💡 正確答案是：【${correctOpt.text}】（${correctOpt.reason}）</div>
+        `;
+        feedback.classList.remove("hidden");
+
+        // 換裁判監督享有插旗佔地優先權
+        showLandPurchaseOption(refereePlayer, "裁判監督");
+
+      } else if (!isAnswererCorrect && refereeJudgeAgree) {
+        // ===== 情境三：作答者不正確 且 裁判監督沒審查出錯誤（雙人連帶處罰） =====
+        gameState.currentQuizAnsweredCorrectly = false;
+        gameState.pendingBuyer = null;
+        sound.wrong();
+
+        // 依新規則：不在此處直接扣款或給答案，進入小白板互審訓練
+        feedback.className = "feedback-box feedback-error";
+        feedback.innerHTML = `
+          <div style="font-size: 28px; font-weight: 900;">🚨 雙人失誤連帶處罰！作答者答錯，裁判監督亦未能查出！</div>
+          <div style="margin-top: 8px; font-size: 24px; line-height: 1.6;">
+            ⚠️ 雙方均未落實翻閱課本驗算！系統已啟動<b>小白板互審訓練</b>。<br>
+            請兩位同學翻開課本指定頁數，在小白板上踏實計算，並<b>互相擔任裁判審查</b>！<br>
+            雙方互審皆通過才能解除處罰；若三輪未通過將依規則實施金額處罰！
+          </div>
+        `;
+        feedback.classList.remove("hidden");
+
+        // 初始化處罰狀態機
+        gameState.penaltyState = {
+          round: 1,
+          p1Fails: 0,
+          p2Fails: 0,
+          p1PassedThisRound: null,
+          p2PassedThisRound: null,
+          unitCategory: tile ? tile.unitCategory : "unit6",
+          excludeIds: [q.id],
+          isFinished: false
+        };
+
+        startPenaltyRound(1);
+
+      } else {
+        // ===== 情境四：作答者正確 但 裁判監督誤判不正確 =====
+        gameState.currentQuizAnsweredCorrectly = true;
+        gameState.pendingBuyer = currentPlayerNum;
+        sound.correct();
+
+        const rewardAns = 120;
+        currentPlayer.gold += rewardAns;
+        updatePlayerStatsUI();
+
+        feedback.className = "feedback-box feedback-success";
+        feedback.innerHTML = `
+          <div style="font-size: 28px; font-weight: 900;">⚖️ 裁判誤判！作答者小白板計算其實完全正確！</div>
+          <div style="margin-top: 8px; font-size: 24px; line-height: 1.6;">
+            💰 <b>作答者平反獎金</b>：作答者【${currentPlayer.name}】獲得 <b>+$${rewardAns}</b>！<br>
+            🔍 裁判監督【${refereePlayer.name}】因誤判冤枉對手，本題無審查獎金。
+          </div>
+          <div style="font-size: 24px; color: #166534; margin-top: 8px;">📘 課本解題觀念：${correctOpt.reason}</div>
+        `;
+        feedback.classList.remove("hidden");
+
+        showLandPurchaseOption(currentPlayer, "作答者");
+      }
+    }
+
+    // 顯示佔領或保留金幣選單
+    function showLandPurchaseOption(buyerPlayer, roleText) {
+      const tile = gameState.currentTile;
+      const landGroup = document.getElementById("landActionGroup");
+      const buyBtn = document.getElementById("buyLandBtn");
+      const nextBtn = document.getElementById("nextTurnBtn");
+
+      if (tile && tile.owner === null && tile.price > 0 && buyerPlayer.gold >= tile.price && !gameState.isSuddenDeath) {
+        buyBtn.innerHTML = `🚩 ${roleText}【${buyerPlayer.name}】花費 $${tile.price} 插旗佔領【${tile.name}】`;
+        buyBtn.disabled = false;
+        landGroup.classList.remove("hidden");
+        nextBtn.classList.add("hidden");
+      } else if (tile && tile.owner !== null) {
+        const ownerName = tile.owner === 1 ? gameState.p1.name : gameState.p2.name;
+        const feedback = document.getElementById("feedbackBox");
+        feedback.innerHTML += `<div style="margin-top: 8px; font-weight: 800; font-size: 18px; color: #475569;">📍 此格已經是【${ownerName}】的領地，不可再佔領！</div>`;
+        landGroup.classList.add("hidden");
+        showNextTurnButton();
+      } else {
+        landGroup.classList.add("hidden");
+        showNextTurnButton();
+      }
+    }
+
+    // 插旗佔地（支援作答者或裁判監督執行佔領）
+    function handleBuyLand() {
+      const buyerNum = gameState.pendingBuyer;
+      if (!buyerNum) return;
+      const buyer = buyerNum === 1 ? gameState.p1 : gameState.p2;
+      const tile = gameState.currentTile;
+      const buyBtn = document.getElementById("buyLandBtn");
+
+      // 嚴格多重防禦檢核
+      if (!tile || tile.owner !== null) {
+        alert("這塊土地已經被佔領過了，同一格不能重複或連續佔領！");
+        document.getElementById("landActionGroup").classList.add("hidden");
+        return;
+      }
+      if (buyer.gold < tile.price) {
+        alert("金幣不足，無法佔領此地產！");
+        return;
+      }
+
+      buyBtn.disabled = true;
+      document.getElementById("landActionGroup").classList.add("hidden");
+
+      buyer.gold -= tile.price;
+      tile.owner = buyerNum; // 設定唯一地主 1 或 2
+      buyer.lands.push(tile.id);
+      sound.buy();
+
+      const tileEl = document.getElementById(`tile-${tile.id}`);
+      if (tileEl) {
+        tileEl.classList.remove("owned-p1", "owned-p2");
+        tileEl.classList.add(buyerNum === 1 ? "owned-p1" : "owned-p2");
+
+        const oldFlag = tileEl.querySelector(".flag-pin");
+        if (oldFlag) oldFlag.remove();
+
+        const flag = document.createElement("div");
+        flag.className = "flag-pin";
+        flag.textContent = buyerNum === 1 ? "🚩" : "🏁";
+        tileEl.appendChild(flag);
+      }
+
+      updatePlayerStatsUI();
+      flashNotice(`🎊 ${buyer.name} 成功插旗佔領【${tile.name}】！`);
+
+      showNextTurnButton();
+    }
+
+    // 切換回合 (包含紅藍分明之過場通知)
+    function switchTurn() {
+      gameState.currentTurn = gameState.currentTurn === 1 ? 2 : 1;
+      updateTurnUI();
+    }
+
+    // 換隊提醒浮動橫幅
+    let turnToastTimer = null;
+    function showTurnSwitchToast(player, isRed) {
+      const toast = document.getElementById("turnSwitchToast");
+      if (!toast) return;
+      if (turnToastTimer) clearTimeout(turnToastTimer);
+
+      const avatar = isRed ? "assets/avatar_p1.jpg" : "assets/avatar_p2.jpg";
+      const teamText = isRed ? "🔴 輪到【紅隊】" : "🔵 輪到【藍隊】";
+
+      toast.className = `turn-switch-toast ${isRed ? "toast-p1" : "toast-p2"} show`;
+      toast.innerHTML = `
+        <img src="${avatar}" class="turn-switch-toast-avatar" alt="${player.name}" />
+        <span>${teamText} (${player.seat ? player.seat + "號" : player.name}) 擲骰推進！</span>
+      `;
+
+      turnToastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 1800);
+    }
+
+    function updateTurnUI() {
+      const announcer = document.getElementById("turnAnnouncer");
+      const avatarImg = document.getElementById("turnAvatarBadge") || document.getElementById("turnAvatarImg");
+      const textSpan = document.getElementById("turnText") || document.getElementById("turnAnnouncerText");
+      const p1Panel = document.getElementById("p1Panel");
+      const p2Panel = document.getElementById("p2Panel");
+      const actionHint = document.getElementById("actionHint");
+
+      const isP1 = (gameState.currentTurn === 1);
+
+      if (isP1) {
+        if (announcer) {
+          announcer.className = "turn-announcer turn-p1";
+          announcer.style.background = "linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)";
+          announcer.style.boxShadow = "0 3px 12px rgba(239, 68, 68, 0.45)";
+        }
+        if (avatarImg) {
+          avatarImg.src = "assets/avatar_p1.jpg";
+          avatarImg.alt = "紅隊頭像";
+        }
+        const p1Label = gameState.p1.seat ? `紅隊 (${gameState.p1.seat}號)` : (gameState.p1.name || "紅隊探險家");
+        if (textSpan) textSpan.textContent = `輪到 ${p1Label} 擲骰！`;
+        if (p1Panel) p1Panel.className = "player-panel active-p1";
+        if (p2Panel) p2Panel.className = "player-panel";
+        if (actionHint) {
+          actionHint.innerHTML = `<span style="color: #b91c1c; font-weight: 900;">🔴 輪到【紅隊】！請點擊 3D 骰子向前衝刺！</span>`;
+        }
+        showTurnSwitchToast(gameState.p1, true);
+      } else {
+        if (announcer) {
+          announcer.className = "turn-announcer turn-p2";
+          announcer.style.background = "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)";
+          announcer.style.boxShadow = "0 3px 12px rgba(37, 99, 235, 0.45)";
+        }
+        if (avatarImg) {
+          avatarImg.src = "assets/avatar_p2.jpg";
+          avatarImg.alt = "藍隊頭像";
+        }
+        const p2Label = gameState.p2.seat ? `藍隊 (${gameState.p2.seat}號)` : (gameState.p2.name || "藍隊大富翁");
+        if (textSpan) textSpan.textContent = `輪到 ${p2Label} 擲骰！`;
+        if (p1Panel) p1Panel.className = "player-panel";
+        if (p2Panel) p2Panel.className = "player-panel active-p2";
+        if (actionHint) {
+          actionHint.innerHTML = `<span style="color: #1d4ed8; font-weight: 900;">🔵 輪到【藍隊】！請點擊 3D 骰子向前衝刺！</span>`;
+        }
+        showTurnSwitchToast(gameState.p2, false);
+      }
+    }
+
+    // 換隊按鈕動態上色助手（紅隊換藍隊時顯示藍隊色彩，藍隊換紅隊時顯示紅隊色彩）
+    function showNextTurnButton() {
+      const nextBtn = document.getElementById("nextTurnBtn");
+      if (!nextBtn) return;
+      const nextIsP2 = (gameState.currentTurn === 1);
+      const nextPlayer = nextIsP2 ? gameState.p2 : gameState.p1;
+
+      if (nextIsP2) {
+        nextBtn.innerHTML = `➡️ 換【🔵 ${nextPlayer.name}】擲骰推進`;
+        nextBtn.style.background = "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)";
+        nextBtn.style.border = "2px solid #93c5fd";
+        nextBtn.style.color = "white";
+      } else {
+        nextBtn.innerHTML = `➡️ 換【🔴 ${nextPlayer.name}】擲骰推進`;
+        nextBtn.style.background = "linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)";
+        nextBtn.style.border = "2px solid #fca5a5";
+        nextBtn.style.color = "white";
+      }
+      nextBtn.classList.remove("hidden");
+    }
+
+    function updatePlayerStatsUI() {
+      document.getElementById("p1Gold").textContent = gameState.p1.gold;
+      document.getElementById("p1Laps").textContent = `第 ${gameState.p1.laps} / 4 輪`;
+      document.getElementById("p2Gold").textContent = gameState.p2.gold;
+      document.getElementById("p2Laps").textContent = `第 ${gameState.p2.laps} / 4 輪`;
+
+      // 同步中央操作區對抗看板數據
+      const cP1Name = document.getElementById("centerP1Name");
+      const cP2Name = document.getElementById("centerP2Name");
+      const cP1Gold = document.getElementById("centerP1GoldVal");
+      const cP2Gold = document.getElementById("centerP2GoldVal");
+      const cP1Lands = document.getElementById("centerP1LandsVal");
+      const cP2Lands = document.getElementById("centerP2LandsVal");
+
+      if (cP1Name) cP1Name.textContent = gameState.p1.name;
+      if (cP2Name) cP2Name.textContent = gameState.p2.name;
+      if (cP1Gold) cP1Gold.textContent = `$${gameState.p1.gold}`;
+      if (cP2Gold) cP2Gold.textContent = `$${gameState.p2.gold}`;
+      if (cP1Lands) cP1Lands.textContent = `${gameState.p1.lands.length} 處`;
+      if (cP2Lands) cP2Lands.textContent = `${gameState.p2.lands.length} 處`;
+
+      // 同步中央 4 輪里程碑進度條
+      const maxLaps = Math.max(gameState.p1.laps, gameState.p2.laps);
+      for (let i = 1; i <= 4; i++) {
+        const stepEl = document.getElementById(`mStep${i}`);
+        if (stepEl) {
+          if (i <= maxLaps) {
+            stepEl.className = "milestone-step active-step";
+          } else {
+            stepEl.className = "milestone-step";
+          }
+        }
+      }
+
+      // 檢查五大單元被誰佔領並點亮徽章
+      const allP1Lands = gameState.p1.lands;
+      const allP2Lands = gameState.p2.lands;
+      const unitMap = {
+        badgeUnit1: "unit6",
+        badgeUnit2: "unit7",
+        badgeUnit3: "unit8",
+        badgeUnit4: "unit9",
+        badgeUnit5: "unit10"
+      };
+      for (const [badgeId, uCat] of Object.entries(unitMap)) {
+        const el = document.getElementById(badgeId);
+        if (el) {
+          const hasP1 = allP1Lands.some(id => TILES[id] && TILES[id].unitCategory === uCat);
+          const hasP2 = allP2Lands.some(id => TILES[id] && TILES[id].unitCategory === uCat);
+          if (hasP1 && !hasP2) {
+            el.className = "unit-badge-pill conquered-p1";
+          } else if (hasP2 && !hasP1) {
+            el.className = "unit-badge-pill conquered-p2";
+          } else if (hasP1 && hasP2) {
+            el.className = "unit-badge-pill";
+            el.style.background = "#fef3c7";
+            el.style.borderColor = "#f59e0b";
+          } else {
+            el.className = "unit-badge-pill";
+            el.style.background = "";
+            el.style.borderColor = "";
+          }
+        }
+      }
+
+      const p1LandsBox = document.getElementById("p1Lands");
+      p1LandsBox.innerHTML = "";
+      if (gameState.p1.lands.length === 0) {
+        p1LandsBox.innerHTML = '<span style="font-size: 20px; color: #94a3b8; font-weight: 800;">尚未佔領領地</span>';
+      } else {
+        gameState.p1.lands.forEach(id => {
+          const t = TILES.find(item => item.id === id);
+          if (t) {
+            const chip = document.createElement("span");
+            chip.className = "land-chip chip-p1";
+            chip.textContent = t.name;
+            p1LandsBox.appendChild(chip);
+          }
+        });
+      }
+
+      const p2LandsBox = document.getElementById("p2Lands");
+      p2LandsBox.innerHTML = "";
+      if (gameState.p2.lands.length === 0) {
+        p2LandsBox.innerHTML = '<span style="font-size: 20px; color: #94a3b8; font-weight: 800;">尚未佔領領地</span>';
+      } else {
+        gameState.p2.lands.forEach(id => {
+          const t = TILES.find(item => item.id === id);
+          if (t) {
+            const chip = document.createElement("span");
+            chip.className = "land-chip chip-p2";
+            chip.textContent = t.name;
+            p2LandsBox.appendChild(chip);
+          }
+        });
+      }
+    }
+
+        // 開啟補給小站任務彈窗（不洩漏答案，強制翻書核對）
+    function openGasStationModal(player) {
+      const task = GAS_STATION_TASKS[Math.floor(Math.random() * GAS_STATION_TASKS.length)];
+      setupEventTaskModal({
+        iconSrc: "assets/tile_gas.jpg",
+        title: `⛽ 加油補給小站・${task.title}`,
+        desc: "抵達加油小站！作答者需在小白板完成課本速查任務，經裁判審查合格後方可領取精力補給金！",
+        header: "⛽ 課本速查補給任務",
+        badge: `🎁 補給獎勵：${task.rewardText}`,
+        page: `📖 南一課本 第 ${task.page} 頁 ${task.section}`,
+        prompt: task.prompt,
+        hint: `🔍 裁判監督職責：請翻開實體課本第 ${task.page} 頁，核對作答者小白板書寫與計算是否完全正確！`,
+        task: task,
+        player: player
+      });
+    }
+
+    // 開啟機會事件任務彈窗（不洩漏答案，強制翻書核對）
+    function openChanceEventModal(player) {
+      const task = CHANCE_EVENTS_WITH_TASKS[Math.floor(Math.random() * CHANCE_EVENTS_WITH_TASKS.length)];
+      setupEventTaskModal({
+        iconSrc: "assets/tile_chance.jpg",
+        title: `🍀 機會命運・${task.title}`,
+        desc: task.desc,
+        header: "🍀 機會任務考驗",
+        badge: `🎁 事件獎勵：${task.rewardText}`,
+        page: `📖 南一課本 第 ${task.page} 頁 ${task.section}`,
+        prompt: task.prompt,
+        hint: `🔍 裁判監督職責：請翻開實體課本第 ${task.page} 頁，核對作答者小白板內容是否符合要求！`,
+        task: task,
+        player: player
+      });
+    }
+
+    // 開啟順風快進格任務彈窗（不洩漏答案，強制翻書核對）
+    function openBoostModal(player) {
+      const task = BOOST_TASKS[Math.floor(Math.random() * BOOST_TASKS.length)];
+      setupEventTaskModal({
+        iconSrc: "assets/tile_start.jpg",
+        title: `⚡ 順風快進・${task.title}`,
+        desc: task.desc,
+        header: "⚡ 極速快問快答任務",
+        badge: "🎁 快進獎勵：向前衝刺 2 步！",
+        page: `📖 南一課本 第 ${task.page} 頁 ${task.section}`,
+        prompt: task.prompt,
+        hint: `🔍 裁判監督職責：請翻開實體課本第 ${task.page} 頁，核對作答者小白板答案是否完全無誤！`,
+        task: task,
+        player: player
+      });
+    }
+
+    // 設定與呈現任務彈窗
+    function setupEventTaskModal(config) {
+      gameState.currentEventTask = config.task;
+      gameState.currentEventPlayer = config.player;
+      gameState.currentEventPassed = false;
+
+      document.getElementById("eventImg").src = config.iconSrc;
+      document.getElementById("eventTitle").textContent = config.title;
+      document.getElementById("eventDesc").textContent = config.desc;
+      document.getElementById("eventTaskHeader").textContent = config.header;
+      document.getElementById("eventRewardBadge").textContent = config.badge;
+      document.getElementById("eventTaskPage").textContent = config.page;
+      document.getElementById("eventTaskPrompt").textContent = config.prompt;
+      document.getElementById("eventTaskHint").textContent = config.hint;
+
+      // 重置回饋區與按鈕
+      document.getElementById("eventFeedbackBox").className = "feedback-box hidden";
+      document.getElementById("eventFeedbackBox").innerHTML = "";
+      document.getElementById("eventActionGroup").classList.remove("hidden");
+      document.getElementById("eventConfirmBtn").classList.add("hidden");
+
+      document.getElementById("eventModal").classList.remove("hidden");
+    }
+
+    // 裁判審查事件/補給任務判定
+    function handleEventTaskVerdict(passed) {
+      const task = gameState.currentEventTask;
+      const player = gameState.currentEventPlayer;
+      const feedback = document.getElementById("eventFeedbackBox");
+      const actionGroup = document.getElementById("eventActionGroup");
+      const confirmBtn = document.getElementById("eventConfirmBtn");
+
+      actionGroup.classList.add("hidden");
+      gameState.currentEventPassed = passed;
+
+      if (passed) {
+        sound.correct();
+        if (task.gold && task.gold > 0) {
+          player.gold += task.gold;
+          updatePlayerStatsUI();
+        }
+
+        feedback.className = "feedback-box feedback-success";
+        feedback.innerHTML = `
+          <div style="font-size: 22px; font-weight: 900;">🎉 任務順利完成！</div>
+          <div style="font-size: 18px; margin-top: 4px;">經裁判監督審查確認無誤，成功享有專屬獎勵：<b>${task.rewardText}</b>！</div>
+        `;
+      } else {
+        sound.wrong();
+        feedback.className = "feedback-box feedback-error";
+        feedback.innerHTML = `
+          <div style="font-size: 22px; font-weight: 900;">⚠️ 任務未完成或放棄</div>
+          <div style="font-size: 18px; margin-top: 4px;">本次無法領取補給或事件好運獎勵，再接再厲！</div>
+        `;
+      }
+
+      feedback.classList.remove("hidden");
+      confirmBtn.classList.remove("hidden");
+    }
+
+    function showEventModal(title, desc, iconSrc = "assets/tile_chance.jpg") {
+      document.getElementById("eventTitle").textContent = title;
+      document.getElementById("eventDesc").textContent = desc;
+      const img = document.getElementById("eventImg");
+      if (img) img.src = iconSrc;
+      document.getElementById("eventModal").classList.remove("hidden");
+    }
+
+    function flashNotice(msg) {
+      const hint = document.getElementById("actionHint");
+      hint.textContent = msg;
+      hint.style.color = "#d97706";
+      setTimeout(() => {
+        hint.style.color = "#64748b";
+      }, 3500);
+    }
+
+    /* ============================================================
+       10. 時間到總結算與排行榜保存 (LocalStorage)
+       ============================================================ */
+    function endGameAndSettle() {
+      gameState.isGameOver = true;
+      if (gameState.timerInterval) clearInterval(gameState.timerInterval);
+      if (gameState.qTimerInterval) clearInterval(gameState.qTimerInterval);
+
+      document.getElementById("questionModal").classList.add("hidden");
+      document.getElementById("eventModal").classList.add("hidden");
+
+      sound.fanfare();
+
+      const p1LandVal = gameState.p1.lands.reduce((sum, id) => {
+        const t = TILES.find(item => item.id === id);
+        return sum + (t ? t.price : 0);
+      }, 0);
+
+      const p2LandVal = gameState.p2.lands.reduce((sum, id) => {
+        const t = TILES.find(item => item.id === id);
+        return sum + (t ? t.price : 0);
+      }, 0);
+
+      const p1Total = gameState.p1.gold + p1LandVal;
+      const p2Total = gameState.p2.gold + p2LandVal;
+
+      document.getElementById("settleP1Name").textContent = gameState.p1.name;
+      document.getElementById("settleP1Laps").textContent = `完成圈數：${gameState.p1.laps} 輪`;
+      document.getElementById("settleP1Cash").textContent = `$${gameState.p1.gold}`;
+      document.getElementById("settleP1LandsVal").textContent = `$${p1LandVal}`;
+      document.getElementById("settleP1Total").textContent = `$${p1Total}`;
+
+      document.getElementById("settleP2Name").textContent = gameState.p2.name;
+      document.getElementById("settleP2Laps").textContent = `完成圈數：${gameState.p2.laps} 輪`;
+      document.getElementById("settleP2Cash").textContent = `$${gameState.p2.gold}`;
+      document.getElementById("settleP2LandsVal").textContent = `$${p2LandVal}`;
+      document.getElementById("settleP2Total").textContent = `$${p2Total}`;
+
+      const winBox = document.getElementById("settleWinnerAnnouncement");
+      const suddenDeathBtn = document.getElementById("suddenDeathBtn");
+
+      let winnerSeat = null;
+
+      if (p1Total > p2Total) {
+        winBox.textContent = `🏆 恭喜 ${gameState.p1.name} 榮登本次數學大富翁總冠軍！`;
+        suddenDeathBtn.classList.add("hidden");
+        winnerSeat = gameState.p1.seat;
+      } else if (p2Total > p1Total) {
+        winBox.textContent = `🏆 恭喜 ${gameState.p2.name} 榮登本次數學大富翁總冠軍！`;
+        suddenDeathBtn.classList.add("hidden");
+        winnerSeat = gameState.p2.seat;
+      } else {
+        winBox.textContent = `⚖️ 雙方總資產完全相同（$${p1Total}）！難分高下！`;
+        suddenDeathBtn.classList.remove("hidden");
+        suddenDeathBtn.onclick = startSuddenDeath;
+      }
+
+      saveMatchRecord({
+        date: new Date().toLocaleDateString("zh-TW"),
+        p1Seat: gameState.p1.seat,
+        p1Total: p1Total,
+        p2Seat: gameState.p2.seat,
+        p2Total: p2Total,
+        winner: winnerSeat
+      });
+
+      document.getElementById("settleModal").classList.remove("hidden");
+    }
+
+    // 黃金驟死賽
+    function startSuddenDeath() {
+      gameState.isSuddenDeath = true;
+      document.getElementById("settleModal").classList.add("hidden");
+      openQuestionModal({ unitCategory: "review", name: "黃金搶答驟死賽", rent: 0, price: 0 });
+    }
+
+    // 重置並返回開局選號
+    function resetToSetup() {
+      document.getElementById("settleModal").classList.add("hidden");
+      document.getElementById("urgentBanner").style.display = "none";
+      document.getElementById("gameTimerDisplay").classList.remove("urgent");
+
+      TILES.forEach(t => {
+        t.owner = null;
+        const el = document.getElementById(`tile-${t.id}`);
+        if (el) {
+          el.classList.remove("owned-p1", "owned-p2");
+          const flag = el.querySelector(".flag-pin");
+          if (flag) flag.remove();
+        }
+      });
+
+      gameState.p1 = { seat: null, name: "紅隊探險家", gold: 1000, pos: 0, laps: 1, lands: [] };
+      gameState.p2 = { seat: null, name: "藍隊大富翁", gold: 1000, pos: 0, laps: 1, lands: [] };
+      gameState.currentTurn = 1;
+      gameState.isUrgent = false;
+      gameState.isGameOver = false;
+      gameState.isSuddenDeath = false;
+      gameState.isAnswering = false;
+      gameState.currentQuizAnsweredCorrectly = false;
+
+      questionDrawManager.init(); // 重新洗牌題目隊列
+
+      updatePlayerStatsUI();
+      updatePiecesDisplay();
+
+      document.getElementById("setupModal").classList.remove("hidden");
+    }
+
+    /* ============================================================
+       11. 全班歷史戰績榜管理 (LocalStorage)
+       ============================================================ */
+    const STORAGE_KEY = "g4_math_monopoly_final_records";
+
+    function getMatchRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch(e) {
+        return [];
+      }
+    }
+
+    function saveMatchRecord(record) {
+      try {
+        const list = getMatchRecords();
+        list.push(record);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch(e) {}
+    }
+
+    function openLeaderboard() {
+      const records = getMatchRecords();
+      const stats = {};
+
+      for (let i = 1; i <= 28; i++) {
+        stats[i] = { matches: 0, wins: 0, maxAsset: 0 };
+      }
+
+      records.forEach(r => {
+        if (stats[r.p1Seat]) {
+          stats[r.p1Seat].matches++;
+          if (r.p1Total > stats[r.p1Seat].maxAsset) stats[r.p1Seat].maxAsset = r.p1Total;
+          if (r.winner == r.p1Seat) stats[r.p1Seat].wins++;
+        }
+        if (stats[r.p2Seat]) {
+          stats[r.p2Seat].matches++;
+          if (r.p2Total > stats[r.p2Seat].maxAsset) stats[r.p2Seat].maxAsset = r.p2Total;
+          if (r.winner == r.p2Seat) stats[r.p2Seat].wins++;
+        }
+      });
+
+      const tbody = document.getElementById("leaderboardBody");
+      tbody.innerHTML = "";
+
+      let hasRecord = false;
+      for (let i = 1; i <= 28; i++) {
+        const s = stats[i];
+        if (s.matches > 0) {
+          hasRecord = true;
+          const tr = document.createElement("tr");
+          const winRate = ((s.wins / s.matches) * 100).toFixed(0);
+          tr.innerHTML = `
+            <td><b>${i} 號</b></td>
+            <td>${s.matches} 場</td>
+            <td style="color: #15803d; font-weight: 800;">${s.wins} 次</td>
+            <td style="color: #d97706; font-weight: 800;">$${s.maxAsset}</td>
+            <td><span class="badge">${winRate}%</span></td>
+          `;
+          tbody.appendChild(tr);
+        }
+      }
+
+      if (!hasRecord) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color: #94a3b8; padding: 20px;">尚無對戰記錄，請先完成一局遊戲！</td></tr>`;
+      }
+
+      document.getElementById("leaderboardModal").classList.remove("hidden");
+    }
+
+    function closeLeaderboard() {
+      document.getElementById("leaderboardModal").classList.add("hidden");
+    }
+
+    function clearLeaderboard() {
+      if (confirm("確定要清空全班的所有歷史戰績嗎？此動作無法復原！")) {
+        localStorage.removeItem(STORAGE_KEY);
+        openLeaderboard();
+      }
+    }
+
+    function toggleSound() {
+      sound.enabled = !sound.enabled;
+      document.getElementById("soundToggleBtn").textContent = sound.enabled ? "🔊 音效開" : "🔇 靜音中";
+    }
+  </script>
+</body>
+</html>
