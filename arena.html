@@ -553,6 +553,19 @@
     </div>
   </div>
 
+  <!-- 彈窗 5：提早結算確認 -->
+  <div class="modal-overlay hidden" id="confirmSettleModal" style="z-index: 125;">
+    <div class="modal-card" style="width:min(460px, 92vw); text-align:center; align-items:center;">
+      <div style="font-size:42px;">🏁</div>
+      <h2 style="font-size:26px; font-weight:900; color:#0f172a;">確定要提早結束並結算嗎？</h2>
+      <p style="font-size:17px; font-weight:700; color:#475569;">系統將立即統計各組積分、領地數與三格連線獎勵，公布五強總排名。</p>
+      <div style="display:flex; gap:12px; margin-top:6px;">
+        <button class="btn-top" id="cancelSettleBtn" style="font-size:18px; padding:12px 24px;">取消</button>
+        <button class="primary-btn" id="confirmSettleBtn" style="background:#dc2626; font-size:18px; padding:12px 24px;">🏁 確定結算</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     /* ============================================================
        1. 音效引擎 (Web Audio API)
@@ -1582,6 +1595,8 @@
       state.isGameOver = true;
       clearInterval(state.qTimer);
       document.getElementById("questionModal").classList.add("hidden");
+      document.getElementById("pauseOverlay").classList.add("hidden");
+      document.getElementById("confirmSettleModal").classList.add("hidden");
       playFanfare();
 
       const results = TEAMS.map(t => {
@@ -1670,8 +1685,12 @@
       document.getElementById("rulesModal").classList.add("hidden");
     });
     document.getElementById("endEarlyBtn").addEventListener("click", () => {
-      if (confirm("確定要提早結束並進行五強總結算嗎？")) endAndSettle();
+      document.getElementById("confirmSettleModal").classList.remove("hidden");
     });
+    document.getElementById("cancelSettleBtn").addEventListener("click", () => {
+      document.getElementById("confirmSettleModal").classList.add("hidden");
+    });
+    document.getElementById("confirmSettleBtn").addEventListener("click", endAndSettle);
 
     renderBoard();
     renderTeams();
